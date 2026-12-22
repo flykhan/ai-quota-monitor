@@ -4,6 +4,8 @@ import 'dart:io';
 
 import 'package:tokenbar_core/tokenbar_core.dart';
 
+import 'proot_executor.dart';
+
 /// Runs local CLI tools (`arkcli`, `bl`, ...) with `Process.run`.
 ///
 /// Desktop only: on Android/iOS the process runner is unavailable, and the
@@ -41,4 +43,15 @@ class ProcessCliExecutor implements CliExecutor {
       return CliResult(exitCode: 127, stdout: '', stderr: e.message);
     }
   }
+
+  @override
+  Future<String> selfTest() async {
+    final r = await run('bl', ['--version'], timeout: const Duration(seconds: 30));
+    return 'bl: ${r.stdout.trim()}${r.stderr.trim()}';
+  }
 }
+
+/// Android uses proot + Alpine; desktop uses the host process runner.
+CliExecutor createCliExecutor({String? alpineMirror}) => Platform.isAndroid
+    ? ProotCliExecutor(mirror: alpineMirror ?? kDefaultAlpineMirror)
+    : const ProcessCliExecutor();

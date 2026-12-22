@@ -1850,6 +1850,66 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'编辑环境变量'**
   String get envEdit;
+
+  /// No description provided for @sectionLinuxEnv.
+  ///
+  /// In zh, this message translates to:
+  /// **'Linux 环境（Android）'**
+  String get sectionLinuxEnv;
+
+  /// No description provided for @alpineMirror.
+  ///
+  /// In zh, this message translates to:
+  /// **'Alpine 软件源'**
+  String get alpineMirror;
+
+  /// No description provided for @alpineMirrorHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'Android 端 proot 环境安装 Node/CLI 时使用的 apk 源。默认中科大，可改成本地或自定义镜像。'**
+  String get alpineMirrorHint;
+
+  /// No description provided for @alpineMirrorCustom.
+  ///
+  /// In zh, this message translates to:
+  /// **'自定义'**
+  String get alpineMirrorCustom;
+
+  /// No description provided for @alpineMirrorSave.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存软件源'**
+  String get alpineMirrorSave;
+
+  /// No description provided for @alpineMirrorSaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'软件源已保存'**
+  String get alpineMirrorSaved;
+
+  /// No description provided for @linuxEnvTest.
+  ///
+  /// In zh, this message translates to:
+  /// **'测试 Linux 环境'**
+  String get linuxEnvTest;
+
+  /// No description provided for @linuxEnvTesting.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在准备 Linux 环境，首次约 2–5 分钟…'**
+  String get linuxEnvTesting;
+
+  /// No description provided for @linuxEnvTestResult.
+  ///
+  /// In zh, this message translates to:
+  /// **'Linux 环境自检'**
+  String get linuxEnvTestResult;
+
+  /// No description provided for @linuxEnvNoOutput.
+  ///
+  /// In zh, this message translates to:
+  /// **'（无输出）'**
+  String get linuxEnvNoOutput;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

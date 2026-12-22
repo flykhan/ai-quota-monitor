@@ -1,0 +1,245 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:archive/archive.dart';
+import 'package:flutter/services.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:tokenbar_core/tokenbar_core.dart';
+
+/// Alpine apk mirrors. The default is USTC (中科大), which is fast in CN.
+const Map<String, String> kAlpineMirrors = {
+  'ustc': 'https://mirrors.ustc.edu.cn/alpine',
+  'tuna': 'https://mirrors.tuna.tsinghua.edu.cn/alpine',
+  'aliyun': 'https://mirrors.aliyun.com/alpine',
+  'tencent': 'https://mirrors.cloud.tencent.com/alpine',
+  'official': 'https://dl-cdn.alpinelinux.org/alpine',
+};
+
+const String kDefaultAlpineMirror = 'https://mirrors.ustc.edu.cn/alpine';
+
+/// Runs CLI tools inside an Alpine rootfs through proot.
+///
+/// `proot` and `proot-loader` are bundled as `lib*.so` in `jniLibs` and land in
+/// `nativeLibraryDir` (the only app directory where SELinux allows
+/// `execute_no_trans`). The rootfs is extracted once into the app support dir,
+/// then Node/npm and the three CLIs are installed on first use.
+class ProotCliExecutor implements CliExecutor {
+  const ProotCliExecutor({this.mirror = kDefaultAlpineMirror});
+
+  final String mirror;
+
+  static const _channel = MethodChannel('dev.tokenbar.app/proot');
+  static const _asset = 'assets/alpine-rootfs.tar.gz';
+
+  static const _guestPath = '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin';
+
+  Future<_ProotEnv> _ensure() async {
+    final nativeLibDir = await _channel.invokeMethod<String>('nativeLibraryDir');
+    if (nativeLibDir == null || nativeLibDir.isEmpty) {
+      throw const CliUnavailable('无法获取 nativeLibraryDir（Android 专有）');
+    }
+    final support = await getApplicationSupportDirectory();
+    final base = Directory('${support.path}/proot');
+    final rootfs = Directory('${base.path}/rootfs');
+    final home = Directory('${base.path}/home');
+    final tmp = Directory('${base.path}/tmp');
+    final libDir = Directory('${base.path}/lib');
+    if (!await home.exists()) await home.create(recursive: true);
+    if (!await tmp.exists()) await tmp.create(recursive: true);
+    if (!await libDir.exists()) await libDir.create(recursive: true);
+    // proot's NEEDED is libtalloc.so.2, but Android's jniLibs only packages
+    // lib*.so. Copy it (and shmem) out with the SONAME so the linker finds it.
+    final talloc = File('${libDir.path}/libtalloc.so.2');
+    if (!await talloc.exists()) {
+      await File('$nativeLibDir/libtalloc.so').copy(talloc.path);
+    }
+    final shmem = File('${libDir.path}/libandroid-shmem.so');
+    if (!await shmem.exists()) {
+      await File('$nativeLibDir/libandroid-shmem.so').copy(shmem.path);
+    }
+
+    if (!await File('${rootfs.path}/etc/alpine-release').exists()) {
+      await rootfs.create(recursive: true);
+      final data = await rootBundle.load(_asset);
+      final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+      final archiveFile = File('${base.path}/rootfs.tar.gz');
+      await archiveFile.writeAsBytes(bytes, flush: true);
+      var extracted = false;
+      try {
+        final tar = await Process.run('/system/bin/tar', ['-xzf', archiveFile.path, '-C', rootfs.path]);
+        extracted = tar.exitCode == 0;
+      } on ProcessException {
+        extracted = false;
+      }
+      if (!extracted) {
+        // Fallback: pure Dart extraction (slower, no mode preservation).
+        final archive = TarDecoder().decodeBytes(GZipDecoder().decodeBytes(bytes));
+        for (final f in archive.files) {
+          final path = '${rootfs.path}/${f.name}';
+          if (f.isFile) {
+            final file = File(path);
+            await file.create(recursive: true);
+            await file.writeAsBytes(f.content);
+          } else if (f.isDirectory) {
+            await Directory(path).create(recursive: true);
+          }
+        }
+      }
+      try {
+        await archiveFile.delete();
+      } on FileSystemException {
+        // ignore
+      }
+      await _writeRepositories(rootfs.path, mirror);
+    }
+
+    return _ProotEnv(
+      proot: '$nativeLibDir/libproot.so',
+      loader: '$nativeLibDir/libproot-loader.so',
+      nativeLibDir: nativeLibDir,
+      rootfs: rootfs.path,
+      home: home.path,
+      tmp: tmp.path,
+      lib: libDir.path,
+    );
+  }
+
+  Future<void> _writeRepositories(String rootfs, String mirror) async {
+    final releaseFile = File('$rootfs/etc/alpine-release');
+    final version = await releaseFile.exists() ? (await releaseFile.readAsString()).trim() : '3.25';
+    final parts = version.split('.');
+    final majorMinor = parts.length >= 2 ? '${parts[0]}.${parts[1]}' : version;
+    final repos = File('$rootfs/etc/apk/repositories');
+    await repos.parent.create(recursive: true);
+    await repos.writeAsString('$mirror/v$majorMinor/main\n$mirror/v$majorMinor/community\n');
+  }
+
+  /// Installs Node/npm and the three CLIs once. Idempotent via a marker file.
+  Future<void> bootstrap({Duration timeout = const Duration(minutes: 20)}) async {
+    final env = await _ensure();
+    final marker = File('${env.home}/.bootstrap-v1');
+    if (await marker.exists()) return;
+    final script = '''
+apk update >/dev/null 2>&1 || true
+apk add --no-cache nodejs npm >/dev/null 2>&1 || true
+npm config set registry https://registry.npmmirror.com >/dev/null 2>&1 || true
+npm config set allow-scripts true >/dev/null 2>&1 || true
+npm i -g bailian-cli@2.25.0 @volcengine/ark-cli@1.0.101 mmx-cli@1.0.31 >/dev/null 2>&1
+touch /root/.bootstrap-v1
+''';
+    await _runProot(env, script, timeout: timeout);
+  }
+
+  Future<CliResult> _runProot(_ProotEnv env, String command, {Duration timeout = const Duration(seconds: 180)}) async {
+    try {
+      final result = await Process.run(
+        env.proot,
+        [
+          '-0',
+          '-L',
+          '--kill-on-exit',
+          '-r',
+          env.rootfs,
+          '-b',
+          '${env.home}:/root',
+          '-b',
+          '/proc',
+          '-b',
+          '/dev',
+          '-b',
+          '/sys',
+          '-w',
+          '/root',
+          '/bin/sh',
+          '-c',
+          command,
+        ],
+        environment: {
+          'PROOT_TMP_DIR': env.tmp,
+          'PROOT_LOADER': env.loader,
+          'LD_LIBRARY_PATH': env.lib,
+          // The host PATH (Android's /system/bin) must not leak into the guest.
+          'PATH': _guestPath,
+          'TMPDIR': '/tmp',
+        },
+      ).timeout(timeout);
+      return CliResult(
+        exitCode: result.exitCode,
+        stdout: result.stdout as String,
+        stderr: result.stderr as String,
+      );
+    } on TimeoutException {
+      return const CliResult(exitCode: -1, stdout: '', stderr: 'proot timed out');
+    } on ProcessException catch (e) {
+      return CliResult(exitCode: 127, stdout: '', stderr: e.message);
+    } on CliUnavailable catch (e) {
+      return CliResult(exitCode: 127, stdout: '', stderr: e.message);
+    }
+  }
+
+  @override
+  Future<CliResult> run(
+    String program,
+    List<String> args, {
+    Duration timeout = const Duration(seconds: 180),
+    Map<String, String>? environment,
+  }) async {
+    try {
+      final env = await _ensure();
+      if (program == 'bl' || program == 'arkcli' || program == 'mmx') {
+        await bootstrap();
+      }
+      final command = [program, ...args].map(_quote).join(' ');
+      return _runProot(env, command, timeout: timeout);
+    } on CliUnavailable catch (e) {
+      return CliResult(exitCode: 127, stdout: '', stderr: e.message);
+    }
+  }
+
+  @override
+  Future<String> selfTest() async {
+    try {
+      await bootstrap();
+      final r = await run('bl', ['--version'], timeout: const Duration(seconds: 60));
+      final a = await run('arkcli', ['--version'], timeout: const Duration(seconds: 60));
+      final m = await run('mmx', ['--version'], timeout: const Duration(seconds: 60));
+      return [
+        'bl: ${r.stdout.trim()}${r.stderr.trim()}',
+        'arkcli: ${a.stdout.trim()}${a.stderr.trim()}',
+        'mmx: ${m.stdout.trim()}${m.stderr.trim()}',
+      ].join('\n');
+    } on CliUnavailable catch (e) {
+      return e.message;
+    }
+  }
+
+  static String _quote(String s) => "'${s.replaceAll("'", "'\\''")}'";
+}
+
+class _ProotEnv {
+  const _ProotEnv({
+    required this.proot,
+    required this.loader,
+    required this.nativeLibDir,
+    required this.rootfs,
+    required this.home,
+    required this.tmp,
+    required this.lib,
+  });
+
+  final String proot;
+  final String loader;
+  final String nativeLibDir;
+  final String rootfs;
+  final String home;
+  final String tmp;
+  final String lib;
+}
+
+class CliUnavailable implements Exception {
+  const CliUnavailable(this.message);
+  final String message;
+
+  @override
+  String toString() => message;
+}

@@ -156,6 +156,7 @@ class SettingsPage extends StatelessWidget {
                       ),
                     ]),
                   const _EnvSection(),
+                  const _LinuxEnvSection(),
                   const _AboutSection(),
                 ],
               ),
@@ -265,6 +266,142 @@ class _EnvSection extends StatelessWidget {
   }
 }
 
+
+/// Android proot environment: Alpine mirror selection.
+class _LinuxEnvSection extends StatefulWidget {
+  const _LinuxEnvSection();
+
+  @override
+  State<_LinuxEnvSection> createState() => _LinuxEnvSectionState();
+}
+
+class _LinuxEnvSectionState extends State<_LinuxEnvSection> {
+  late final TextEditingController _custom;
+  String _selected = 'ustc';
+
+  static const _presets = <String, String>{
+    'ustc': 'https://mirrors.ustc.edu.cn/alpine',
+    'tuna': 'https://mirrors.tuna.tsinghua.edu.cn/alpine',
+    'aliyun': 'https://mirrors.aliyun.com/alpine',
+    'tencent': 'https://mirrors.cloud.tencent.com/alpine',
+    'official': 'https://dl-cdn.alpinelinux.org/alpine',
+  };
+
+  @override
+  void initState() {
+    super.initState();
+    final current = context.read<AppController>().settings.alpineMirror;
+    _selected = _presets.entries.firstWhere(
+      (e) => e.value == current,
+      orElse: () => const MapEntry('custom', ''),
+    ).key;
+    _custom = TextEditingController(text: _presets.containsKey(_selected) ? '' : current);
+  }
+
+  @override
+  void dispose() {
+    _custom.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final c = context.read<AppController>();
+    final current = c.settings.alpineMirror;
+    return _Section(l.sectionLinuxEnv, [
+      ListTile(
+        isThreeLine: true,
+        title: Text(l.alpineMirror),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l.alpineMirrorHint),
+            const SizedBox(height: 4),
+            Text(current, style: Theme.of(context).textTheme.bodySmall),
+          ],
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                GlassButton(
+                  kind: GlassButtonKind.secondary,
+                  compact: true,
+                  label: l.linuxEnvTest,
+                  onPressed: () async {
+                    debugPrint('PROOT_TEST_TAP');
+                    final messenger = ScaffoldMessenger.of(context);
+                    messenger.showSnackBar(SnackBar(content: Text(l.linuxEnvTesting)));
+                    String report;
+                    try {
+                      report = await c.testProot();
+                    } catch (e) {
+                      report = '$e';
+                    }
+                    debugPrint('PROOT_TEST_DONE: $report');
+                    if (!context.mounted) return;
+                    showDialog<void>(
+                      context: context,
+                      builder: (context) => AlertDialog(
+                        title: Text(l.linuxEnvTestResult),
+                        content: SingleChildScrollView(
+                          child: Text(report.isEmpty ? l.linuxEnvNoOutput : report),
+                        ),
+                        actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(l.save))],
+                      ),
+                    );
+                  },
+                ),
+                const SizedBox(width: 8),
+                GlassButton(
+                  kind: GlassButtonKind.primary,
+                  compact: true,
+                  label: l.alpineMirrorSave,
+                  onPressed: () async {
+                    final value = _selected == 'custom' ? _custom.text.trim() : _presets[_selected]!;
+                    if (value.isEmpty) return;
+                    await c.updateSettings(c.settings.copyWith(alpineMirror: value));
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(
+                        context,
+                      ).showSnackBar(SnackBar(content: Text(l.alpineMirrorSaved)));
+                    }
+                  },
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            DropdownButtonFormField<String>(
+              initialValue: _selected,
+              isExpanded: true,
+              decoration: InputDecoration(labelText: l.alpineMirror),
+              items: [
+                for (final e in _presets.entries)
+                  DropdownMenuItem(value: e.key, child: Text(e.key.toUpperCase())),
+                DropdownMenuItem(value: 'custom', child: Text(l.alpineMirrorCustom)),
+              ],
+              onChanged: (v) => setState(() => _selected = v ?? 'ustc'),
+            ),
+            if (_selected == 'custom') ...[
+              const SizedBox(height: 8),
+              TextField(
+                controller: _custom,
+                decoration: const InputDecoration(labelText: 'https://...'),
+              ),
+            ],
+          ],
+        ),
+      ),
+    ]);
+  }
+}
+
 /// Version, update check and project links.
 class _AboutSection extends StatelessWidget {
   const _AboutSection();
@@ -292,7 +429,7 @@ class _AboutSection extends StatelessWidget {
     final version = u.currentVersion.isEmpty ? '' : ' ${u.currentVersion}';
     return _Section(l.sectionAbout, [
       ListTile(
-        title: Text('TokenBar$version'),
+        title: Text('$kAppName$version'),
         subtitle: status.isEmpty
             ? null
             : Text(

@@ -21,11 +21,13 @@ from PIL import Image, ImageDraw, ImageFilter
 ROOT = Path(__file__).resolve().parent.parent
 SS = 4  # supersampling factor
 
-# Brand palette.
-BG_TOP = (30, 41, 70)
-BG_BOTTOM = (10, 14, 28)
-TOP_BAR = ((52, 211, 153), (34, 211, 238))  # emerald -> cyan
-BOTTOM_BAR = ((129, 140, 248), (192, 132, 252))  # indigo -> violet
+# Brand palette (QuotaLens: warm amber on dark ink).
+BG_TOP = (34, 24, 18)
+BG_BOTTOM = (10, 8, 7)
+LENS_TOP = (255, 176, 103)  # amber
+LENS_BOTTOM = (255, 90, 53)  # coral
+GLASS_TOP = (58, 42, 32)
+GLASS_BOTTOM = (22, 16, 13)
 
 
 def _lerp(a, b, t):
@@ -145,30 +147,81 @@ def render(px: int, *, shape: str = "squircle", top: float = 0.72, bottom: float
     ox = (size - inner) / 2
     oy = (size - inner) / 2
 
-    bar_x0 = ox + inner * (0.16 if small else 0.17)
-    bar_x1 = ox + inner * (0.84 if small else 0.83)
-    bar_h = inner * (0.19 if small else 0.15)
-    gap = inner * (0.12 if small else 0.10)
-    total_h = bar_h * 2 + gap
-    y_start = oy + (inner - total_h) / 2
-    boxes = [
-        (bar_x0, y_start, bar_x1, y_start + bar_h),
-        (bar_x0, y_start + bar_h + gap, bar_x1, y_start + 2 * bar_h + gap),
-    ]
+    # --- Lens / aperture mark -------------------------------------------
+    cx = size / 2
+    cy = size / 2
+    R = inner * (0.36 if small else 0.37)
 
-    # Drop shadow under the bars.
+    # Drop shadow under the lens.
     if not small:
         sh = Image.new("L", (size, size), 0)
-        d = ImageDraw.Draw(sh)
-        for b in boxes:
-            _capsule(d, (b[0], b[1] + bar_h * 0.35, b[2], b[3] + bar_h * 0.35), 120)
-        sh = sh.filter(ImageFilter.GaussianBlur(size * 0.018))
+        ImageDraw.Draw(sh).ellipse(
+            (cx - R * 1.02, cy - R * 1.02 + R * 0.10, cx + R * 1.02, cy + R * 1.02 + R * 0.10),
+            fill=150,
+        )
+        sh = sh.filter(ImageFilter.GaussianBlur(size * 0.020))
         shadow = Image.new("RGBA", (size, size), (0, 0, 0, 0))
         shadow.putalpha(sh)
         canvas = Image.alpha_composite(canvas, shadow)
 
-    canvas = Image.alpha_composite(canvas, _bar_layer(size, boxes[0], *TOP_BAR, top, small))
-    canvas = Image.alpha_composite(canvas, _bar_layer(size, boxes[1], *BOTTOM_BAR, bottom, small))
+    # Inner glass: radial gradient, lighter at the upper-left.
+    glass_mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(glass_mask).ellipse((cx - R * 0.86, cy - R * 0.86, cx + R * 0.86, cy + R * 0.86), fill=255)
+    ys, xs = np.mgrid[0:size, 0:size].astype(np.float32)
+    gd = np.sqrt((xs - (cx - R * 0.30)) ** 2 + (ys - (cy - R * 0.34)) ** 2) / (R * 1.25)
+    gd = np.clip(gd, 0, 1)
+    g0 = np.array(GLASS_TOP, np.float32)
+    g1 = np.array(GLASS_BOTTOM, np.float32)
+    glass_rgb = g0[None, None, :] + (g1 - g0)[None, None, :] * gd[:, :, None]
+    glass = Image.fromarray(np.clip(glass_rgb, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+    glass.putalpha(glass_mask)
+    canvas = Image.alpha_composite(canvas, glass)
+
+    # Outer ring: linear amber -> coral gradient, thick.
+    ring_mask = Image.new("L", (size, size), 0)
+    d = ImageDraw.Draw(ring_mask)
+    d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=255)
+    d.ellipse((cx - R * 0.80, cy - R * 0.80, cx + R * 0.80, cy + R * 0.80), fill=0)
+    ring_rgb = _gradient(size, LENS_TOP, LENS_BOTTOM, vertical=True)
+    ring = Image.fromarray(np.clip(ring_rgb, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+    ring.putalpha(ring_mask)
+    canvas = Image.alpha_composite(canvas, ring)
+
+    # Aperture: six blades around a hexagonal pupil.
+    pupil_r = R * (0.30 if small else 0.32)
+    blade = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(blade)
+    import math
+    pts = []
+    for i in range(6):
+        a = math.radians(60 * i - 90)
+        pts.append((cx + pupil_r * math.cos(a), cy + pupil_r * math.sin(a)))
+    bd.polygon(pts, fill=(18, 13, 10, 255))
+    # Blade edges from the pupil vertices to the ring.
+    for i in range(6):
+        a = math.radians(60 * i - 90)
+        x1 = cx + pupil_r * math.cos(a)
+        y1 = cy + pupil_r * math.sin(a)
+        x2 = cx + R * 0.80 * math.cos(a + math.radians(30))
+        y2 = cy + R * 0.80 * math.sin(a + math.radians(30))
+        bd.line((x1, y1, x2, y2), fill=(255, 176, 103, 150), width=max(1, int(size * 0.006)))
+    canvas = Image.alpha_composite(canvas, blade)
+
+    # Specular highlight on the upper-left of the glass.
+    if not small:
+        hl = Image.new("L", (size, size), 0)
+        hd = ImageDraw.Draw(hl)
+        hd.arc(
+            (cx - R * 0.72, cy - R * 0.72, cx + R * 0.72, cy + R * 0.72),
+            start=200,
+            end=250,
+            fill=170,
+            width=max(2, int(size * 0.012)),
+        )
+        hl = hl.filter(ImageFilter.GaussianBlur(size * 0.004))
+        white = Image.new("RGBA", (size, size), (255, 255, 255, 0))
+        white.putalpha(hl)
+        canvas = Image.alpha_composite(canvas, white)
 
     if not small and not full_bleed:
         # Top gloss: a faint white wash fading downward, clipped to the tile.

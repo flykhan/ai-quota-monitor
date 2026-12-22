@@ -67,6 +67,7 @@ class AppSettings {
     this.hideDockIcon = false,
     this.trayAccountId = '',
     this.autoCheckUpdates = false,
+    this.alpineMirror = 'https://mirrors.ustc.edu.cn/alpine',
     this.skippedVersion = '',
     this.background = BackgroundStyle.aurora,
     this.backgroundImage = '',
@@ -105,6 +106,9 @@ class AppSettings {
   final String trayAccountId;
   final bool autoCheckUpdates;
 
+  /// Alpine apk mirror used by the Android proot environment.
+  final String alpineMirror;
+
   /// Release tag the user chose not to be reminded about.
   final String skippedVersion;
 
@@ -138,6 +142,7 @@ class AppSettings {
     bool? hideDockIcon,
     String? trayAccountId,
     bool? autoCheckUpdates,
+    String? alpineMirror,
     String? skippedVersion,
     BackgroundStyle? background,
     String? backgroundImage,
@@ -186,6 +191,7 @@ class AppSettings {
     'hideDockIcon': hideDockIcon,
     'trayAccountId': trayAccountId,
     'autoCheckUpdates': autoCheckUpdates,
+    'alpineMirror': alpineMirror,
     'skippedVersion': skippedVersion,
     'background': background.name,
     'backgroundImage': backgroundImage,
@@ -224,6 +230,7 @@ class AppSettings {
       hideDockIcon: pick<bool>('hideDockIcon', d.hideDockIcon),
       trayAccountId: pick<String>('trayAccountId', d.trayAccountId),
       autoCheckUpdates: pick<bool>('autoCheckUpdates', d.autoCheckUpdates),
+      alpineMirror: pick<String>('alpineMirror', d.alpineMirror),
       skippedVersion: pick<String>('skippedVersion', d.skippedVersion),
       background: BackgroundStyle.values.firstWhere(
         (b) => b.name == json['background'],

@@ -13,8 +13,8 @@ import 'design/tokens.dart';
 /// the [GlassColors] theme extension (see `design/tokens.dart`); the widgets
 /// that need real blur are in `design/glass.dart`.
 class AppTheme {
-  static const _accentLight = Color(0xFF0A74FF);
-  static const _accentDark = Color(0xFF4C93FF);
+  static const _accentLight = Color(0xFFE8620D);
+  static const _accentDark = Color(0xFFFF9A4D);
 
   static const radius = 14.0;
 
@@ -59,8 +59,8 @@ class AppTheme {
     final g = GlassColors.of(brightness);
     final accent = isDark ? _accentDark : _accentLight;
 
-    final onSurface = isDark ? const Color(0xFFF1F3FA) : const Color(0xFF151822);
-    final muted = isDark ? const Color(0xFF9BA1B4) : const Color(0xFF626879);
+    final onSurface = isDark ? const Color(0xFFF5F0EA) : const Color(0xFF241C16);
+    final muted = isDark ? const Color(0xFFA89C90) : const Color(0xFF6E6258);
 
     final scheme = ColorScheme.fromSeed(seedColor: accent, brightness: brightness).copyWith(
       primary: accent,
@@ -71,8 +71,8 @@ class AppTheme {
       surfaceContainerLowest: g.base,
       surfaceContainerLow: g.panel,
       surfaceContainer: g.panel,
-      surfaceContainerHigh: isDark ? const Color(0xFF242836) : const Color(0xFFEEF0F7),
-      surfaceContainerHighest: isDark ? const Color(0xFF2C3142) : const Color(0xFFE6E9F2),
+      surfaceContainerHigh: isDark ? const Color(0xFF2A221C) : const Color(0xFFF3EDE7),
+      surfaceContainerHighest: isDark ? const Color(0xFF332A23) : const Color(0xFFEAE2DA),
       secondaryContainer: accent.withValues(alpha: isDark ? 0.24 : 0.12),
       onSecondaryContainer: accent,
       outline: muted,
@@ -424,16 +424,16 @@ Color quotaColor(double remaining, Brightness brightness) {
 /// distinct hues of similar lightness that read on both light and dark cards;
 /// neighbours differ strongly so the first few series are easy to tell apart.
 const seriesPalette = [
-  Color(0xFF3B82F6), // blue
-  Color(0xFF10B981), // emerald
-  Color(0xFFF59E0B), // amber
+  Color(0xFFF97316), // amber-orange
+  Color(0xFF0EA5A4), // teal
+  Color(0xFFE11D48), // rose
+  Color(0xFFFACC15), // gold
   Color(0xFF8B5CF6), // violet
-  Color(0xFFF43F5E), // rose
-  Color(0xFF06B6D4), // cyan
-  Color(0xFFF97316), // orange
-  Color(0xFF6366F1), // indigo
+  Color(0xFF10B981), // emerald
+  Color(0xFF3B82F6), // blue
   Color(0xFFEC4899), // pink
   Color(0xFF84CC16), // lime
+  Color(0xFF6366F1), // indigo
 ];
 
 /// Color of the merged "Other" series.

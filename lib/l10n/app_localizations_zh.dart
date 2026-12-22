@@ -999,4 +999,34 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get envEdit => '编辑环境变量';
+
+  @override
+  String get sectionLinuxEnv => 'Linux 环境（Android）';
+
+  @override
+  String get alpineMirror => 'Alpine 软件源';
+
+  @override
+  String get alpineMirrorHint => 'Android 端 proot 环境安装 Node/CLI 时使用的 apk 源。默认中科大，可改成本地或自定义镜像。';
+
+  @override
+  String get alpineMirrorCustom => '自定义';
+
+  @override
+  String get alpineMirrorSave => '保存软件源';
+
+  @override
+  String get alpineMirrorSaved => '软件源已保存';
+
+  @override
+  String get linuxEnvTest => '测试 Linux 环境';
+
+  @override
+  String get linuxEnvTesting => '正在准备 Linux 环境，首次约 2–5 分钟…';
+
+  @override
+  String get linuxEnvTestResult => 'Linux 环境自检';
+
+  @override
+  String get linuxEnvNoOutput => '（无输出）';
 }

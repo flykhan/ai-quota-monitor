@@ -1,4 +1,7 @@
-/// GitHub repository that publishes TokenBar releases (`owner/name`).
+/// Display name of the app.
+const String kAppName = 'QuotaLens';
+
+/// GitHub repository that publishes QuotaLens releases (`owner/name`).
 const String kUpdateRepo = 'flykhan/ai-quota-monitor';
 
 /// Project home page.

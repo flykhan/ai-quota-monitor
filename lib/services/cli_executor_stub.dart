@@ -15,4 +15,10 @@ class ProcessCliExecutor implements CliExecutor {
     stdout: '',
     stderr: '$program is not available on this platform',
   );
+
+  @override
+  Future<String> selfTest() async => 'proot is only available on Android';
 }
+
+/// Web / unsupported platforms: no process runner.
+CliExecutor createCliExecutor({String? alpineMirror}) => const ProcessCliExecutor();

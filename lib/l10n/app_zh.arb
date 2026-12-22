@@ -697,5 +697,15 @@
   "envEmpty": "还没有环境变量。CLI 服务（火山 arkcli、阿里 bl）可以在这里配置认证。",
   "envKey": "变量名",
   "envValue": "变量值",
-  "envEdit": "编辑环境变量"
+  "envEdit": "编辑环境变量",
+  "sectionLinuxEnv": "Linux 环境（Android）",
+  "alpineMirror": "Alpine 软件源",
+  "alpineMirrorHint": "Android 端 proot 环境安装 Node/CLI 时使用的 apk 源。默认中科大，可改成本地或自定义镜像。",
+  "alpineMirrorCustom": "自定义",
+  "alpineMirrorSave": "保存软件源",
+  "alpineMirrorSaved": "软件源已保存",
+  "linuxEnvTest": "测试 Linux 环境",
+  "linuxEnvTesting": "正在准备 Linux 环境，首次约 2–5 分钟…",
+  "linuxEnvTestResult": "Linux 环境自检",
+  "linuxEnvNoOutput": "（无输出）"
 }

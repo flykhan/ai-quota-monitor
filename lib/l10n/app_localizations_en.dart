@@ -1048,4 +1048,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get envEdit => 'Edit environment variable';
+
+  @override
+  String get sectionLinuxEnv => 'Linux environment (Android)';
+
+  @override
+  String get alpineMirror => 'Alpine mirror';
+
+  @override
+  String get alpineMirrorHint =>
+      'The apk mirror used by the Android proot environment to install Node/CLI. Defaults to USTC; you can pick another or enter a custom URL.';
+
+  @override
+  String get alpineMirrorCustom => 'Custom';
+
+  @override
+  String get alpineMirrorSave => 'Save mirror';
+
+  @override
+  String get alpineMirrorSaved => 'Mirror saved';
+
+  @override
+  String get linuxEnvTest => 'Test Linux environment';
+
+  @override
+  String get linuxEnvTesting =>
+      'Preparing the Linux environment; the first run takes about 2–5 minutes…';
+
+  @override
+  String get linuxEnvTestResult => 'Linux environment self-test';
+
+  @override
+  String get linuxEnvNoOutput => '(no output)';
 }

@@ -306,5 +306,15 @@
   "envEmpty": "No environment variables yet. CLI services (Volcengine arkcli, Alibaba bl) can be authenticated here.",
   "envKey": "Variable name",
   "envValue": "Variable value",
-  "envEdit": "Edit environment variable"
+  "envEdit": "Edit environment variable",
+  "sectionLinuxEnv": "Linux environment (Android)",
+  "alpineMirror": "Alpine mirror",
+  "alpineMirrorHint": "The apk mirror used by the Android proot environment to install Node/CLI. Defaults to USTC; you can pick another or enter a custom URL.",
+  "alpineMirrorCustom": "Custom",
+  "alpineMirrorSave": "Save mirror",
+  "alpineMirrorSaved": "Mirror saved",
+  "linuxEnvTest": "Test Linux environment",
+  "linuxEnvTesting": "Preparing the Linux environment; the first run takes about 2–5 minutes…",
+  "linuxEnvTestResult": "Linux environment self-test",
+  "linuxEnvNoOutput": "(no output)"
 }

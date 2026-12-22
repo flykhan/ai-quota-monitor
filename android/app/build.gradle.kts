@@ -64,6 +64,15 @@ android {
         }
     }
 
+    // proot / loader / talloc must be extracted to nativeLibraryDir (the only
+    // app directory where SELinux allows execute_no_trans), so keep the legacy
+    // packaging instead of loading them directly from the APK.
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
     buildTypes {
         release {
             // Release builds are always signed with the release key. There is

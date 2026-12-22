@@ -12,6 +12,16 @@ import java.io.File
 class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        // proot / loader live in nativeLibraryDir (the only app directory where
+        // SELinux allows execute_no_trans). Dart needs the exact path.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "dev.tokenbar.app/proot")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "nativeLibraryDir") {
+                    result.success(applicationInfo.nativeLibraryDir)
+                } else {
+                    result.notImplemented()
+                }
+            }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "tokenbar/installer")
             .setMethodCallHandler { call, result ->
                 if (call.method != "installApk") {

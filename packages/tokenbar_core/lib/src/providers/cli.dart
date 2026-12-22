@@ -27,4 +27,8 @@ abstract class CliExecutor {
     Duration timeout,
     Map<String, String>? environment,
   });
+
+  /// Optional diagnostic: verify the executor can run a real command.
+  /// Returns a human-readable report (empty when not supported).
+  Future<String> selfTest() async => '';
 }

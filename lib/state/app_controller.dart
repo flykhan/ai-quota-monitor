@@ -111,7 +111,7 @@ class AppController extends ChangeNotifier {
   Future<List<String>> addDetectedAccounts() async {
     if (demo || !canUseLocalLogins) return const [];
     final added = <AccountConfig>[];
-    const cli = ProcessCliExecutor();
+    final cli = createCliExecutor(alpineMirror: settings.alpineMirror);
     for (final p in ProviderRegistry.instance.all) {
       final candidate = AccountConfig(id: _newId(p.id), providerId: p.id, label: p.displayName);
       var source = await p.detectLocalSetup(candidate);
@@ -245,7 +245,7 @@ class AppController extends ChangeNotifier {
   Future<List<UsageSnapshot>> _fetchLocal() async {
     final ctx = FetchContext(
       client: await createProviderClient(),
-      cli: const ProcessCliExecutor(),
+      cli: createCliExecutor(alpineMirror: settings.alpineMirror),
       environment: envVars.isEmpty ? null : envVars,
       userAgent: 'TokenBar/0.1',
     );
@@ -405,7 +405,7 @@ class AppController extends ChangeNotifier {
   ) async {
     final ctx = FetchContext(
       client: await createProviderClient(),
-      cli: const ProcessCliExecutor(),
+      cli: createCliExecutor(alpineMirror: settings.alpineMirror),
       environment: envVars.isEmpty ? null : envVars,
       userAgent: 'TokenBar/0.1',
       clock: _clock,
@@ -487,6 +487,12 @@ class AppController extends ChangeNotifier {
   }
 
   // ---------------------------------------------------------------- settings
+
+  /// Runs the CLI executor's self-test (proot bootstrap + bl/arkcli/mmx).
+  Future<String> testProot() async {
+    final cli = createCliExecutor(alpineMirror: settings.alpineMirror);
+    return cli.selfTest();
+  }
 
   Future<void> saveEnvVars(Map<String, String> next) async {
     envVars = {...next};
