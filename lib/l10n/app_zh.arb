@@ -1,6 +1,5 @@
 {
   "@@locale": "zh",
-
   "navQuota": "额度",
   "navAccounts": "账户",
   "navSettings": "设置",
@@ -17,61 +16,127 @@
   "systemDefault": "跟随系统",
   "languageZh": "简体中文",
   "languageEn": "English",
-
   "justNow": "刚刚",
   "minutesAgo": "{count} 分钟前",
   "@minutesAgo": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "hoursAgo": "{count} 小时前",
   "@hoursAgo": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "daysAgo": "{count} 天前",
   "@daysAgo": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "resetImminent": "即将重置",
   "lessThanMinute": "不到 1 分钟",
   "countdownDaysHours": "{days}天{hours}小时",
   "@countdownDaysHours": {
-    "placeholders": { "days": { "type": "int" }, "hours": { "type": "int" } }
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
   },
   "countdownDays": "{days}天",
   "@countdownDays": {
-    "placeholders": { "days": { "type": "int" } }
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
   },
   "countdownHoursMinutes": "{hours}小时{minutes}分",
   "@countdownHoursMinutes": {
-    "placeholders": { "hours": { "type": "int" }, "minutes": { "type": "int" } }
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
   },
   "countdownHours": "{hours}小时",
   "@countdownHours": {
-    "placeholders": { "hours": { "type": "int" } }
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
   },
   "countdownMinutes": "{minutes}分钟",
   "@countdownMinutes": {
-    "placeholders": { "minutes": { "type": "int" } }
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
   },
   "resetsIn": "{countdown}后重置",
   "@resetsIn": {
-    "placeholders": { "countdown": { "type": "String" } }
+    "placeholders": {
+      "countdown": {
+        "type": "String"
+      }
+    }
   },
   "resetTomorrow": "明天 {time}",
   "@resetTomorrow": {
-    "placeholders": { "time": { "type": "String" } }
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   },
   "resetWeekday": "{weekday} {time}",
   "@resetWeekday": {
-    "placeholders": { "weekday": { "type": "String" }, "time": { "type": "String" } }
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
   },
   "resetDate": "{date} {time}",
   "@resetDate": {
-    "placeholders": { "date": { "type": "String" }, "time": { "type": "String" } }
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
   },
   "monthDay": "{month}月{day}日",
   "@monthDay": {
-    "placeholders": { "month": { "type": "int" }, "day": { "type": "int" } }
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
   },
   "weekdayMon": "周一",
   "weekdayTue": "周二",
@@ -82,15 +147,25 @@
   "weekdaySun": "周日",
   "timeWithAgo": "{time}（{ago}）",
   "@timeWithAgo": {
-    "placeholders": { "time": { "type": "String" }, "ago": { "type": "String" } }
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "ago": {
+        "type": "String"
+      }
+    }
   },
   "updatedAgo": "更新于 {time}",
   "@updatedAgo": {
-    "placeholders": { "time": { "type": "String" } }
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   },
   "listSeparator": "、",
   "sentenceJoin": "。",
-
   "labelWeekly": "每周",
   "labelMonthly": "每月",
   "labelDaily": "每日",
@@ -100,11 +175,19 @@
   "labelQuota": "额度",
   "labelHours": "{count} 小时",
   "@labelHours": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "labelDays": "{count} 天",
   "@labelDays": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "cursorMonthlyQuota": "本月额度",
   "cursorApiModels": "API 模型",
@@ -123,55 +206,93 @@
   "remainingSuffix": "剩余",
   "usedPercent": "已用 {value}",
   "@usedPercent": {
-    "placeholders": { "value": { "type": "String" } }
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
   },
   "paceAhead": "快于节奏 {percent}%",
   "@paceAhead": {
-    "placeholders": { "percent": { "type": "int" } }
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
   },
   "paceBehind": "低于节奏 {percent}%",
   "@paceBehind": {
-    "placeholders": { "percent": { "type": "int" } }
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
   },
   "paceTooltip": "线性消耗下应剩余 {percent}%",
   "@paceTooltip": {
-    "placeholders": { "percent": { "type": "int" } }
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
   },
   "noData": "无数据",
   "providerAccountLink": "账户",
   "providerProjectLink": "项目",
   "openProviderAccountOverview": "打开 {provider} 账户总览",
   "@openProviderAccountOverview": {
-    "placeholders": { "provider": { "type": "String" } }
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
   },
   "openProviderWebsite": "打开 {provider} 官方页面",
   "@openProviderWebsite": {
-    "placeholders": { "provider": { "type": "String" } }
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
   },
   "openProviderWebsiteFailed": "无法打开网页，请重试。",
   "staleDataNotice": "显示的是上次数据：{error}",
   "@staleDataNotice": {
-    "placeholders": { "error": { "type": "String" } }
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   },
   "fromDevice": "来自 {origin}",
   "@fromDevice": {
-    "placeholders": { "origin": { "type": "String" } }
+    "placeholders": {
+      "origin": {
+        "type": "String"
+      }
+    }
   },
   "syncNeedsServerConfig": "请先在设置中配置服务器地址和令牌",
   "syncFailed": "同步失败：{error}",
   "@syncFailed": {
-    "placeholders": { "error": { "type": "String" } }
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   },
   "unsupportedProvider": "不支持的服务：{providerId}",
   "@unsupportedProvider": {
-    "placeholders": { "providerId": { "type": "String" } }
+    "placeholders": {
+      "providerId": {
+        "type": "String"
+      }
+    }
   },
   "serverTokenInvalid": "已连接，但令牌无效",
-
   "syncModeOff": "不使用",
   "syncModeServerView": "查看服务器数据",
   "syncModePush": "推送本机数据",
-
   "quotaLoading": "正在读取额度…",
   "noAccountsYetPanel": "还没有账户\n打开 TokenBar 添加服务",
   "noQuotaDataYet": "还没有额度数据",
@@ -179,7 +300,6 @@
   "desktopEmptyMessage": "添加 DeepSeek、Kimi 或 OpenRouter 账户。\n填写官方 API Key 后即可直接查询余额。",
   "mobileEmptyMessage": "添加 DeepSeek、Kimi 或 OpenRouter 账户并填写 API Key，即可直接查询余额。",
   "serverSettings": "服务器设置",
-
   "settingsAppearance": "外观",
   "settingsTheme": "主题",
   "settingsBackground": "背景",
@@ -203,7 +323,11 @@
   "autoRefreshIntervalHint": "连续失败时会自动退避，最长 30 分钟",
   "refreshMinutes": "{minutes} 分钟",
   "@refreshMinutes": {
-    "placeholders": { "minutes": { "type": "int" } }
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
   },
   "sectionNotifications": "通知",
   "lowQuotaAlerts": "低额度提醒",
@@ -214,7 +338,11 @@
   "sectionServer": "服务器",
   "syncEnabled": "已启用：{mode}",
   "@syncEnabled": {
-    "placeholders": { "mode": { "type": "String" } }
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
   },
   "syncDisabled": "未启用",
   "syncOptionalHint": "不需要服务器也能使用。只有想在手机或网页上查看电脑上的额度时，才需要自建 TokenBar 服务器。",
@@ -233,7 +361,11 @@
   "connectionOk": "连接成功",
   "connectionFailed": "连接失败：{error}",
   "@connectionFailed": {
-    "placeholders": { "error": { "type": "String" } }
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   },
   "sectionDataSources": "数据源",
   "allowCliFallback": "允许调用 Codex CLI 兜底",
@@ -255,7 +387,11 @@
   "upToDate": "已是最新版本",
   "newVersionAvailable": "发现新版本 {tag}",
   "@newVersionAvailable": {
-    "placeholders": { "tag": { "type": "String" } }
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
   },
   "checkFailedRateLimit": "检查失败：请求过于频繁，请稍后再试",
   "checkFailedNetwork": "检查失败：无法连接 GitHub",
@@ -266,11 +402,14 @@
   "autoCheckUpdatesHint": "仅向 GitHub 请求最新版本号，不发送任何账号或使用数据",
   "projectHome": "项目主页",
   "aboutBlurb": "官方 API 优先的 AI 余额查看工具（MIT，基于 TokenBar）。只向 DeepSeek、Kimi/Moonshot、OpenRouter 的官方接口查询，不读取本机登录或浏览器 Cookie；API Key 仅保存在系统安全存储中。可选的自建服务器只保存余额快照，不保存密钥。",
-
   "updateNoNotes": "此版本未提供更新说明。",
   "currentVersion": "当前版本 {version}",
   "@currentVersion": {
-    "placeholders": { "version": { "type": "String" } }
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
   },
   "skipThisVersion": "忽略此版本",
   "goToDownload": "前往下载",
@@ -280,7 +419,11 @@
   "updateDownloading": "正在下载…",
   "updateDownloadingPercent": "正在下载 {percent}%",
   "@updateDownloadingPercent": {
-    "placeholders": { "percent": { "type": "int" } }
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
   },
   "updateVerifying": "正在校验文件…",
   "updateInstalling": "正在启动安装…",
@@ -290,9 +433,12 @@
   "updateFailedLaunch": "无法启动安装程序，请前往发布页手动下载。",
   "updateSavedTo": "已下载并通过校验：{path}\n请手动完成安装。",
   "@updateSavedTo": {
-    "placeholders": { "path": { "type": "String" } }
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
   },
-
   "usageNote": "用量为各额度窗口在该时段内新增的已用百分比；不同窗口可能统计同一批请求，可用上方标签选择要叠加的项。",
   "historyNotEnough": "历史数据不足，自动刷新后会逐渐积累",
   "metricUsage": "额度用量",
@@ -310,11 +456,19 @@
   "historyEmptyBody": "历史需要多次刷新才会积累，保持应用运行一段时间后再来看看。",
   "historyEmptyModelBody": "按模型的统计读取自{source}，所选时间范围内没有记录。",
   "@historyEmptyModelBody": {
-    "placeholders": { "source": { "type": "String" } }
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
   },
   "modelNote": "按模型的统计读取自{source}；tokens 含输入、输出与缓存，各服务的计量方式可能不同。",
   "@modelNote": {
-    "placeholders": { "source": { "type": "String" } }
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
   },
   "modelSourceCursor": "Cursor 用量记录",
   "modelSourceCodex": "Codex 本机日志",
@@ -327,7 +481,11 @@
   "usageHistory": "使用历史",
   "historyLoadFailed": "加载历史失败：{error}",
   "@historyLoadFailed": {
-    "placeholders": { "error": { "type": "String" } }
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   },
   "infoService": "服务",
   "infoPlan": "套餐",
@@ -338,21 +496,32 @@
   "infoLastError": "最近错误",
   "projectionRunsOut": "按当前速度约 {countdown}后用完（早于重置）",
   "@projectionRunsOut": {
-    "placeholders": { "countdown": { "type": "String" } }
+    "placeholders": {
+      "countdown": {
+        "type": "String"
+      }
+    }
   },
   "exhaustedWaitingReset": "已用完，等待重置",
   "projectedAtReset": "按当前速度，重置时预计用掉 {percent}",
   "@projectedAtReset": {
-    "placeholders": { "percent": { "type": "String" } }
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
   },
-
   "myAccounts": "我的账户",
   "dragToReorder": "拖动排序",
   "detectLocalLogins": "从环境变量导入 API Key",
   "noNewLocalLogins": "没有发现可导入的环境变量",
   "addedAccounts": "已添加：{names}",
   "@addedAccounts": {
-    "placeholders": { "names": { "type": "String" } }
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
   },
   "noAccountsList": "还没有账户",
   "serverAccounts": "服务器上的账户",
@@ -362,12 +531,20 @@
   "defaultLogin": "默认登录",
   "defaultLoginAt": "默认登录（{home}）",
   "@defaultLoginAt": {
-    "placeholders": { "home": { "type": "String" } }
+    "placeholders": {
+      "home": {
+        "type": "String"
+      }
+    }
   },
   "deleteAccountTitle": "删除账户",
   "deleteAccountBody": "确定删除“{label}”？本地历史记录也会被删除，CLI 登录不受影响。",
   "@deleteAccountBody": {
-    "placeholders": { "label": { "type": "String" } }
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
   },
   "chooseService": "选择服务",
   "search": "搜索",
@@ -376,11 +553,19 @@
   "editAccount": "编辑账户",
   "fillField": "请填写 {label}",
   "@fillField": {
-    "placeholders": { "label": { "type": "String" } }
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
   },
   "optionalField": "{label}（可选）",
   "@optionalField": {
-    "placeholders": { "label": { "type": "String" } }
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
   },
   "cursorDataDirField": "Cursor 数据目录（可选）",
   "configDirField": "配置目录（可选）",
@@ -397,11 +582,19 @@
   "codexResetCredits": "Codex 重置券",
   "codexResetCount": "可用 {count} 张",
   "@codexResetCount": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "codexResetExpiry": "{date} 到期",
   "@codexResetExpiry": {
-    "placeholders": { "date": { "type": "String" } }
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "codexResetNoExpiry": "无到期时间",
   "codexResetExpired": "已过期",
@@ -416,7 +609,11 @@
   "codexResetUseTitle": "使用这张重置券？",
   "codexResetUseBody": "为 {account} 使用 1 张重置券。符合条件的 Codex 额度将恢复。",
   "@codexResetUseBody": {
-    "placeholders": { "account": { "type": "String" } }
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
   },
   "codexResetUsing": "正在使用重置券…",
   "codexResetUsed": "重置券已使用。",
@@ -426,35 +623,79 @@
   "homeDirHelper": "留空使用默认目录；多账户时为每个账户指定不同目录",
   "envDetected": "已检测到环境变量 {names}，可留空",
   "@envDetected": {
-    "placeholders": { "names": { "type": "String" } }
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
   },
   "storedInKeychain": "保存在系统安全存储中",
   "savedKeepUnchanged": "已保存，留空保持不变",
-
   "quotaResetTitle": "{name} · {window}额度已重置",
   "@quotaResetTitle": {
-    "placeholders": { "name": { "type": "String" }, "window": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
   },
   "quotaResetBody": "当前剩余 {remaining}",
   "@quotaResetBody": {
-    "placeholders": { "remaining": { "type": "String" } }
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      }
+    }
   },
   "lowQuotaTitle": "{name} · {window}额度不足",
   "@lowQuotaTitle": {
-    "placeholders": { "name": { "type": "String" }, "window": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
   },
   "lowQuotaBody": "剩余 {remaining}",
   "@lowQuotaBody": {
-    "placeholders": { "remaining": { "type": "String" } }
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      }
+    }
   },
   "lowQuotaBodyWithReset": "剩余 {remaining}，{countdown}后重置",
   "@lowQuotaBodyWithReset": {
-    "placeholders": { "remaining": { "type": "String" }, "countdown": { "type": "String" } }
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      },
+      "countdown": {
+        "type": "String"
+      }
+    }
   },
   "notificationChannelName": "额度提醒",
   "notificationChannelDescription": "低额度和额度重置提醒",
   "widgetUpdatedAt": "{time} 更新",
   "@widgetUpdatedAt": {
-    "placeholders": { "time": { "type": "String" } }
-  }
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionEnv": "环境变量",
+  "envHint": "给 CLI 服务注入认证变量",
+  "envHintDetail": "例如 BAILIAN_ACCESS_KEY_ID / BAILIAN_ACCESS_KEY_SECRET（阿里云）、ARKCLI_AGENT_PLAN_API_KEY（火山）。值只保存在系统安全存储中，日志和错误信息会自动脱敏。",
+  "envAdd": "添加",
+  "envEmpty": "还没有环境变量。CLI 服务（火山 arkcli、阿里 bl）可以在这里配置认证。",
+  "envKey": "变量名",
+  "envValue": "变量值",
+  "envEdit": "编辑环境变量"
 }

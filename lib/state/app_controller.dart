@@ -43,6 +43,9 @@ class AppController extends ChangeNotifier {
 
   AppSettings settings = AppSettings.defaults();
   List<AccountConfig> accounts = [];
+
+  /// User-configured environment variables for CLI providers (secrets).
+  Map<String, String> envVars = {};
   final Map<String, UsageSnapshot> _snapshots = {};
   bool refreshing = false;
   DateTime? lastRefresh;
@@ -88,6 +91,7 @@ class AppController extends ChangeNotifier {
   Future<void> init() async {
     settings = await persistence.loadSettings();
     accounts = await persistence.loadAccounts();
+    envVars = await persistence.loadEnvVars();
     final localIds = accounts.map((a) => a.id).toSet();
     for (final s in persistence.loadCachedSnapshots()) {
       _snapshots[s.accountId] = s;
@@ -242,6 +246,7 @@ class AppController extends ChangeNotifier {
     final ctx = FetchContext(
       client: await createProviderClient(),
       cli: const ProcessCliExecutor(),
+      environment: envVars.isEmpty ? null : envVars,
       userAgent: 'TokenBar/0.1',
     );
     final origin = settings.deviceName.isEmpty ? null : settings.deviceName;
@@ -401,6 +406,7 @@ class AppController extends ChangeNotifier {
     final ctx = FetchContext(
       client: await createProviderClient(),
       cli: const ProcessCliExecutor(),
+      environment: envVars.isEmpty ? null : envVars,
       userAgent: 'TokenBar/0.1',
       clock: _clock,
     );
@@ -481,6 +487,13 @@ class AppController extends ChangeNotifier {
   }
 
   // ---------------------------------------------------------------- settings
+
+  Future<void> saveEnvVars(Map<String, String> next) async {
+    envVars = {...next};
+    await persistence.saveEnvVars(envVars);
+    notifyListeners();
+    unawaited(refresh(queueIfBusy: true));
+  }
 
   Future<void> updateSettings(AppSettings next) async {
     final prev = settings;

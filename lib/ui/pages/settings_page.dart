@@ -155,6 +155,7 @@ class SettingsPage extends StatelessWidget {
                         ),
                       ),
                     ]),
+                  const _EnvSection(),
                   const _AboutSection(),
                 ],
               ),
@@ -163,6 +164,104 @@ class SettingsPage extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+
+/// User-configured environment variables for CLI providers (arkcli / bl).
+///
+/// Values are stored in the system secure store and masked everywhere.
+class _EnvSection extends StatelessWidget {
+  const _EnvSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final c = context.watch<AppController>();
+    final entries = c.envVars.entries.toList()..sort((a, b) => a.key.compareTo(b.key));
+    return _Section(l.sectionEnv, [
+      ListTile(
+        title: Text(l.envHint),
+        subtitle: Text(l.envHintDetail),
+        trailing: GlassButton(
+          kind: GlassButtonKind.secondary,
+          compact: true,
+          icon: Icons.add,
+          label: l.envAdd,
+          onPressed: () => _edit(context, c, null),
+        ),
+      ),
+      if (entries.isEmpty)
+        ListTile(title: Text(l.envEmpty))
+      else
+        for (final e in entries)
+          ListTile(
+            dense: true,
+            title: Text(e.key),
+            subtitle: const Text('••••••••'),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.edit, size: 18),
+                  tooltip: l.edit,
+                  onPressed: () => _edit(context, c, e.key),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.delete_outline, size: 18),
+                  tooltip: l.delete,
+                  onPressed: () async {
+                    final next = {...c.envVars}..remove(e.key);
+                    await c.saveEnvVars(next);
+                  },
+                ),
+              ],
+            ),
+          ),
+    ]);
+  }
+
+  Future<void> _edit(BuildContext context, AppController c, String? key) async {
+    final l = AppLocalizations.of(context);
+    final keyCtrl = TextEditingController(text: key ?? '');
+    final valueCtrl = TextEditingController(text: key == null ? '' : c.envVars[key]);
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(key == null ? l.envAdd : l.envEdit),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: keyCtrl,
+              autofocus: true,
+              decoration: InputDecoration(labelText: l.envKey),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: valueCtrl,
+              obscureText: true,
+              decoration: InputDecoration(labelText: l.envValue),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(l.save)),
+        ],
+      ),
+    );
+    if (saved == true) {
+      final k = keyCtrl.text.trim();
+      if (k.isNotEmpty) {
+        final next = {...c.envVars};
+        if (key != null && key != k) next.remove(key);
+        next[k] = valueCtrl.text;
+        await c.saveEnvVars(next);
+      }
+    }
+    keyCtrl.dispose();
+    valueCtrl.dispose();
   }
 }
 

@@ -18,6 +18,7 @@ class FetchContext {
     this.allowCliFallback = false,
     this.browserCookies,
     this.cli,
+    this.environment,
     this.userAgent = 'TokenBar',
   }) : client = client ?? http.Client(),
        clock = clock ?? DateTime.now;
@@ -28,6 +29,10 @@ class FetchContext {
   /// Runs local CLI tools (`arkcli`, `bl`, ...). Null on platforms without a
   /// process runner (web / tests that do not need it).
   final CliExecutor? cli;
+
+  /// User-configured environment variables (app-level), passed to CLI
+  /// subprocesses. Values are secrets and are never logged.
+  final Map<String, String>? environment;
 
   /// Opt-in: refresh an expired Claude token and write it back to the
   /// Claude Code credentials file (rotates the refresh token).
@@ -155,8 +160,8 @@ abstract class UsageProvider {
         providerId: id,
         fetchedAt: ctx.now(),
         accountLabel: account.label,
-        error: _redactSecret(e.message, account),
-        errorHint: e.hint == null ? null : _redactSecret(e.hint!, account),
+        error: _redactSecret(e.message, account, ctx.environment),
+        errorHint: e.hint == null ? null : _redactSecret(e.hint!, account, ctx.environment),
       );
     } catch (e) {
       return UsageSnapshot.failure(
@@ -164,20 +169,25 @@ abstract class UsageProvider {
         providerId: id,
         fetchedAt: ctx.now(),
         accountLabel: account.label,
-        error: _redactSecret('$e', account),
+        error: _redactSecret('$e', account, ctx.environment),
       );
     }
   }
 
   /// Removes the account's credentials (including individual JSON bundle
   /// values) from error text before it is cached, displayed or synced.
-  static String _redactSecret(String text, AccountConfig account) {
+  static String _redactSecret(String text, AccountConfig account, [Map<String, String>? environment]) {
     final secret = account.secret;
-    if (secret == null || secret.isEmpty) return text;
     var out = text;
-    final candidates = <String>{secret};
-    for (final value in SecretBundle.decode(secret).values) {
-      if (value.isNotEmpty) candidates.add(value);
+    final candidates = <String>{
+      if (secret != null && secret.isNotEmpty) secret,
+      ...?environment?.values.where((v) => v.isNotEmpty),
+    };
+    if (candidates.isEmpty) return out;
+    if (secret != null) {
+      for (final value in SecretBundle.decode(secret).values) {
+        if (value.isNotEmpty) candidates.add(value);
+      }
     }
     for (final candidate in candidates) {
       out = out.replaceAll(candidate, '***');

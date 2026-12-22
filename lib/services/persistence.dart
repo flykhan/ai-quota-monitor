@@ -78,6 +78,7 @@ class Persistence {
   static const _notifyStateKey = 'tokenbar.notifyState';
   static const _trayAccountOrderKey = 'tokenbar.trayAccountOrder';
   static const _serverTokenKey = 'tokenbar.serverToken';
+  static const _envKey = 'tokenbar.env';
   static String _secretKey(String accountId) => 'tokenbar.secret.$accountId';
 
   /// Reads a secret from the system secure store only. Legacy plain-text
@@ -167,6 +168,33 @@ class Persistence {
   }
 
   Future<void> deleteAccountSecret(String accountId) => _writeSecret(_secretKey(accountId), null);
+
+  /// User-configured environment variables for CLI providers. Stored in the
+  /// secure store as JSON; never written to shared_preferences or logs.
+  Future<Map<String, String>> loadEnvVars() async {
+    final raw = await _readSecret(_envKey);
+    if (raw == null || raw.isEmpty) return {};
+    try {
+      final map = jsonDecode(raw) as Map<String, dynamic>;
+      return map.map((k, v) => MapEntry(k, v.toString()));
+    } catch (_) {
+      return {};
+    }
+  }
+
+  Future<void> saveEnvVars(Map<String, String> vars) async {
+    final cleaned = <String, String>{
+      for (final e in vars.entries)
+        if (e.key.trim().isNotEmpty) e.key.trim(): e.value,
+    };
+    if (cleaned.isEmpty) {
+      try {
+        await _store.delete(_envKey);
+      } catch (_) {}
+      return;
+    }
+    await _writeSecret(_envKey, jsonEncode(cleaned));
+  }
 
   List<String> loadTrayAccountOrder() => _prefs.getStringList(_trayAccountOrderKey) ?? const [];
 

@@ -67,20 +67,22 @@ class AliyunTokenPlanProvider extends UsageProvider {
     final values = FieldValues.of(this, account);
     final akId = values['accessKeyId'];
     final akSecret = values['accessKeySecret'];
-    final env = (akId != null && akSecret != null)
-        ? {'BAILIAN_ACCESS_KEY_ID': akId, 'BAILIAN_ACCESS_KEY_SECRET': akSecret}
-        : null;
+    final env = <String, String>{
+      ...?ctx.environment,
+      if (akId != null && akSecret != null) 'BAILIAN_ACCESS_KEY_ID': akId,
+      if (akId != null && akSecret != null) 'BAILIAN_ACCESS_KEY_SECRET': akSecret,
+    };
     final result = await cli.run(
       'bl',
       ['usage', 'token-plan', '--output', 'json'],
       timeout: const Duration(seconds: 60),
-      environment: env,
+      environment: env.isEmpty ? null : env,
     );
     if (!result.ok) {
       final detail = result.errorLine;
       throw ProviderException(
         'bl 执行失败（${result.exitCode}）${detail.isEmpty ? '' : '：$detail'}',
-        hint: env == null
+        hint: (akId == null || akSecret == null)
             ? '填 Access Key ID / Secret，或运行 `bl auth login --oauth` 登录'
             : '检查 Access Key 是否有 Token Plan 查询权限',
       );

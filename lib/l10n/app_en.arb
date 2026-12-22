@@ -1,6 +1,5 @@
 {
   "@@locale": "en",
-
   "navQuota": "Quota",
   "navAccounts": "Accounts",
   "navSettings": "Settings",
@@ -17,7 +16,6 @@
   "systemDefault": "System",
   "languageZh": "简体中文",
   "languageEn": "English",
-
   "justNow": "Just now",
   "minutesAgo": "{count, plural, =1{1 minute ago} other{{count} minutes ago}}",
   "hoursAgo": "{count, plural, =1{1 hour ago} other{{count} hours ago}}",
@@ -45,7 +43,6 @@
   "updatedAgo": "Updated {time}",
   "listSeparator": ", ",
   "sentenceJoin": ". ",
-
   "labelWeekly": "Weekly",
   "labelMonthly": "Monthly",
   "labelDaily": "Daily",
@@ -86,11 +83,9 @@
   "syncFailed": "Sync failed: {error}",
   "unsupportedProvider": "Unsupported service: {providerId}",
   "serverTokenInvalid": "Connected, but the token is invalid",
-
   "syncModeOff": "Off",
   "syncModeServerView": "View server data",
   "syncModePush": "Push this device",
-
   "quotaLoading": "Loading quotas…",
   "noAccountsYetPanel": "No accounts yet\nOpen TokenBar to add a service",
   "noQuotaDataYet": "No quota data yet",
@@ -98,7 +93,6 @@
   "desktopEmptyMessage": "Add a DeepSeek, Kimi or OpenRouter account.\nEnter an official API key to query your balance directly.",
   "mobileEmptyMessage": "Add a DeepSeek, Kimi or OpenRouter account and enter an API key to query your balance directly.",
   "serverSettings": "Server settings",
-
   "settingsAppearance": "Appearance",
   "settingsTheme": "Theme",
   "settingsBackground": "Background",
@@ -173,7 +167,6 @@
   "autoCheckUpdatesHint": "Only requests the latest version number from GitHub; no account or usage data is sent",
   "projectHome": "Project home",
   "aboutBlurb": "Official-API-first AI balance viewer (MIT, based on TokenBar). Queries only the official DeepSeek, Kimi/Moonshot and OpenRouter APIs, never reads local logins or browser cookies, and keeps API keys in the system secure store. The optional self-hosted server stores only balance snapshots, never keys.",
-
   "updateNoNotes": "No release notes for this version.",
   "currentVersion": "Current version {version}",
   "skipThisVersion": "Skip this version",
@@ -184,7 +177,11 @@
   "updateDownloading": "Downloading…",
   "updateDownloadingPercent": "Downloading {percent}%",
   "@updateDownloadingPercent": {
-    "placeholders": { "percent": { "type": "int" } }
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
   },
   "updateVerifying": "Verifying the file…",
   "updateInstalling": "Starting the installer…",
@@ -194,9 +191,12 @@
   "updateFailedLaunch": "Could not start the installer. Please download it from the release page.",
   "updateSavedTo": "Downloaded and verified: {path}\nFinish the installation by hand.",
   "@updateSavedTo": {
-    "placeholders": { "path": { "type": "String" } }
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
   },
-
   "usageNote": "Usage is the percentage of each quota window used during that period. Different windows may count the same requests; pick the series to stack with the chips above.",
   "historyNotEnough": "Not enough history yet; it builds up with each refresh",
   "metricUsage": "Quota usage",
@@ -234,7 +234,6 @@
   "projectionRunsOut": "At this pace, runs out in about {countdown} (before reset)",
   "exhaustedWaitingReset": "Used up, waiting for reset",
   "projectedAtReset": "At this pace, about {percent} will be used by reset",
-
   "myAccounts": "My accounts",
   "dragToReorder": "Drag to reorder",
   "detectLocalLogins": "Import API keys from environment",
@@ -292,7 +291,6 @@
   "envDetected": "Environment variable {names} detected; can be left blank",
   "storedInKeychain": "Stored in the system secure storage",
   "savedKeepUnchanged": "Saved; leave blank to keep unchanged",
-
   "quotaResetTitle": "{name} · {window} quota reset",
   "quotaResetBody": "Now {remaining} left",
   "lowQuotaTitle": "{name} · {window} quota low",
@@ -300,5 +298,13 @@
   "lowQuotaBodyWithReset": "{remaining} left, resets in {countdown}",
   "notificationChannelName": "Quota alerts",
   "notificationChannelDescription": "Low-quota and reset alerts",
-  "widgetUpdatedAt": "Updated {time}"
+  "widgetUpdatedAt": "Updated {time}",
+  "sectionEnv": "Environment variables",
+  "envHint": "Inject auth variables for CLI services",
+  "envHintDetail": "For example BAILIAN_ACCESS_KEY_ID / BAILIAN_ACCESS_KEY_SECRET (Alibaba) or ARKCLI_AGENT_PLAN_API_KEY (Volcengine). Values live only in the system secure store and are redacted from logs and errors.",
+  "envAdd": "Add",
+  "envEmpty": "No environment variables yet. CLI services (Volcengine arkcli, Alibaba bl) can be authenticated here.",
+  "envKey": "Variable name",
+  "envValue": "Variable value",
+  "envEdit": "Edit environment variable"
 }

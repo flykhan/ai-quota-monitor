@@ -1022,4 +1022,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String widgetUpdatedAt(String time) {
     return 'Updated $time';
   }
+
+  @override
+  String get sectionEnv => 'Environment variables';
+
+  @override
+  String get envHint => 'Inject auth variables for CLI services';
+
+  @override
+  String get envHintDetail =>
+      'For example BAILIAN_ACCESS_KEY_ID / BAILIAN_ACCESS_KEY_SECRET (Alibaba) or ARKCLI_AGENT_PLAN_API_KEY (Volcengine). Values live only in the system secure store and are redacted from logs and errors.';
+
+  @override
+  String get envAdd => 'Add';
+
+  @override
+  String get envEmpty =>
+      'No environment variables yet. CLI services (Volcengine arkcli, Alibaba bl) can be authenticated here.';
+
+  @override
+  String get envKey => 'Variable name';
+
+  @override
+  String get envValue => 'Variable value';
+
+  @override
+  String get envEdit => 'Edit environment variable';
 }

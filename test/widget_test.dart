@@ -257,6 +257,8 @@ void main() {
       'openrouter',
       'minimax-plan',
       'longcat',
+      // aliyun-token-plan now also offers the apiKey source (AK/SK).
+      'aliyun-token-plan',
     });
 
     await tester.tap(find.widgetWithText(ListTile, 'DeepSeek'));

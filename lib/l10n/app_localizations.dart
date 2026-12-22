@@ -1802,6 +1802,54 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'{time} 更新'**
   String widgetUpdatedAt(String time);
+
+  /// No description provided for @sectionEnv.
+  ///
+  /// In zh, this message translates to:
+  /// **'环境变量'**
+  String get sectionEnv;
+
+  /// No description provided for @envHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'给 CLI 服务注入认证变量'**
+  String get envHint;
+
+  /// No description provided for @envHintDetail.
+  ///
+  /// In zh, this message translates to:
+  /// **'例如 BAILIAN_ACCESS_KEY_ID / BAILIAN_ACCESS_KEY_SECRET（阿里云）、ARKCLI_AGENT_PLAN_API_KEY（火山）。值只保存在系统安全存储中，日志和错误信息会自动脱敏。'**
+  String get envHintDetail;
+
+  /// No description provided for @envAdd.
+  ///
+  /// In zh, this message translates to:
+  /// **'添加'**
+  String get envAdd;
+
+  /// No description provided for @envEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有环境变量。CLI 服务（火山 arkcli、阿里 bl）可以在这里配置认证。'**
+  String get envEmpty;
+
+  /// No description provided for @envKey.
+  ///
+  /// In zh, this message translates to:
+  /// **'变量名'**
+  String get envKey;
+
+  /// No description provided for @envValue.
+  ///
+  /// In zh, this message translates to:
+  /// **'变量值'**
+  String get envValue;
+
+  /// No description provided for @envEdit.
+  ///
+  /// In zh, this message translates to:
+  /// **'编辑环境变量'**
+  String get envEdit;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

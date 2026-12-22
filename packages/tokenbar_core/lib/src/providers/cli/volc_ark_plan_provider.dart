@@ -52,6 +52,7 @@ class VolcArkPlanProvider extends UsageProvider {
       'arkcli',
       ['usage', 'plan', '--format', 'json'],
       timeout: const Duration(seconds: 60),
+      environment: ctx.environment,
     );
     if (!result.ok) {
       final detail = result.errorLine;

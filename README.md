@@ -102,6 +102,14 @@ flutter build apk --debug
 - **备份**：keystore 与 `signing.env` 必须一起备份；云端是 AES-256 加密的 `android-keystores-<日期>.7z`（见 `~/Documents/AndroidKeystores/BACKUP.md`）。
 - **警告**：丢失 release keystore = 已安装 APK 无法再升级；泄露 = 可被冒充发布更新。不要提交到 Git，不要发到聊天/截图。
 
+## 环境变量
+
+设置 → **环境变量** 可以添加 key/value（例如 `BAILIAN_ACCESS_KEY_ID` / `BAILIAN_ACCESS_KEY_SECRET`、`ARKCLI_AGENT_PLAN_API_KEY`）。
+
+- 值只保存在系统安全存储（Android Keystore / Linux libsecret），不写 shared_preferences、不进日志。
+- CLI 子进程会收到这些变量；错误信息里的变量值会自动替换成 `***`。
+- 适合给 `bl` / `arkcli` 等 CLI 注入 AK/SK，避免在 shell 里导出。
+
 ## 安全与隐私
 
 - API Key / Cookie 只通过 `flutter_secure_storage` 存取（Android Keystore / Linux libsecret）；`AccountConfig.toJson()` 不包含密钥；同步 server 只收快照，不收凭证。
