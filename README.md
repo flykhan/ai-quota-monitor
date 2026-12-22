@@ -7,11 +7,11 @@
 ## 下载与发布
 
 - GitHub Releases：<https://github.com/flykhan/ai-quota-monitor/releases>
-- **v0.1.0** 产物：
-  - `tokenbar-v0.1.0-linux-x64.tar.gz`（解压后运行 `./token_bar`）
-  - `tokenbar-v0.1.0-android-arm64-v8a.apk`（绝大多数现代手机）
-  - `tokenbar-v0.1.0-android-armeabi-v7a.apk`（32 位老设备）
-  - `tokenbar-v0.1.0-android-x86_64.apk`（模拟器）
+- **v0.2.0** 产物：
+  - `tokenbar-v0.2.0-linux-x64.tar.gz`（解压后运行 `./token_bar`）
+  - `tokenbar-v0.2.0-android-arm64-v8a.apk`（绝大多数现代手机）
+  - `tokenbar-v0.2.0-android-armeabi-v7a.apk`（32 位老设备）
+  - `tokenbar-v0.2.0-android-x86_64.apk`（模拟器）
   - `SHA256SUMS.txt`（SHA-256 校验和）
 - Android release APK 使用本项目自建签名；后续升级必须使用同一 keystore。签名材料不提交到仓库。
 - 当前发布未签名/未公证 Windows、macOS、iOS 包；如需这些平台请自行构建。
@@ -51,7 +51,7 @@
 
 ## 构建与测试
 
-要求：Flutter **3.47.9**（Dart 3.13.7）。当前版本在 Linux x64 上已验证：`flutter analyze` 0 问题，525 个测试通过（app 211 + core 310 + server 4），Linux release 与 Android release/debug 构建通过。
+要求：Flutter **3.47.9**（Dart 3.13.7）。当前版本在 Linux x64 上已验证：`flutter analyze` 0 问题，548 个测试通过（app 211 + core 333 + server 4），Linux release 与 Android release/debug 构建通过。
 
 ```bash
 flutter pub get
@@ -86,10 +86,26 @@ flutter build apk --debug
 - 当前包名仍是 `dev.tokenbar.app`，minSdk 24 / targetSdk 36；release 构建需配置 `android/key.properties` 或对应环境变量。
 - 桌面小组件使用原生 `TokenBarWidgetProvider`；通知在 Android 13+ 需要 `POST_NOTIFICATIONS` 运行时权限。
 
+### Android 签名（release）
+
+- **keystore（构建）**：`~/.config/ai-quota-monitor/android-release.jks`
+- **keystore（权威备份）**：`~/Documents/AndroidKeystores/ai-quota-monitor/android-release.jks`
+- **alias**：`ai-quota-monitor`
+- **口令**：`signing.env` 的 `ANDROID_STORE_PASSWORD` / `ANDROID_KEY_PASSWORD`（文件权限 600）
+- **证书 SHA-256**：`F7:99:05:7F:0A:9D:AC:8D:BF:94:83:BD:9D:67:4F:54:7B:2E:2A:CD:1A:AD:F4:DC:41:06:E6:61:99:42:F5:46`
+- **构建**：
+  ```bash
+  set -a; . ~/.config/ai-quota-monitor/signing.env; set +a
+  flutter build apk --release --split-per-abi
+  ```
+- **备份**：keystore 与 `signing.env` 必须一起备份；云端是 AES-256 加密的 `android-keystores-<日期>.7z`（见 `~/Documents/AndroidKeystores/BACKUP.md`）。
+- **警告**：丢失 release keystore = 已安装 APK 无法再升级；泄露 = 可被冒充发布更新。不要提交到 Git，不要发到聊天/截图。
+
 ## 安全与隐私
 
-- API Key 只通过 `flutter_secure_storage` 存取（Android Keystore / Linux libsecret）；`AccountConfig.toJson()` 不包含密钥；同步 server 只收快照，不收凭证。
-- 不读取浏览器 Cookie、不读取本机 CLI 登录、不调用非公开接口；余额查询只向三个固定官方 HTTPS 主机发起请求（`api.deepseek.com`、`api.moonshot.cn` / `api.moonshot.ai`、`openrouter.ai`）。
+- API Key / Cookie 只通过 `flutter_secure_storage` 存取（Android Keystore / Linux libsecret）；`AccountConfig.toJson()` 不包含密钥；同步 server 只收快照，不收凭证。
+- 不读取浏览器 Cookie（LongCat 需要用户**手动粘贴** Cookie）、不读取本机 CLI 登录、不刷新第三方 token；余额查询只向厂商官方主机发起请求（`api.deepseek.com`、`api.moonshot.cn` / `api.moonshot.ai`、`openrouter.ai`、`api.minimax.cn` / `api.minimax.io`、`longcat.chat`），火山/阿里两家由本机官方 CLI（`arkcli` / `bl`）代查。
+- LongCat 是非官方控制台接口，会话会过期；`user-current` 响应含 token/phone，绝不写日志。
 - 可选自托管同步仍保留（仅快照）；可选的手动更新检查会访问 GitHub 上本仓库的 Releases；自动更新检查默认关闭。
 - 旧版 TokenBar 遗留的 Claude/Codex/Cursor 等账户不会触发任何本地凭据读取或非官方请求，可在账户页直接删除。
 
