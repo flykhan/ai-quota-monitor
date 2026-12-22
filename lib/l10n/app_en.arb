@@ -316,5 +316,12 @@
   "linuxEnvTest": "Test Linux environment",
   "linuxEnvTesting": "Preparing the Linux environment; the first run takes about 2–5 minutes…",
   "linuxEnvTestResult": "Linux environment self-test",
-  "linuxEnvNoOutput": "(no output)"
+  "linuxEnvNoOutput": "(no output)",
+  "linuxEnvTerminalTitle": "Linux terminal",
+  "linuxEnvTerminalHint": "Type a command and press Enter",
+  "linuxEnvTerminal": "Open Linux terminal",
+  "linuxEnvCheckUpdates": "Check CLI updates",
+  "linuxEnvUpgrade": "Upgrade CLIs",
+  "linuxEnvUpdating": "Working, please wait…",
+  "linuxEnvUpdateResult": "CLI updates"
 }

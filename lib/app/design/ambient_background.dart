@@ -182,7 +182,7 @@ class _BlobSprites {
   static const int size = 256;
 
   factory _BlobSprites.render(BackgroundPalette palette, bool isDark) {
-    final strength = isDark ? 0.42 : 0.5;
+    final strength = isDark ? 0.34 : 0.46;
     return _BlobSprites._(
       palette,
       isDark,

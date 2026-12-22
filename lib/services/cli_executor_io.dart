@@ -45,6 +45,10 @@ class ProcessCliExecutor implements CliExecutor {
   }
 
   @override
+  Future<CliResult> runShell(String command, {Duration timeout = const Duration(seconds: 120)}) =>
+      run('sh', ['-c', command], timeout: timeout);
+
+  @override
   Future<String> selfTest() async {
     final r = await run('bl', ['--version'], timeout: const Duration(seconds: 30));
     return 'bl: ${r.stdout.trim()}${r.stderr.trim()}';

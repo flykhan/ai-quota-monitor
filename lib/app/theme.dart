@@ -326,8 +326,8 @@ class AppTheme {
         thumbColor: const WidgetStatePropertyAll(Colors.white),
         trackColor: WidgetStateProperty.resolveWith(
           (s) => s.contains(WidgetState.selected)
-              ? (isDark ? const Color(0xFF32D74B) : const Color(0xFF34C759))
-              : (isDark ? const Color(0xFF454A5C) : const Color(0xFFD3D6E0)),
+              ? accent
+              : (isDark ? const Color(0xFF3A322C) : const Color(0xFFD8CFC6)),
         ),
         trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
       ),

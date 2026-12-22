@@ -494,6 +494,16 @@ class AppController extends ChangeNotifier {
     return cli.selfTest();
   }
 
+  Future<String> checkCliUpdates() =>
+      createCliExecutor(alpineMirror: settings.alpineMirror).checkUpdates();
+
+  Future<String> upgradeCli() => createCliExecutor(alpineMirror: settings.alpineMirror).upgradeAll();
+
+  Future<String> runProotShell(String command) async {
+    final r = await createCliExecutor(alpineMirror: settings.alpineMirror).runShell(command);
+    return '${r.stdout}${r.stderr}'.trim();
+  }
+
   Future<void> saveEnvVars(Map<String, String> next) async {
     envVars = {...next};
     await persistence.saveEnvVars(envVars);

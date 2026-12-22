@@ -29,7 +29,10 @@ class ProotCliExecutor implements CliExecutor {
   final String mirror;
 
   static const _channel = MethodChannel('dev.tokenbar.app/proot');
-  static const _asset = 'assets/alpine-rootfs.tar.gz';
+  static const _assetParts = [
+    'assets/alpine-rootfs.tar.gz.part1',
+    'assets/alpine-rootfs.tar.gz.part2',
+  ];
 
   static const _guestPath = '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin';
 
@@ -60,10 +63,17 @@ class ProotCliExecutor implements CliExecutor {
 
     if (!await File('${rootfs.path}/etc/alpine-release').exists()) {
       await rootfs.create(recursive: true);
-      final data = await rootBundle.load(_asset);
-      final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
       final archiveFile = File('${base.path}/rootfs.tar.gz');
-      await archiveFile.writeAsBytes(bytes, flush: true);
+      final sink = archiveFile.openWrite();
+      try {
+        for (final part in _assetParts) {
+          final data = await rootBundle.load(part);
+          sink.add(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes));
+        }
+      } finally {
+        await sink.close();
+      }
+      final bytes = await archiveFile.readAsBytes();
       var extracted = false;
       try {
         final tar = await Process.run('/system/bin/tar', ['-xzf', archiveFile.path, '-C', rootfs.path]);
@@ -119,6 +129,13 @@ class ProotCliExecutor implements CliExecutor {
     final env = await _ensure();
     final marker = File('${env.home}/.bootstrap-v1');
     if (await marker.exists()) return;
+    // The bundled rootfs already ships Node + the three CLIs; only bootstrap
+    // when they are missing (e.g. an older/trimmed rootfs).
+    final probe = await _runProot(env, 'command -v bl >/dev/null && command -v arkcli >/dev/null && command -v mmx >/dev/null');
+    if (probe.exitCode == 0) {
+      await marker.writeAsString('bundled');
+      return;
+    }
     final script = '''
 apk update >/dev/null 2>&1 || true
 apk add --no-cache nodejs npm >/dev/null 2>&1 || true
@@ -193,6 +210,51 @@ touch /root/.bootstrap-v1
       return await _runProot(env, command, timeout: timeout);
     } on CliUnavailable catch (e) {
       return CliResult(exitCode: 127, stdout: '', stderr: e.message);
+    }
+  }
+
+  /// Runs an arbitrary shell command inside the proot environment.
+  Future<CliResult> runShell(String command, {Duration timeout = const Duration(seconds: 120)}) async {
+    try {
+      final env = await _ensure();
+      await bootstrap();
+      return _runProot(env, command, timeout: timeout);
+    } on CliUnavailable catch (e) {
+      return CliResult(exitCode: 127, stdout: '', stderr: e.message);
+    }
+  }
+
+  /// Reports installed vs latest versions of the three bundled CLIs.
+  Future<String> checkUpdates() async {
+    try {
+      final env = await _ensure();
+      await bootstrap();
+      final r = await _runProot(
+        env,
+        'echo "== installed =="; bl --version; arkcli --version; mmx --version; '
+            'echo "== latest (npm) =="; '
+            'for p in bailian-cli @volcengine/ark-cli mmx-cli; do '
+            'printf "%s " "$p"; npm view "$p" version 2>/dev/null || echo "?"; done',
+        timeout: const Duration(seconds: 120),
+      );
+      return '${r.stdout}${r.stderr}'.trim();
+    } on CliUnavailable catch (e) {
+      return e.message;
+    }
+  }
+
+  /// Upgrades the three bundled CLIs to their latest npm versions.
+  Future<String> upgradeAll() async {
+    try {
+      final env = await _ensure();
+      final r = await _runProot(
+        env,
+        'npm i -g bailian-cli@latest @volcengine/ark-cli@latest mmx-cli@latest 2>&1 | tail -20',
+        timeout: const Duration(minutes: 10),
+      );
+      return '${r.stdout}${r.stderr}'.trim();
+    } on CliUnavailable catch (e) {
+      return e.message;
     }
   }
 

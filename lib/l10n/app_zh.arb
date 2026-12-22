@@ -707,5 +707,12 @@
   "linuxEnvTest": "测试 Linux 环境",
   "linuxEnvTesting": "正在准备 Linux 环境，首次约 2–5 分钟…",
   "linuxEnvTestResult": "Linux 环境自检",
-  "linuxEnvNoOutput": "（无输出）"
+  "linuxEnvNoOutput": "（无输出）",
+  "linuxEnvTerminalTitle": "Linux 终端",
+  "linuxEnvTerminalHint": "输入命令，回车执行",
+  "linuxEnvTerminal": "进入 Linux 终端",
+  "linuxEnvCheckUpdates": "检查 CLI 更新",
+  "linuxEnvUpgrade": "升级 CLI",
+  "linuxEnvUpdating": "正在执行，请稍候…",
+  "linuxEnvUpdateResult": "CLI 更新"
 }

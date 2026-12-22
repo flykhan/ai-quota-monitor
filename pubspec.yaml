@@ -46,6 +46,7 @@ flutter:
   uses-material-design: true
   generate: true
   assets:
-    - assets/alpine-rootfs.tar.gz
+    - assets/alpine-rootfs.tar.gz.part1
+    - assets/alpine-rootfs.tar.gz.part2
     - assets/icon/tokenbar.png
     - assets/provider_icons/

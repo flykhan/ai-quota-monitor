@@ -10,6 +10,7 @@ import '../../state/app_controller.dart';
 import '../../state/settings.dart';
 import '../../state/update_controller.dart';
 import '../update_dialog.dart';
+import 'proot_terminal_page.dart';
 import '../widgets/background_picker.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -304,6 +305,34 @@ class _LinuxEnvSectionState extends State<_LinuxEnvSection> {
     super.dispose();
   }
 
+  Future<void> _showReport(
+    BuildContext context,
+    AppController c,
+    String title,
+    Future<String> future,
+  ) async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.showSnackBar(SnackBar(content: Text(l.linuxEnvUpdating)));
+    String report;
+    try {
+      report = await future;
+    } catch (e) {
+      report = '$e';
+    }
+    if (!context.mounted) return;
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(title),
+        content: SingleChildScrollView(
+          child: Text(report.isEmpty ? l.linuxEnvNoOutput : report),
+        ),
+        actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(l.save))],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -374,6 +403,35 @@ class _LinuxEnvSectionState extends State<_LinuxEnvSection> {
                       ).showSnackBar(SnackBar(content: Text(l.alpineMirrorSaved)));
                     }
                   },
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              alignment: WrapAlignment.end,
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                GlassButton(
+                  kind: GlassButtonKind.ghost,
+                  compact: true,
+                  label: l.linuxEnvCheckUpdates,
+                  onPressed: () => _showReport(context, c, l.linuxEnvUpdateResult, c.checkCliUpdates()),
+                ),
+                GlassButton(
+                  kind: GlassButtonKind.ghost,
+                  compact: true,
+                  label: l.linuxEnvUpgrade,
+                  onPressed: () => _showReport(context, c, l.linuxEnvUpdateResult, c.upgradeCli()),
+                ),
+                GlassButton(
+                  kind: GlassButtonKind.ghost,
+                  compact: true,
+                  icon: Icons.terminal,
+                  label: l.linuxEnvTerminal,
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => const ProotTerminalPage()),
+                  ),
                 ),
               ],
             ),

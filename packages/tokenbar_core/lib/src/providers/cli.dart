@@ -31,4 +31,14 @@ abstract class CliExecutor {
   /// Optional diagnostic: verify the executor can run a real command.
   /// Returns a human-readable report (empty when not supported).
   Future<String> selfTest() async => '';
+
+  /// Optional: report installed vs latest versions of the bundled CLIs.
+  Future<String> checkUpdates() async => '';
+
+  /// Optional: upgrade the bundled CLIs to their latest versions.
+  Future<String> upgradeAll() async => '';
+
+  /// Optional: run an arbitrary shell command (terminal page).
+  Future<CliResult> runShell(String command, {Duration timeout = const Duration(seconds: 120)}) async =>
+      CliResult(exitCode: 127, stdout: '', stderr: 'shell is not available on this platform');
 }

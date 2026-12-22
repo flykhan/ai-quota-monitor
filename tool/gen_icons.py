@@ -147,81 +147,65 @@ def render(px: int, *, shape: str = "squircle", top: float = 0.72, bottom: float
     ox = (size - inner) / 2
     oy = (size - inner) / 2
 
-    # --- Lens / aperture mark -------------------------------------------
+    # --- Q monogram (QuotaLens) -----------------------------------------
     cx = size / 2
-    cy = size / 2
-    R = inner * (0.36 if small else 0.37)
+    cy = size * (0.47 if not small else 0.48)
+    R = inner * (0.27 if small else 0.27)
+    thickness = R * (0.30 if small else 0.30)
 
-    # Drop shadow under the lens.
+    # Drop shadow under the Q.
     if not small:
         sh = Image.new("L", (size, size), 0)
         ImageDraw.Draw(sh).ellipse(
-            (cx - R * 1.02, cy - R * 1.02 + R * 0.10, cx + R * 1.02, cy + R * 1.02 + R * 0.10),
-            fill=150,
+            (cx - R, cy - R + R * 0.10, cx + R, cy + R + R * 0.10), fill=150
         )
         sh = sh.filter(ImageFilter.GaussianBlur(size * 0.020))
         shadow = Image.new("RGBA", (size, size), (0, 0, 0, 0))
         shadow.putalpha(sh)
         canvas = Image.alpha_composite(canvas, shadow)
 
-    # Inner glass: radial gradient, lighter at the upper-left.
-    glass_mask = Image.new("L", (size, size), 0)
-    ImageDraw.Draw(glass_mask).ellipse((cx - R * 0.86, cy - R * 0.86, cx + R * 0.86, cy + R * 0.86), fill=255)
-    ys, xs = np.mgrid[0:size, 0:size].astype(np.float32)
-    gd = np.sqrt((xs - (cx - R * 0.30)) ** 2 + (ys - (cy - R * 0.34)) ** 2) / (R * 1.25)
-    gd = np.clip(gd, 0, 1)
-    g0 = np.array(GLASS_TOP, np.float32)
-    g1 = np.array(GLASS_BOTTOM, np.float32)
-    glass_rgb = g0[None, None, :] + (g1 - g0)[None, None, :] * gd[:, :, None]
-    glass = Image.fromarray(np.clip(glass_rgb, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
-    glass.putalpha(glass_mask)
-    canvas = Image.alpha_composite(canvas, glass)
-
-    # Outer ring: linear amber -> coral gradient, thick.
+    # Ring: gradient amber -> coral.
     ring_mask = Image.new("L", (size, size), 0)
     d = ImageDraw.Draw(ring_mask)
     d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=255)
-    d.ellipse((cx - R * 0.80, cy - R * 0.80, cx + R * 0.80, cy + R * 0.80), fill=0)
+    d.ellipse((cx - R + thickness, cy - R + thickness, cx + R - thickness, cy + R - thickness), fill=0)
     ring_rgb = _gradient(size, LENS_TOP, LENS_BOTTOM, vertical=True)
     ring = Image.fromarray(np.clip(ring_rgb, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
     ring.putalpha(ring_mask)
     canvas = Image.alpha_composite(canvas, ring)
 
-    # Aperture: six blades around a hexagonal pupil.
-    pupil_r = R * (0.30 if small else 0.32)
-    blade = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    bd = ImageDraw.Draw(blade)
-    import math
-    pts = []
-    for i in range(6):
-        a = math.radians(60 * i - 90)
-        pts.append((cx + pupil_r * math.cos(a), cy + pupil_r * math.sin(a)))
-    bd.polygon(pts, fill=(18, 13, 10, 255))
-    # Blade edges from the pupil vertices to the ring.
-    for i in range(6):
-        a = math.radians(60 * i - 90)
-        x1 = cx + pupil_r * math.cos(a)
-        y1 = cy + pupil_r * math.sin(a)
-        x2 = cx + R * 0.80 * math.cos(a + math.radians(30))
-        y2 = cy + R * 0.80 * math.sin(a + math.radians(30))
-        bd.line((x1, y1, x2, y2), fill=(255, 176, 103, 150), width=max(1, int(size * 0.006)))
-    canvas = Image.alpha_composite(canvas, blade)
+    # Tail: a thick diagonal stroke from the lower-right of the ring.
+    tail = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    td = ImageDraw.Draw(tail)
+    td.line(
+        (cx + R * 0.52, cy + R * 0.52, cx + R * 1.22, cy + R * 1.22),
+        fill=LENS_BOTTOM + (255,),
+        width=max(4, int(thickness * 0.95)),
+    )
+    canvas = Image.alpha_composite(canvas, tail)
 
-    # Specular highlight on the upper-left of the glass.
+    # Pupil dot.
+    pupil_r = R * (0.16 if small else 0.17)
+    dot = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(dot).ellipse((cx - pupil_r, cy - pupil_r, cx + pupil_r, cy + pupil_r), fill=255)
+    dl = Image.new("RGBA", (size, size), (255, 209, 102, 0))
+    dl.putalpha(dot)
+    canvas = Image.alpha_composite(canvas, dl)
+
+    # Specular highlight on the upper-left of the ring.
     if not small:
         hl = Image.new("L", (size, size), 0)
-        hd = ImageDraw.Draw(hl)
-        hd.arc(
-            (cx - R * 0.72, cy - R * 0.72, cx + R * 0.72, cy + R * 0.72),
+        ImageDraw.Draw(hl).arc(
+            (cx - R, cy - R, cx + R, cy + R),
             start=200,
-            end=250,
-            fill=170,
-            width=max(2, int(size * 0.012)),
+            end=255,
+            fill=150,
+            width=max(2, int(thickness * 0.30)),
         )
         hl = hl.filter(ImageFilter.GaussianBlur(size * 0.004))
-        white = Image.new("RGBA", (size, size), (255, 255, 255, 0))
-        white.putalpha(hl)
-        canvas = Image.alpha_composite(canvas, white)
+        wl = Image.new("RGBA", (size, size), (255, 255, 255, 0))
+        wl.putalpha(hl)
+        canvas = Image.alpha_composite(canvas, wl)
 
     if not small and not full_bleed:
         # Top gloss: a faint white wash fading downward, clipped to the tile.
