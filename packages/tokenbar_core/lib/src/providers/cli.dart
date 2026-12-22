@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 /// Result of running a local CLI tool (e.g. `arkcli`, `bl`).
 class CliResult {
   const CliResult({required this.exitCode, required this.stdout, required this.stderr});
@@ -12,7 +14,24 @@ class CliResult {
   String get errorLine {
     for (final line in stderr.split(RegExp(r'\r?\n'))) {
       final trimmed = line.trim();
-      if (trimmed.isNotEmpty) return trimmed;
+      if (trimmed.isEmpty) continue;
+      // Some CLIs (bl) print a JSON error object; show its message + hint
+      // instead of dumping the raw JSON into the UI.
+      if (trimmed.startsWith('{')) {
+        try {
+          final map = jsonDecode(trimmed);
+          final error = map is Map ? map['error'] : null;
+          if (error is Map && error['message'] is String) {
+            final hint = error['hint'];
+            return hint is String && hint.isNotEmpty
+                ? '${error['message']}（$hint）'
+                : error['message'] as String;
+          }
+        } on FormatException {
+          // Not JSON after all: fall through to the raw line.
+        }
+      }
+      return trimmed;
     }
     return '';
   }
