@@ -1,0 +1,98 @@
+# AI Quota Monitor（TokenBar 官方 API 优先 fork）
+
+一个面向 **Linux 桌面 + Android** 的 AI 余额查看工具：只通过厂商**官方公开 API** 查询账户余额，凭证只保存在本机系统安全存储中。本项目基于 [TokenBar](https://github.com/lwh0630/TokenBar)（MIT）裁剪改造。
+
+> 当前为最小可用 fork：只暴露以下 3 家官方接口；Claude / Codex / Cursor / Copilot / GLM / MiniMax 等 provider 的实现文件仍在仓库中（未注册、不会出现在 UI 或刷新路径中），后续按需重新接入。
+
+## 下载与发布
+
+- GitHub Releases：<https://github.com/flykhan/ai-quota-monitor/releases>
+- **v0.1.0** 产物：
+  - `tokenbar-v0.1.0-linux-x64.tar.gz`（解压后运行 `./token_bar`）
+  - `tokenbar-v0.1.0-android-arm64-v8a.apk`（绝大多数现代手机）
+  - `tokenbar-v0.1.0-android-armeabi-v7a.apk`（32 位老设备）
+  - `tokenbar-v0.1.0-android-x86_64.apk`（模拟器）
+  - `SHA256SUMS.txt`（SHA-256 校验和）
+- Android release APK 使用本项目自建签名；后续升级必须使用同一 keystore。签名材料不提交到仓库。
+- 当前发布未签名/未公证 Windows、macOS、iOS 包；如需这些平台请自行构建。
+
+## 已支持服务
+
+| 服务 | 查询内容 | 凭证 | 官方接口 |
+| --- | --- | --- | --- |
+| **DeepSeek** | 账户余额（多币种；总额 / 充值 / 赠送） | API Key | `GET https://api.deepseek.com/user/balance` |
+| **Kimi / Moonshot 开放平台** | 可用余额 / 现金余额 / 代金券余额（中国站 / 国际站） | API Key | `GET https://api.moonshot.cn/v1/users/me/balance` / `https://api.moonshot.ai/v1/users/me/balance` |
+| **OpenRouter** | Credits 余额（需 Management Key）+ 当前 Key 限额/用量 | Management Key / API Key | `GET https://openrouter.ai/api/v1/credits`、`GET https://openrouter.ai/api/v1/key` |
+
+- OpenRouter 普通推理 Key 只能拿到 **Key 级限额/用量**，不是账户 Credits 余额；账户余额需要 Management Key 或管理员创建的个人 Key。
+- DeepSeek 没有官方 token 用量 API，本工具只显示官方余额；DeepSeek 平台 `userToken` 路径已移除。
+- Kimi 中国站与国际站 Key 不互通，添加账户时需选对区域。
+
+## 相对上游的改动
+
+- **裁剪 provider**：`ProviderRegistry` 只注册 DeepSeek、Moonshot/Kimi、OpenRouter；UI 服务列表、演示数据、provider 图标同步裁剪。
+- **安全加固**：
+  - 移除安全存储失败时的明文 `fallback.<key>` 写入；密钥只进系统密钥库（Linux libsecret / Android Keystore）。安全存储不可用时密钥**仅本次会话保存在内存**，重启后需重新输入。
+  - 应用不再读取浏览器 Cookie、不执行 CLI 回退、不刷新 Claude OAuth token；设置页移除了数据源开关并将默认值改为关闭。
+  - DeepSeek 只保留官方 API Key 字段，移除平台 `userToken` 选项。
+  - 自动更新检查默认关闭（`autoCheckUpdates = false`）。
+- **DeepSeek 解析**：保留 `balance_infos` 中所有币种，缺失/空余额返回错误而不是静默显示 0；单币种时保持原有 credit id，多币种按币种生成独立行。
+- **Linux 构建**：`linux/CMakeLists.txt` 的编译选项增加 `-Wno-deprecated-declarations`，修复新 clang/libayatana 下 `tray_manager 0.5.0` 因弃用警告失败的问题（无需再手动设置 `CXXFLAGS`）。
+- **文档**：上游 README 归档为 `README.upstream.md` / `README.upstream.zh-CN.md`。
+
+## 构建与测试
+
+要求：Flutter **3.47.9**（Dart 3.13.7）。当前版本在 Linux x64 上已验证：`flutter analyze` 0 问题，525 个测试通过（app 211 + core 310 + server 4），Linux release 与 Android release/debug 构建通过。
+
+```bash
+flutter pub get
+flutter analyze
+flutter test
+(cd packages/tokenbar_core && dart test)
+(cd packages/tokenbar_server && dart test)
+```
+
+### Linux（x64）
+
+系统依赖（Debian/Ubuntu 名称）：`clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libsecret-1-dev libayatana-appindicator3-dev`。
+
+```bash
+flutter build linux --release
+# 产物：build/linux/x64/release/bundle/（约 30 MB）
+```
+
+- 运行需要 GTK 3、`libsecret`（需有已解锁的 keyring，如 GNOME Keyring / KWallet）和 `libayatana-appindicator3`。
+- Linux 托盘只提供菜单（无左键弹面板）；GNOME 需要安装 AppIndicator 扩展。
+- 托盘不可用或没有 keyring 时会降级（窗口模式 / 本次会话输入），但 Linux 构建目前仍未在真机完整验证。
+
+### Android
+
+需要 JDK 17 + Android SDK（platform 36、build-tools 36.0.0；首次构建会自动安装 NDK 28.2 与 CMake 3.22.1）。
+
+```bash
+flutter build apk --debug
+# 产物：build/app/outputs/flutter-apk/app-debug.apk（约 170 MB，含 arm64-v8a / armeabi-v7a / x86_64）
+```
+
+- 当前包名仍是 `dev.tokenbar.app`，minSdk 24 / targetSdk 36；release 构建需配置 `android/key.properties` 或对应环境变量。
+- 桌面小组件使用原生 `TokenBarWidgetProvider`；通知在 Android 13+ 需要 `POST_NOTIFICATIONS` 运行时权限。
+
+## 安全与隐私
+
+- API Key 只通过 `flutter_secure_storage` 存取（Android Keystore / Linux libsecret）；`AccountConfig.toJson()` 不包含密钥；同步 server 只收快照，不收凭证。
+- 不读取浏览器 Cookie、不读取本机 CLI 登录、不调用非公开接口；余额查询只向三个固定官方 HTTPS 主机发起请求（`api.deepseek.com`、`api.moonshot.cn` / `api.moonshot.ai`、`openrouter.ai`）。
+- 可选自托管同步仍保留（仅快照）；可选的手动更新检查会访问 GitHub 上本仓库的 Releases；自动更新检查默认关闭。
+- 旧版 TokenBar 遗留的 Claude/Codex/Cursor 等账户不会触发任何本地凭据读取或非官方请求，可在账户页直接删除。
+
+## 已知限制 / 后续
+
+- 只覆盖 3 家官方余额接口；MiniMax M Plan / GLM Coding Plan 等套餐额度留待后续按官方文档接入。
+- 应用显示名和包名仍为 TokenBar / `dev.tokenbar.app`（更新检查已指向本 fork 仓库 `flykhan/ai-quota-monitor`）；正式品牌化发布前可再重命名。
+- 未在真实设备上验证 Linux 托盘/Flatpak、Android 小组件/Doze 行为；首次使用请先在目标机器上跑通。
+- 上游的 `.github/release` 工作流仍按原 TokenBar 名称/流水线编写；本仓库的 v0.1.0 发布由本地构建产物手动上传，后续可再改写 CI。
+
+## 上游与许可证
+
+- 基于 [lwh0630/TokenBar](https://github.com/lwh0630/TokenBar) 提交 `ac17a9c`，MIT License；保留 `LICENSE` 与 `NOTICE.md`（其中包含 CodexBar 的 MIT 归属）。
+- Provider 头像来自 CodexBar（MIT），为各自厂商商标；品牌化发布前请确认使用方式。
+- 本项目与 DeepSeek、月之暗面、OpenRouter、TokenBar 官方均无关联。
