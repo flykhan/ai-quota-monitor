@@ -23,17 +23,33 @@ class AliyunTokenPlanProvider extends UsageProvider {
   int get brandColor => 0xFFFF6A00;
 
   @override
-  List<SourceType> get supportedSources => const [SourceType.localCli];
+  List<SourceType> get supportedSources => const [SourceType.localCli, SourceType.apiKey];
 
   @override
   String get localSourceLabel => '本机 bl CLI';
 
   @override
-  List<ProviderField> get fields => const [];
+  List<ProviderField> get fields => const [
+    ProviderField(
+      key: 'accessKeyId',
+      label: 'Access Key ID（可选）',
+      required: false,
+      envVars: ['BAILIAN_ACCESS_KEY_ID', 'ALIBABA_CLOUD_ACCESS_KEY_ID'],
+      help: '用于无人值守查询；不填则使用 bl 的控制台登录态',
+    ),
+    ProviderField(
+      key: 'accessKeySecret',
+      label: 'Access Key Secret（可选）',
+      required: false,
+      envVars: ['BAILIAN_ACCESS_KEY_SECRET', 'ALIBABA_CLOUD_ACCESS_KEY_SECRET'],
+    ),
+  ];
 
   @override
   String get setupHint =>
-      '需要先安装 bailian-cli 并登录：`npm i -g bailian-cli`，然后 `bl auth login --oauth`。'
+      '需要先安装 bailian-cli（`npm i -g bailian-cli`）。两种认证：'
+      '① 填 Access Key ID / Secret（无人值守，推荐）；'
+      '② 不填，先用 `bl auth login --oauth` 登录控制台。'
       '读取个人版 Token Plan 的 5 小时 / 7 天 / 月额度。';
 
   @override
@@ -48,16 +64,25 @@ class AliyunTokenPlanProvider extends UsageProvider {
     if (cli == null) {
       throw ProviderException('当前平台无法运行 bl', hint: '请在 Linux 桌面端使用，或通过服务器同步查看');
     }
+    final values = FieldValues.of(this, account);
+    final akId = values['accessKeyId'];
+    final akSecret = values['accessKeySecret'];
+    final env = (akId != null && akSecret != null)
+        ? {'BAILIAN_ACCESS_KEY_ID': akId, 'BAILIAN_ACCESS_KEY_SECRET': akSecret}
+        : null;
     final result = await cli.run(
       'bl',
       ['usage', 'token-plan', '--output', 'json'],
       timeout: const Duration(seconds: 60),
+      environment: env,
     );
     if (!result.ok) {
       final detail = result.errorLine;
       throw ProviderException(
         'bl 执行失败（${result.exitCode}）${detail.isEmpty ? '' : '：$detail'}',
-        hint: '运行 `bl auth login --oauth` 登录阿里云百炼',
+        hint: env == null
+            ? '填 Access Key ID / Secret，或运行 `bl auth login --oauth` 登录'
+            : '检查 Access Key 是否有 Token Plan 查询权限',
       );
     }
 

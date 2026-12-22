@@ -148,14 +148,17 @@ class _FakeCli implements CliExecutor {
 
   final CliResult result;
   final calls = <(String, List<String>)>[];
+  final environments = <Map<String, String>?>[];
 
   @override
   Future<CliResult> run(
     String program,
     List<String> args, {
     Duration timeout = const Duration(seconds: 30),
+    Map<String, String>? environment,
   }) async {
     calls.add((program, args));
+    environments.add(environment);
     return result;
   }
 }
@@ -219,6 +222,27 @@ void _volcTests() {
       expect(s.windows.single.id, 'ark-coding-session');
       expect(s.windows.single.label, '5 小时');
       expect(s.windows.single.usedPercent, 12.5);
+    });
+
+    test('passes AK/SK to the CLI when configured', () async {
+      final cli = _FakeCli(const CliResult(exitCode: 0, stdout: _aliyunJson, stderr: ''));
+      final provider = ProviderRegistry.instance.byId('aliyun-token-plan')!;
+      final s = await provider.fetchSafely(
+        AccountConfig(
+          id: 'a',
+          providerId: 'aliyun-token-plan',
+          label: 'aliyun',
+          sourceType: SourceType.apiKey,
+          secret: SecretBundle.encode({'accessKeyId': 'ak-id', 'accessKeySecret': 'ak-secret'}),
+        ),
+        FetchContext(cli: cli, clock: () => DateTime.utc(2026, 12, 22, 12)),
+      );
+      expect(s.error, isNull);
+      expect(cli.calls.single.$2, ['usage', 'token-plan', '--output', 'json']);
+      expect(cli.environments.single, {
+        'BAILIAN_ACCESS_KEY_ID': 'ak-id',
+        'BAILIAN_ACCESS_KEY_SECRET': 'ak-secret',
+      });
     });
 
     test('reports a missing CLI', () async {

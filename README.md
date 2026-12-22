@@ -25,14 +25,15 @@
 | **OpenRouter** | Credits 余额（需 Management Key）+ 当前 Key 限额/用量 | Management Key / API Key | `GET https://openrouter.ai/api/v1/credits`、`GET https://openrouter.ai/api/v1/key` | Linux + Android |
 | **MiniMax M Plan** | 5 小时 / 周额度（百分比 + 重置时间） | M Plan 订阅 Key | `GET https://api.minimax.cn/backend/account/token_plan/remains_percent` | Linux + Android |
 | **火山方舟 Agent Plan** | 5 小时 / 周 / 月额度（个人版 / 团队版 / 共享池） | 本机 `arkcli` 登录态 | `arkcli usage plan --format json` | 仅 Linux 桌面 |
-| **阿里云百炼 Token Plan** | 5 小时 / 7 天 / 月额度（个人版） | 本机 `bl` 控制台登录态 | `bl usage token-plan --output json` | 仅 Linux 桌面 |
+| **阿里云百炼 Token Plan** | 5 小时 / 7 天 / 月额度（个人版） | 本机 `bl` + AK/SK 或控制台登录态 | `bl usage token-plan --output json` | 仅 Linux 桌面 |
 | **LongCat** | 资源包 / 加油包 token 额度 | 粘贴 `longcat.chat` Cookie | 控制台接口（非官方） | Linux + Android |
 
 - OpenRouter 普通推理 Key 只能拿到 **Key 级限额/用量**，不是账户 Credits 余额；账户余额需要 Management Key 或管理员创建的个人 Key。
 - DeepSeek 没有官方 token 用量 API，本工具只显示官方余额；DeepSeek 平台 `userToken` 路径已移除。
 - Kimi 中国站与国际站 Key 不互通，添加账户时需选对区域。
 - MiniMax 的 M Plan 订阅 Key 与按量 API Key 不通用；按量余额需要 Admin Key（本工具不展示）。
-- 火山 / 阿里两家是**本机官方 CLI 适配器**：需要先安装并登录 `arkcli` / `bl`，仅桌面端可用；Android 上不会显示这两家。
+- 火山 / 阿里两家是**本机官方 CLI 适配器**：需要先安装 `arkcli` / `bl`，仅桌面端可用；Android 上不会显示这两家。
+- 阿里云的 `bl` 支持两种认证：填 **Access Key ID / Secret**（无人值守，推荐），或先用 `bl auth login --oauth` 登录控制台。AK/SK 通过 `BAILIAN_ACCESS_KEY_ID` / `BAILIAN_ACCESS_KEY_SECRET` 注入子进程，不落盘、不进日志。
 - LongCat 没有官方 API Key 余额接口，只能粘贴登录后的 Cookie（非官方接口，可能失效）；API Key 仅用于推理。
 
 ## 相对上游的改动

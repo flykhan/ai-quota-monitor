@@ -21,5 +21,10 @@ class CliResult {
 /// Runs local CLI tools. Desktop only; the app implements this with
 /// `Process.run`, tests use a fake.
 abstract class CliExecutor {
-  Future<CliResult> run(String program, List<String> args, {Duration timeout});
+  Future<CliResult> run(
+    String program,
+    List<String> args, {
+    Duration timeout,
+    Map<String, String>? environment,
+  });
 }

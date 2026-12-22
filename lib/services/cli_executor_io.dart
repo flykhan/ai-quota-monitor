@@ -16,6 +16,7 @@ class ProcessCliExecutor implements CliExecutor {
     String program,
     List<String> args, {
     Duration timeout = const Duration(seconds: 30),
+    Map<String, String>? environment,
   }) async {
     try {
       final result = await Process.run(
@@ -23,6 +24,7 @@ class ProcessCliExecutor implements CliExecutor {
         args,
         stdoutEncoding: utf8,
         stderrEncoding: utf8,
+        environment: environment,
       ).timeout(timeout);
       return CliResult(
         exitCode: result.exitCode,

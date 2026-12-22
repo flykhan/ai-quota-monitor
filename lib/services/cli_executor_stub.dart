@@ -9,6 +9,7 @@ class ProcessCliExecutor implements CliExecutor {
     String program,
     List<String> args, {
     Duration timeout = const Duration(seconds: 30),
+    Map<String, String>? environment,
   }) async => CliResult(
     exitCode: 127,
     stdout: '',
