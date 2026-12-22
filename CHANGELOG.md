@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.2.1 (2026-12-22)
+
+### Added
+- **应用内环境变量配置**：设置 → 环境变量，可添加/编辑/删除 key/value；值只存系统安全存储（Android Keystore / Linux libsecret），CLI 子进程会收到这些变量，错误信息里的值自动替换为 `***`。
+- 阿里云 `bl` 适配器支持 **AK/SK**：可填 Access Key ID / Secret，或复用应用级环境变量（`BAILIAN_ACCESS_KEY_ID` / `BAILIAN_ACCESS_KEY_SECRET`），无需先跑 `bl auth login`。
+- `CliExecutor` 增加 `environment` 参数；`FetchContext.environment` 注入应用级变量。
+
+### Changed
+- 火山 `arkcli` 适配器也会收到应用级环境变量（如 `ARKCLI_AGENT_PLAN_API_KEY`）。
+
 ## v0.2.0 (2026-12-22)
 
 新增 4 家套餐/余额 provider，覆盖 dsh-tui 已配置的四个渠道。

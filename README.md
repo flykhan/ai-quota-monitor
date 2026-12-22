@@ -7,11 +7,11 @@
 ## 下载与发布
 
 - GitHub Releases：<https://github.com/flykhan/ai-quota-monitor/releases>
-- **v0.2.0** 产物：
-  - `tokenbar-v0.2.0-linux-x64.tar.gz`（解压后运行 `./token_bar`）
-  - `tokenbar-v0.2.0-android-arm64-v8a.apk`（绝大多数现代手机）
-  - `tokenbar-v0.2.0-android-armeabi-v7a.apk`（32 位老设备）
-  - `tokenbar-v0.2.0-android-x86_64.apk`（模拟器）
+- **v0.2.1** 产物：
+  - `tokenbar-v0.2.1-linux-x64.tar.gz`（解压后运行 `./token_bar`）
+  - `tokenbar-v0.2.1-android-arm64-v8a.apk`（绝大多数现代手机）
+  - `tokenbar-v0.2.1-android-armeabi-v7a.apk`（32 位老设备）
+  - `tokenbar-v0.2.1-android-x86_64.apk`（模拟器）
   - `SHA256SUMS.txt`（SHA-256 校验和）
 - Android release APK 使用本项目自建签名；后续升级必须使用同一 keystore。签名材料不提交到仓库。
 - 当前发布未签名/未公证 Windows、macOS、iOS 包；如需这些平台请自行构建。
@@ -52,7 +52,7 @@
 
 ## 构建与测试
 
-要求：Flutter **3.47.9**（Dart 3.13.7）。当前版本在 Linux x64 上已验证：`flutter analyze` 0 问题，548 个测试通过（app 211 + core 333 + server 4），Linux release 与 Android release/debug 构建通过。
+要求：Flutter **3.47.9**（Dart 3.13.7）。当前版本在 Linux x64 上已验证：`flutter analyze` 0 问题，549 个测试通过（app 211 + core 334 + server 4），Linux release 与 Android release/debug 构建通过。
 
 ```bash
 flutter pub get
