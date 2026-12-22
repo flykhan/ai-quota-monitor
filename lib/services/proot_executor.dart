@@ -171,7 +171,12 @@ class ProotCliExecutor implements CliExecutor {
       }
       var extracted = false;
       try {
-        final tar = await Process.run('/system/bin/tar', ['-xzf', archiveFile.path, '-C', rootfs.path]);
+        final tar = await Process.run('/system/bin/tar', [
+          '-xzf',
+          archiveFile.path,
+          '-C',
+          rootfs.path,
+        ]);
         extracted = tar.exitCode == 0;
       } on ProcessException {
         extracted = false;
@@ -245,7 +250,10 @@ class ProotCliExecutor implements CliExecutor {
     if (await marker.exists()) return;
     // The bundled rootfs already ships Node + the three CLIs; only bootstrap
     // when they are missing (e.g. an older/trimmed rootfs).
-    final probe = await _runProot(env, 'command -v bl >/dev/null && command -v arkcli >/dev/null && command -v mmx >/dev/null');
+    final probe = await _runProot(
+      env,
+      'command -v bl >/dev/null && command -v arkcli >/dev/null && command -v mmx >/dev/null',
+    );
     if (probe.exitCode == 0) {
       await marker.writeAsString('bundled');
       return;
@@ -324,7 +332,10 @@ npm i -g bailian-cli@2.25.0 @volcengine/ark-cli@1.0.101 mmx-cli@1.0.31
 
   /// Runs an arbitrary shell command inside the proot environment.
   @override
-  Future<CliResult> runShell(String command, {Duration timeout = const Duration(seconds: 120)}) async {
+  Future<CliResult> runShell(
+    String command, {
+    Duration timeout = const Duration(seconds: 120),
+  }) async {
     try {
       final env = await _ensure();
       await bootstrap();
@@ -343,9 +354,9 @@ npm i -g bailian-cli@2.25.0 @volcengine/ark-cli@1.0.101 mmx-cli@1.0.31
       final r = await _runProot(
         env,
         'echo "== installed =="; bl --version; arkcli --version; mmx --version; '
-            'echo "== latest (npm) =="; '
-            'for p in bailian-cli @volcengine/ark-cli mmx-cli; do '
-            'printf "%s " "\$p"; npm view "\$p" version 2>/dev/null || echo "?"; done',
+        'echo "== latest (npm) =="; '
+        'for p in bailian-cli @volcengine/ark-cli mmx-cli; do '
+        'printf "%s " "\$p"; npm view "\$p" version 2>/dev/null || echo "?"; done',
         timeout: const Duration(seconds: 120),
       );
       return '${r.stdout}${r.stderr}'.trim();

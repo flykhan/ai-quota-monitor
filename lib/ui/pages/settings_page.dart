@@ -447,9 +447,7 @@ class _LinuxEnvSectionState extends State<_LinuxEnvSection> {
                   onPressed: () {
                     final mirror = c.settings.alpineMirror;
                     Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => ProotTerminalPage(mirror: mirror),
-                      ),
+                      MaterialPageRoute<void>(builder: (_) => ProotTerminalPage(mirror: mirror)),
                     );
                   },
                 ),

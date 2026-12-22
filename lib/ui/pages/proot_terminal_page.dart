@@ -37,12 +37,11 @@ abstract interface class PtySession {
 ///
 /// [rows] / [columns] are only the *initial* size: once the terminal has laid
 /// out, xterm reports the exact grid and the page calls [PtySession.resize].
-typedef PtyStarter =
-    Future<PtySession> Function({
-        required ProotRuntime runtime,
-        required int rows,
-        required int columns,
-    });
+typedef PtyStarter = Future<PtySession> Function({
+  required ProotRuntime runtime,
+  required int rows,
+  required int columns,
+});
 
 /// Production [PtyStarter]: spawns `proot … /bin/sh -l` on a real pty.
 Future<PtySession> startProotPty({
@@ -140,11 +139,7 @@ class _ProotTerminalPageState extends State<ProotTerminalPage> {
   void initState() {
     super.initState();
     _controller = TerminalController();
-    _terminal = Terminal(
-      maxLines: 10000,
-      onOutput: _sendToGuest,
-      onResize: _onTerminalResize,
-    );
+    _terminal = Terminal(maxLines: 10000, onOutput: _sendToGuest, onResize: _onTerminalResize);
     unawaited(_start());
   }
 
@@ -178,8 +173,12 @@ class _ProotTerminalPageState extends State<ProotTerminalPage> {
       // The pty may have been created before the first layout, so make sure it
       // matches the grid xterm measured.
       pty.resize(_grid.rows, _grid.columns);
-      _output = pty.output.cast<List<int>>().bind(const Utf8Decoder()).listen(_onGuestOutput);
-      unawaited(pty.exitCode.then(_onGuestExit));
+      _output = pty.output.cast<List<int>>().transform(const Utf8Decoder()).listen((data) {
+        // Ignore stragglers from a pty that was replaced by a restart.
+        if (!mounted || !identical(_pty, pty) || data.isEmpty) return;
+        _terminal.write(data);
+      });
+      unawaited(pty.exitCode.then((code) => _onGuestExit(pty, code)));
       _terminal.write('\r\n${l.linuxEnvTerminalWelcome}\r\n');
     } catch (e) {
       if (!mounted) return;
@@ -192,13 +191,9 @@ class _ProotTerminalPageState extends State<ProotTerminalPage> {
 
   Future<ProotRuntime> _loadRuntime() => ProotCliExecutor(mirror: widget.mirror).runtime();
 
-  void _onGuestOutput(String data) {
-    if (!mounted || data.isEmpty) return;
-    _terminal.write(data);
-  }
-
-  void _onGuestExit(int code) {
-    if (!mounted) return;
+  void _onGuestExit(PtySession pty, int code) {
+    // A pty killed by a restart must not report its exit code.
+    if (!mounted || !identical(_pty, pty)) return;
     setState(() => _exitCode = code);
   }
 
@@ -221,19 +216,22 @@ class _ProotTerminalPageState extends State<ProotTerminalPage> {
     _terminal.write('\x1b[2J\x1b[3J\x1b[H');
   }
 
-  Future<void> _restart() async {
+  void _restart() {
     final output = _output;
     _output = null;
-    if (output != null) await output.cancel();
-    _pty?.kill();
+    // Cancelling can wait on the transformer's sink, so it must not block the
+    // restart: fire and forget.
+    if (output != null) unawaited(output.cancel());
+    final pty = _pty;
     _pty = null;
+    pty?.kill();
     if (!mounted) return;
     setState(() {
       _starting = true;
       _error = null;
       _exitCode = null;
     });
-    await _start();
+    unawaited(_start());
   }
 
   @override
@@ -304,7 +302,9 @@ class _ProotTerminalPageState extends State<ProotTerminalPage> {
                             ),
                             if (_starting) const Positioned.fill(child: _StartingOverlay()),
                             if (_error != null)
-                              Positioned.fill(child: _ErrorOverlay(error: _error!, onRetry: _restart)),
+                              Positioned.fill(
+                                child: _ErrorOverlay(error: _error!, onRetry: _restart),
+                              ),
                             if (_exitCode case final code?)
                               Positioned(
                                 left: 0,
@@ -348,9 +348,7 @@ class _StartingOverlay extends StatelessWidget {
             const SizedBox(height: Sp.x3),
             Text(
               l.linuxEnvTerminalStarting,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
+              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
           ],
         ),
@@ -363,7 +361,7 @@ class _ErrorOverlay extends StatelessWidget {
   const _ErrorOverlay({required this.error, required this.onRetry});
 
   final Object error;
-  final Future<void> Function() onRetry;
+  final VoidCallback onRetry;
 
   @override
   Widget build(BuildContext context) {
@@ -392,7 +390,7 @@ class _ErrorOverlay extends StatelessWidget {
                 compact: true,
                 icon: Icons.refresh,
                 label: l.linuxEnvTerminalRetry,
-                onPressed: () => unawaited(onRetry()),
+                onPressed: onRetry,
               ),
             ],
           ),
@@ -406,7 +404,7 @@ class _ExitedBar extends StatelessWidget {
   const _ExitedBar({required this.code, required this.onRestart});
 
   final int code;
-  final Future<void> Function() onRestart;
+  final VoidCallback onRestart;
 
   @override
   Widget build(BuildContext context) {
@@ -418,18 +416,13 @@ class _ExitedBar extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(Sp.x4, Sp.x2, Sp.x2, Sp.x2),
         child: Row(
           children: [
-            Expanded(
-              child: Text(
-                l.linuxEnvTerminalExited(code),
-                style: theme.textTheme.bodySmall,
-              ),
-            ),
+            Expanded(child: Text(l.linuxEnvTerminalExited(code), style: theme.textTheme.bodySmall)),
             GlassButton(
               kind: GlassButtonKind.ghost,
               compact: true,
               icon: Icons.refresh,
               label: l.linuxEnvTerminalRestart,
-              onPressed: () => unawaited(onRestart()),
+              onPressed: onRestart,
             ),
           ],
         ),

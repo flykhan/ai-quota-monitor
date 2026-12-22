@@ -1085,10 +1085,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linuxEnvTerminalTitle => 'Linux terminal';
 
   @override
-  String get linuxEnvTerminalHint => 'Type a command and press Enter';
+  String get linuxEnvTerminalHint =>
+      'apk add <pkg> installs, apk del <pkg> removes; vi and top work too';
 
   @override
   String get linuxEnvTerminal => 'Open Linux terminal';
+
+  @override
+  String get linuxEnvTerminalClear => 'Clear';
+
+  @override
+  String get linuxEnvTerminalStarting => 'Preparing the proot environment…';
+
+  @override
+  String get linuxEnvTerminalError => 'The terminal could not start';
+
+  @override
+  String get linuxEnvTerminalRetry => 'Retry';
+
+  @override
+  String get linuxEnvTerminalRestart => 'Restart';
+
+  @override
+  String linuxEnvTerminalExited(int code) {
+    return 'Session ended (exit code $code)';
+  }
 
   @override
   String get linuxEnvCheckUpdates => 'Check CLI updates';
@@ -1336,5 +1357,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get linuxEnvTerminalWelcome =>
-      'QuotaLens Linux (Alpine) — type a command and press Enter.';
+      'QuotaLens Linux (Alpine) — connected to a real pty; apk, vi and top work.';
 }

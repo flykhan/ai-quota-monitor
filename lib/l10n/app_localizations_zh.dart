@@ -1034,10 +1034,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get linuxEnvTerminalTitle => 'Linux 终端';
 
   @override
-  String get linuxEnvTerminalHint => '输入命令，回车执行';
+  String get linuxEnvTerminalHint => 'apk add <包名> 装软件，apk del <包名> 删软件；vi、top 等交互程序可直接运行';
 
   @override
   String get linuxEnvTerminal => '进入 Linux 终端';
+
+  @override
+  String get linuxEnvTerminalClear => '清屏';
+
+  @override
+  String get linuxEnvTerminalStarting => '正在准备 proot 环境…';
+
+  @override
+  String get linuxEnvTerminalError => '终端启动失败';
+
+  @override
+  String get linuxEnvTerminalRetry => '重试';
+
+  @override
+  String get linuxEnvTerminalRestart => '重新启动';
+
+  @override
+  String linuxEnvTerminalExited(int code) {
+    return '会话已结束（退出码 $code）';
+  }
 
   @override
   String get linuxEnvCheckUpdates => '检查 CLI 更新';
@@ -1274,5 +1294,5 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupActionFailed => '操作失败，请稍后重试';
 
   @override
-  String get linuxEnvTerminalWelcome => 'QuotaLens Linux（Alpine）— 输入命令，回车执行。';
+  String get linuxEnvTerminalWelcome => 'QuotaLens Linux（Alpine）— 已连上 pty，apk / vi / top 都能用。';
 }

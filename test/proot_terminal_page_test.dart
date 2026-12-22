@@ -29,10 +29,7 @@ final _runtime = buildProotShellRuntime(
 MaterialApp _app({required Widget home}) => MaterialApp(
   locale: _zh,
   supportedLocales: AppLocalizations.supportedLocales,
-  localizationsDelegates: [
-    AppLocalizations.delegate,
-    ...GlobalMaterialLocalizations.delegates,
-  ],
+  localizationsDelegates: [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
   home: home,
 );
 
@@ -134,10 +131,10 @@ void main() {
     });
 
     test('falls back to 24x80 for unbounded constraints', () {
-      expect(
-        terminalGrid(const Size(double.infinity, double.infinity), style),
-        (rows: 24, columns: 80),
-      );
+      expect(terminalGrid(const Size(double.infinity, double.infinity), style), (
+        rows: 24,
+        columns: 80,
+      ));
     });
   });
 
@@ -152,15 +149,12 @@ void main() {
         _app(
           home: ProotTerminalPage(
             runtimeLoader: () async => _runtime,
-            ptyStarter: ({
-              required ProotRuntime runtime,
-              required int rows,
-              required int columns,
-            }) async {
-              startedWith = runtime;
-              startedSize = (rows, columns);
-              return pty;
-            },
+            ptyStarter:
+                ({required ProotRuntime runtime, required int rows, required int columns}) async {
+                  startedWith = runtime;
+                  startedSize = (rows, columns);
+                  return pty;
+                },
           ),
         ),
       );
@@ -270,8 +264,8 @@ void main() {
 
       await tester.tap(find.text('重新启动'));
       await tester.pumpAndSettle();
-      expect(starts, 2);
       expect(pty.killed, isTrue);
+      expect(starts, 2);
       expect(find.text('会话已结束（退出码 3）'), findsNothing);
     });
 

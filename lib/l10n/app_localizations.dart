@@ -1920,7 +1920,7 @@ abstract class AppLocalizations {
   /// No description provided for @linuxEnvTerminalHint.
   ///
   /// In zh, this message translates to:
-  /// **'输入命令，回车执行'**
+  /// **'apk add <包名> 装软件，apk del <包名> 删软件；vi、top 等交互程序可直接运行'**
   String get linuxEnvTerminalHint;
 
   /// No description provided for @linuxEnvTerminal.
@@ -1928,6 +1928,42 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'进入 Linux 终端'**
   String get linuxEnvTerminal;
+
+  /// No description provided for @linuxEnvTerminalClear.
+  ///
+  /// In zh, this message translates to:
+  /// **'清屏'**
+  String get linuxEnvTerminalClear;
+
+  /// No description provided for @linuxEnvTerminalStarting.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在准备 proot 环境…'**
+  String get linuxEnvTerminalStarting;
+
+  /// No description provided for @linuxEnvTerminalError.
+  ///
+  /// In zh, this message translates to:
+  /// **'终端启动失败'**
+  String get linuxEnvTerminalError;
+
+  /// No description provided for @linuxEnvTerminalRetry.
+  ///
+  /// In zh, this message translates to:
+  /// **'重试'**
+  String get linuxEnvTerminalRetry;
+
+  /// No description provided for @linuxEnvTerminalRestart.
+  ///
+  /// In zh, this message translates to:
+  /// **'重新启动'**
+  String get linuxEnvTerminalRestart;
+
+  /// No description provided for @linuxEnvTerminalExited.
+  ///
+  /// In zh, this message translates to:
+  /// **'会话已结束（退出码 {code}）'**
+  String linuxEnvTerminalExited(int code);
 
   /// No description provided for @linuxEnvCheckUpdates.
   ///
@@ -2352,7 +2388,7 @@ abstract class AppLocalizations {
   /// No description provided for @linuxEnvTerminalWelcome.
   ///
   /// In zh, this message translates to:
-  /// **'QuotaLens Linux（Alpine）— 输入命令，回车执行。'**
+  /// **'QuotaLens Linux（Alpine）— 已连上 pty，apk / vi / top 都能用。'**
   String get linuxEnvTerminalWelcome;
 }
 
