@@ -413,19 +413,19 @@ class _LinuxEnvSectionState extends State<_LinuxEnvSection> {
               runSpacing: 8,
               children: [
                 GlassButton(
-                  kind: GlassButtonKind.ghost,
+                  kind: GlassButtonKind.secondary,
                   compact: true,
                   label: l.linuxEnvCheckUpdates,
                   onPressed: () => _showReport(context, c, l.linuxEnvUpdateResult, c.checkCliUpdates()),
                 ),
                 GlassButton(
-                  kind: GlassButtonKind.ghost,
+                  kind: GlassButtonKind.secondary,
                   compact: true,
                   label: l.linuxEnvUpgrade,
                   onPressed: () => _showReport(context, c, l.linuxEnvUpdateResult, c.upgradeCli()),
                 ),
                 GlassButton(
-                  kind: GlassButtonKind.ghost,
+                  kind: GlassButtonKind.secondary,
                   compact: true,
                   icon: Icons.terminal,
                   label: l.linuxEnvTerminal,

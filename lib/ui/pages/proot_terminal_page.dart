@@ -21,6 +21,7 @@ class ProotTerminalPage extends StatefulWidget {
 class _ProotTerminalPageState extends State<ProotTerminalPage> {
   final _scroll = ScrollController();
   final _input = TextEditingController();
+  final _focus = FocusNode();
   final _lines = <String>['QuotaLens Linux (Alpine) — type a command and press Enter.'];
   bool _busy = false;
 
@@ -28,6 +29,7 @@ class _ProotTerminalPageState extends State<ProotTerminalPage> {
   void dispose() {
     _scroll.dispose();
     _input.dispose();
+    _focus.dispose();
     super.dispose();
   }
 
@@ -106,18 +108,25 @@ class _ProotTerminalPageState extends State<ProotTerminalPage> {
               child: Row(
                 children: [
                   Expanded(
-                    child: TextField(
-                      controller: _input,
-                      enabled: !_busy,
-                      autocorrect: false,
-                      enableSuggestions: false,
-                      textInputAction: TextInputAction.send,
-                      onSubmitted: _run,
-                      style: theme.textTheme.bodyMedium?.copyWith(fontFamily: 'monospace'),
-                      decoration: InputDecoration(
-                        isDense: true,
-                        hintText: l.linuxEnvTerminalHint,
-                        prefixText: r'$ ',
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => _focus.requestFocus(),
+                      child: TextField(
+                        controller: _input,
+                        focusNode: _focus,
+                        autofocus: true,
+                        enabled: !_busy,
+                        autocorrect: false,
+                        enableSuggestions: false,
+                        keyboardType: TextInputType.text,
+                        textInputAction: TextInputAction.send,
+                        onSubmitted: _run,
+                        style: theme.textTheme.bodyMedium?.copyWith(fontFamily: 'monospace'),
+                        decoration: InputDecoration(
+                          isDense: true,
+                          hintText: l.linuxEnvTerminalHint,
+                          prefixText: r'$ ',
+                        ),
                       ),
                     ),
                   ),
