@@ -49,6 +49,12 @@ class ProcessCliExecutor implements CliExecutor {
       run('sh', ['-c', command], timeout: timeout);
 
   @override
+  Future<String> checkUpdates() async => 'CLI updates are only available on Android (proot)';
+
+  @override
+  Future<String> upgradeAll() async => 'CLI upgrades are only available on Android (proot)';
+
+  @override
   Future<String> selfTest() async {
     final r = await run('bl', ['--version'], timeout: const Duration(seconds: 30));
     return 'bl: ${r.stdout.trim()}${r.stderr.trim()}';

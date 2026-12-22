@@ -214,17 +214,19 @@ touch /root/.bootstrap-v1
   }
 
   /// Runs an arbitrary shell command inside the proot environment.
+  @override
   Future<CliResult> runShell(String command, {Duration timeout = const Duration(seconds: 120)}) async {
     try {
       final env = await _ensure();
       await bootstrap();
-      return _runProot(env, command, timeout: timeout);
+      return await _runProot(env, command, timeout: timeout);
     } on CliUnavailable catch (e) {
       return CliResult(exitCode: 127, stdout: '', stderr: e.message);
     }
   }
 
   /// Reports installed vs latest versions of the three bundled CLIs.
+  @override
   Future<String> checkUpdates() async {
     try {
       final env = await _ensure();
@@ -234,7 +236,7 @@ touch /root/.bootstrap-v1
         'echo "== installed =="; bl --version; arkcli --version; mmx --version; '
             'echo "== latest (npm) =="; '
             'for p in bailian-cli @volcengine/ark-cli mmx-cli; do '
-            'printf "%s " "$p"; npm view "$p" version 2>/dev/null || echo "?"; done',
+            'printf "%s " "\$p"; npm view "\$p" version 2>/dev/null || echo "?"; done',
         timeout: const Duration(seconds: 120),
       );
       return '${r.stdout}${r.stderr}'.trim();
@@ -244,6 +246,7 @@ touch /root/.bootstrap-v1
   }
 
   /// Upgrades the three bundled CLIs to their latest npm versions.
+  @override
   Future<String> upgradeAll() async {
     try {
       final env = await _ensure();

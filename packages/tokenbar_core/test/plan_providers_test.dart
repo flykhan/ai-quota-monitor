@@ -164,6 +164,16 @@ class _FakeCli implements CliExecutor {
 
   @override
   Future<String> selfTest() async => '';
+
+  @override
+  Future<String> checkUpdates() async => '';
+
+  @override
+  Future<String> upgradeAll() async => '';
+
+  @override
+  Future<CliResult> runShell(String command, {Duration timeout = const Duration(seconds: 120)}) async =>
+      const CliResult(exitCode: 127, stdout: '', stderr: '');
 }
 
 Future<UsageSnapshot> _runCli(String providerId, CliResult result, {CliExecutor? cli}) async {

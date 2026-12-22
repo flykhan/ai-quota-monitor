@@ -18,6 +18,16 @@ class ProcessCliExecutor implements CliExecutor {
 
   @override
   Future<String> selfTest() async => 'proot is only available on Android';
+
+  @override
+  Future<String> checkUpdates() async => 'proot is only available on Android';
+
+  @override
+  Future<String> upgradeAll() async => 'proot is only available on Android';
+
+  @override
+  Future<CliResult> runShell(String command, {Duration timeout = const Duration(seconds: 120)}) async =>
+      const CliResult(exitCode: 127, stdout: '', stderr: 'proot is only available on Android');
 }
 
 /// Web / unsupported platforms: no process runner.
