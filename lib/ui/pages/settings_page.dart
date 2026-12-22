@@ -327,8 +327,10 @@ class _LinuxEnvSectionState extends State<_LinuxEnvSection> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
+            Wrap(
+              alignment: WrapAlignment.end,
+              spacing: 8,
+              runSpacing: 8,
               children: [
                 GlassButton(
                   kind: GlassButtonKind.secondary,
@@ -358,7 +360,6 @@ class _LinuxEnvSectionState extends State<_LinuxEnvSection> {
                     );
                   },
                 ),
-                const SizedBox(width: 8),
                 GlassButton(
                   kind: GlassButtonKind.primary,
                   compact: true,

@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.3.0（未发布）
+
+项目正式改名为 **QuotaLens（额度透镜）**，并换上暖橙 + 深墨的全新视觉。
+
+### Changed
+- **改名 QuotaLens**：应用显示名统一为 `QuotaLens`，常量集中在 `lib/app_info.dart` 的 `kAppName`，Android / iOS / Windows / Web 清单同步更新；上游 `lwh0630/TokenBar` 的署名保留在 README 与 `NOTICE.md`。
+- **新 logo**：暖橙色透镜 / 光圈标识，由 `tool/gen_icons.py` 统一重绘全平台图标（桌面、托盘、Android、iOS、Web、Windows 安装包）。
+- **主题**：整体换为「暖橙 + 深墨」——accent 色、`GlassColors` 玻璃色板、环境光晕与图表 `seriesPalette` 全部重调。
+- **应用内环境变量**（设置 → 环境变量）：key/value 只存系统安全存储，注入 CLI 子进程，错误信息自动脱敏为 `***`（v0.2.1 引入，本版随改名一并发布）。
+- **阿里云 AK/SK**：`bl` 适配器支持填 Access Key ID / Secret，或复用 `BAILIAN_ACCESS_KEY_ID` / `BAILIAN_ACCESS_KEY_SECRET`，无需先跑 `bl auth login`（v0.2.1 引入）。
+
+### Added
+- **Android proot 环境（内测）**：APK 内置 `proot` / `proot-loader` 与 Alpine rootfs，首次使用自动安装 Node/npm 与 `bailian-cli` / `@volcengine/ark-cli` / `mmx-cli`；「设置 → Linux 环境（Android）」可选 apk 镜像源（默认中科大）并自检。火山 / 阿里两家在手机上暂未开放添加账户。
+
 ## v0.2.1 (2026-12-22)
 
 ### Added

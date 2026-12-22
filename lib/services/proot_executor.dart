@@ -190,7 +190,7 @@ touch /root/.bootstrap-v1
         await bootstrap();
       }
       final command = [program, ...args].map(_quote).join(' ');
-      return _runProot(env, command, timeout: timeout);
+      return await _runProot(env, command, timeout: timeout);
     } on CliUnavailable catch (e) {
       return CliResult(exitCode: 127, stdout: '', stderr: e.message);
     }

@@ -1,17 +1,17 @@
-# TokenBar — Agent Guide
+# QuotaLens — Agent Guide
 
-TokenBar is an open-source, cross-platform AI quota monitor inspired by [CodexBar](https://github.com/steipete/CodexBar), built with Flutter + Dart.
+QuotaLens (额度透镜) is an open-source, cross-platform AI quota monitor inspired by [CodexBar](https://github.com/steipete/CodexBar), built with Flutter + Dart. It was renamed from AI Quota Monitor / TokenBar; the app display name lives in `kAppName` (`lib/app_info.dart`).
 It supports Windows, macOS, Linux, Android and iOS (plus a Web build, meant to be used with the sync server).
 Users add a service in the client (local login / API key / cookie) and the client queries the provider directly for quota. The server is an optional component, used only to sync snapshots across devices.
 
 - Repository: <https://github.com/lwh0630/TokenBar> (public, MIT, default branch `main`).
-- **Reply to the user in Simplified Chinese.** Code comments, the main README and commit messages are in English (except `README.zh-CN.md` and the Chinese strings inside the app).
+- **Reply to the user in Simplified Chinese.** Code comments, commit messages and this file are in English, but **this fork is Chinese-first: the only active main doc is the Chinese `README.md`** — there is no `README.zh-CN.md` (the upstream English/Chinese docs are archived as `README.upstream.md` / `README.upstream.zh-CN.md`). User-facing strings live in `lib/l10n/app_zh.arb` (template) and `app_en.arb`.
 - This file is the single source of conventions; `CLAUDE.md` is only an `@AGENTS.md` reference. Change conventions in this file only, and keep it consistent with the code.
 - Order of work on a task: read this file → read the relevant code and tests → make the change → self-check with the "Checklist for finishing a change" → commit and push → wait for CI.
 
 ## Fork-specific scope (official-first)
 
-This repository is a fork of TokenBar with an official-API-first scope:
+This repository (QuotaLens, formerly AI Quota Monitor) is a fork of upstream TokenBar with an official-API-first scope:
 
 - `ProviderRegistry` exposes only the supported set: **DeepSeek**, **Moonshot/Kimi**, **OpenRouter**, **MiniMax M Plan** (`SourceType.apiKey`, official public endpoints), **Volcengine Ark Plan** and **Alibaba Bailian Token Plan** (`SourceType.localCli`, official CLIs `arkcli` / `bl`, desktop only), and **LongCat** (`SourceType.apiKey` with a pasted Cookie, non-official console endpoint). Do not register Claude/Codex/Cursor/Copilot/GLM or other non-official/local-login providers without explicit approval.
 - CLI-backed providers go through `CliExecutor` (`FetchContext.cli`) and `ProcessCliExecutor` (`lib/services/cli_executor_io.dart`, conditional import with `cli_executor_stub.dart`). Never import `dart:io` directly in `packages/tokenbar_core` or in app code that must build for web.
@@ -20,8 +20,16 @@ This repository is a fork of TokenBar with an official-API-first scope:
 - DeepSeek uses only `GET https://api.deepseek.com/user/balance`; the platform `userToken` path was removed.
 - `linux/CMakeLists.txt` adds `-Wno-deprecated-declarations` so `tray_manager 0.5.0` builds on newer clang/libayatana; keep it unless the plugin is upgraded.
 - Upstream READMEs are archived as `README.upstream.md` / `README.upstream.zh-CN.md`; the active `README.md` describes this fork.
-- The update checker still targets upstream `lwh0630/TokenBar`; auto-check defaults to off. Replace `lib/app_info.dart` before publishing a fork release.
+- The update checker reads `kUpdateRepo` in `lib/app_info.dart` (`flykhan/ai-quota-monitor`); auto-check defaults to off. `kAppName` (`QuotaLens`) is the single source of the display name.
 - Unlike upstream instructions, do not commit/push to `lwh0630/TokenBar`; this is a local fork.
+
+## App-level env vars and Android proot (fork additions, internal preview)
+
+- Settings → Environment variables keeps user key/value pairs in the secure store (`AppController.envVars` / `saveEnvVars`) and injects them into every CLI subprocess via `FetchContext.environment`; values are masked to `***` in errors and never logged, synced or written to shared_preferences.
+- The Aliyun `bl` provider also takes per-account `accessKeyId` / `accessKeySecret` fields, which override `BAILIAN_ACCESS_KEY_ID` / `BAILIAN_ACCESS_KEY_SECRET`; the env-var route is the unattended one.
+- Android runs CLIs through `ProotCliExecutor` (`lib/services/proot_executor.dart`): `proot` + `proot-loader` ship as `lib*.so` in `jniLibs`, the Alpine rootfs is `assets/alpine-rootfs.tar.gz` (extracted once into the app support dir), and Node/npm + `bailian-cli` / `@volcengine/ark-cli` / `mmx-cli` install on first use behind the `.bootstrap-v1` marker.
+- Settings → "Linux environment (Android)" picks the apk mirror (`kAlpineMirrors`, USTC by default) and the self-test button runs `AppController.testProot()`; desktop uses `ProcessCliExecutor` via `createCliExecutor`.
+- Internal preview: `canUseLocalLogins` is still desktop-only, so the CLI providers (Volcengine Ark Plan, Alibaba Bailian Token Plan) are not offered on Android yet — only the proot self-test runs there.
 
 ## Layout
 
@@ -32,7 +40,7 @@ lib/                            Flutter app (provider + ChangeNotifier)
   app/design/                   Liquid-glass design system: tokens.dart (Sp / Rd / Motion, GlassColors), glass.dart (GlassSurface, GlassCard, GlassButton, GlassChip, SectionHeader, GlassDialog, showGlassDialog, Pressable), ambient_background.dart, background.dart (BackgroundStyle presets / palettes), reveal.dart
   app/app_background.dart       AmbientBackground wired to the user's background setting (main window + tray panel)
   ui/window_chrome.dart         Frameless unified title bar (drag, caption buttons, Linux resize edges); services/window_edge.dart is its platform-neutral edge enum
-  app_info.dart                 Constants such as the repository name and project homepage
+  app_info.dart                 kAppName (display name, `QuotaLens`), kUpdateRepo (repository name) and the project homepage
   demo/demo_data.dart           Fictional accounts / snapshots / history / per-model usage for demo mode (used for screenshots)
   l10n/                         app_zh.arb (template), app_en.arb, generated app_localizations*.dart (committed), app_locale.dart
   state/app_controller.dart     Accounts, refresh, sync, auto-detection of local logins, modelUsage, updateSettings
@@ -61,8 +69,8 @@ tool/build_windows_installer.ps1 Windows installer build + smoke test (shared by
 windows/installer/              Inno Setup script tokenbar.iss + ChineseSimplified.isl
 android/ ios/ macos/ linux/ windows/ web/   Platform projects; Android native widget, iOS WidgetKit sources
 .github/workflows/              ci.yml (checks + per-platform builds), release.yml (tag → draft release)
-docs/screenshots/               README screenshots: English at the root, Chinese in zh/
-README.md / README.zh-CN.md     English main doc / Chinese doc (keep the structure identical)
+docs/screenshots/               Screenshots embedded by the active README.md (root set); zh/ holds the same file names with the Chinese UI, for the archived upstream Chinese README
+README.md                       The only active doc, in Chinese (Chinese-first fork; no README.zh-CN.md). Upstream docs are archived as README.upstream.md / README.upstream.zh-CN.md
 NOTICE.md                       Third-party attribution (CodexBar MIT, Inno Setup language file, ...)
 third_party/CodexBar/           Reference source (.gitignore, not committed)
 third_party/provider_specs/     API specs extracted from CodexBar (not committed; consult when implementing a new service)
@@ -98,7 +106,7 @@ flutter run -d windows --dart-define=TOKENBAR_DEMO=true
 1. `dart format lib test packages` (line width 100) → `flutter analyze` → `flutter test`; if you touched `packages/*`, also run `dart analyze && dart test` in each of them. **All three places must be green.**
 2. New / changed user-facing text: edit `app_zh.arb` and `app_en.arb` together, run `flutter gen-l10n`, and commit the generated files.
 3. Pair new logic with tests: unit tests for pure functions; widget tests for UI (note that `MaterialApp` in tests needs a locale and delegates); for a bug fix, write a test that reproduces it first and confirm it fails once the fix is removed.
-4. If you changed behavior or structure, or hit a new pitfall: update this file (the relevant section); for user-visible changes also update `README.md` and `README.zh-CN.md`.
+4. If you changed behavior or structure, or hit a new pitfall: update this file (the relevant section); for user-visible changes also update the Chinese `README.md` (the only active doc; there is no `README.zh-CN.md`).
 5. Visible UI change: retake the affected images per the "Screenshots" section.
 6. Do not introduce credentials, personal e-mail addresses or local paths (see "Security rules").
 7. Commit and push, then wait for CI to go fully green (see the next section).
@@ -130,7 +138,7 @@ All release artifacts are built by GitHub Actions. The Release is first created 
 5. Leave the draft as a draft and tell the user to test it (especially the macOS dmg, the Windows installer and upgrading an installed Android app); publish only after the user confirms: `gh release edit vX.Y.Z --draft=false` (or click Publish on the web page).
 6. Version numbers: `version` in `pubspec.yaml` is only a development default; CI overrides `--build-name` with the tag, and `--build-number` is `github.run_number`. The in-app "Check for updates" reads `releases/latest` (ignoring drafts / pre-releases).
 
-Upgrading the Flutter version: change `FLUTTER_VERSION` and `FLUTTER_COMMIT` (the full commit of that tag, check with `git ls-remote --tags https://github.com/flutter/flutter.git <tag>`) in `ci.yml` and `release.yml` together, plus `ARG FLUTTER_VERSION` in the `Dockerfile`, and update the README badge / build notes (both languages). `flutter upgrade` also moves `pubspec.lock` within the constraints; review and commit it with the upgrade. Pin every third-party Action to a full commit SHA (put the tag in a comment). Currently on Flutter 3.47.9 (Dart 3.13.7), the latest stable on 2026-11-03.
+Upgrading the Flutter version: change `FLUTTER_VERSION` and `FLUTTER_COMMIT` (the full commit of that tag, check with `git ls-remote --tags https://github.com/flutter/flutter.git <tag>`) in `ci.yml` and `release.yml` together, plus `ARG FLUTTER_VERSION` in the `Dockerfile`, and update the build notes in the Chinese `README.md`. `flutter upgrade` also moves `pubspec.lock` within the constraints; review and commit it with the upgrade. Pin every third-party Action to a full commit SHA (put the tag in a comment). Currently on Flutter 3.47.9 (Dart 3.13.7), the latest stable on 2026-11-03.
 
 **Known engine bugs to re-check on every Flutter upgrade** (read the release notes / `CHANGELOG.md` of the new version and the linked issues; remove the workaround once fixed, and test it on a real Windows machine with an input method or screen reader running):
 
@@ -139,7 +147,7 @@ Upgrading the Flutter version: change `FLUTTER_VERSION` and `FLUTTER_COMMIT` (th
 ## Screenshots (for the README)
 
 - Always take them in demo mode, with **fictional data only**: no real e-mail addresses, local paths or personal account information.
-- Retake them whenever the UI visibly changes; English ones go in `docs/screenshots/`, Chinese ones in `docs/screenshots/zh/` (`README.zh-CN.md` references `zh/`). File names: `windows-dashboard.png`, `windows-dashboard-dark.png`, `windows-settings.png`, `windows-settings-dark.png`, `windows-tray-panel.png`, `windows-tray-panel-dark.png`, `android-dashboard.png`, `android-dashboard-dark.png`, `android-settings.png`, `android-settings-dark.png`. The README shows exactly four shots per platform (dashboard and settings, each light and dark) plus the tray panel; do not add account-detail or history screenshots. Both READMEs must reference the same set of files (the English and Chinese folders hold the same names). When capturing a desktop window crop the invisible border so no dark edge shows.
+- Retake them whenever the UI visibly changes. `docs/screenshots/` is the root set (English UI text) and is what the active Chinese `README.md` embeds; `docs/screenshots/zh/` holds the same file names with the Chinese UI text and is referenced by the archived `README.upstream.zh-CN.md`. Keep both sets in sync — same names, same shots, only the UI language differs. File names: `windows-dashboard.png`, `windows-dashboard-dark.png`, `windows-settings.png`, `windows-settings-dark.png`, `windows-tray-panel.png`, `windows-tray-panel-dark.png`, `android-dashboard.png`, `android-dashboard-dark.png`, `android-settings.png`, `android-settings-dark.png`. The README shows the dashboard and settings pages (each light and dark) plus the tray panel; do not add account-detail or history screenshots. When capturing a desktop window crop the invisible border so no dark edge shows.
 - Windows: `flutter run -d windows --dart-define=TOKENBAR_DEMO=true --dart-define=TOKENBAR_DEMO_LANG=en`, dashboard window about 1890×1400 physical pixels at 175 % scaling (the sidebar needs a logical width of roughly 1000+ for the two-column layout; at 1400 physical it falls back to one column), history window 1400×1400; use Pillow to scale to 1100 px wide and crop 12 px off the bottom and 2 px off each side. For the tray panel add `--dart-entrypoint-args=--panel` and scale to 420 px wide.
 - Android: emulator `flutter run -d emulator-5554 ...`, navigate with `adb shell screencap` + `adb shell input swipe/tap`, scale to 540 px wide.
 - Pitfall: Flutter desktop / the emulator does not repaint without input, so the capture may be the previous frame; after scrolling, wiggle the mouse (or capture again) before taking the image. Wheel events are delayed, so scroll in small steps.
@@ -173,7 +181,7 @@ Upgrading the Flutter version: change `FLUTTER_VERSION` and `FLUTTER_COMMIT` (th
 3. Register it in `registry.dart`; only `show`-export a symbol from `tokenbar_core.dart` if tests or the UI need it.
 4. Put real response samples in `test/fixtures/` (taken from CodexBar's tests) and write `MockClient` fetch tests in `test/`
    (use the `_run(providerId, {URL substring: response body or status code})` helper in `api_providers_test.dart`).
-5. Add the official dashboard card destination to `lib/ui/provider_links.dart`. Use a fixed HTTPS URL for the account overview, usage dashboard, or API console. For self-hosted services without a shared console, use the official project page. Match the region options declared by the provider. Update the service table and the service count in `README.md` and `README.zh-CN.md`.
+5. Add the official dashboard card destination to `lib/ui/provider_links.dart`. Use a fixed HTTPS URL for the account overview, usage dashboard, or API console. For self-hosted services without a shared console, use the official project page. Match the region options declared by the provider. Update the service table and the service count in the Chinese `README.md`.
 6. Service logo: if CodexBar has a matching `ProviderIcon-<name>.svg`, copy it to `assets/provider_icons/<id>.svg` as described in `assets/provider_icons/README.md`, and add the id to `providerIconIds` in `provider_badge.dart` (add colored logos to `providerColoredIconIds` as well); `test/provider_icons_test.dart` checks that the assets and the sets agree. Services without a logo fall back to an initial-letter square.
 
 - MiMo has two sources: a `tp-` Token Plan key (`GET https://token-plan-{cn|sgp}.xiaomimimo.com/v1/platform/token_plan`, bearer, `region` field; quota only, no cookie, works on phones) and the platform Cookie (pasted, or read from the signed-in desktop browser, see "Browser cookie import"); a bare `tp-` value always selects the key path. Preserve balance when optional plan endpoints fail, suppress expired or incomplete plan windows, and disable redirects to sign-in pages.

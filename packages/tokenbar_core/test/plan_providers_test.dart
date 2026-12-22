@@ -161,6 +161,9 @@ class _FakeCli implements CliExecutor {
     environments.add(environment);
     return result;
   }
+
+  @override
+  Future<String> selfTest() async => '';
 }
 
 Future<UsageSnapshot> _runCli(String providerId, CliResult result, {CliExecutor? cli}) async {

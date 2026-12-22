@@ -1,13 +1,13 @@
-# AI Quota Monitor（TokenBar 官方 API 优先 fork）
+# QuotaLens（额度透镜）
 
-一个面向 **Linux 桌面 + Android** 的 AI 余额 / 套餐用量查看工具：优先使用厂商**官方公开 API**，凭证只保存在本机系统安全存储中。本项目基于 [TokenBar](https://github.com/lwh0630/TokenBar)（MIT）裁剪改造。
+**QuotaLens** 是一个面向 **Linux 桌面 + Android** 的 AI 余额 / 套餐用量查看工具：优先使用厂商**官方公开 API**，凭证只保存在本机系统安全存储中。项目由 AI Quota Monitor 改名而来，基于上游 [TokenBar](https://github.com/lwh0630/TokenBar)（MIT）裁剪改造；暖橙 + 深墨主题，配一枚暖橙色透镜 / 光圈 logo。
 
 > 支持 7 家：DeepSeek、Kimi/Moonshot、OpenRouter、MiniMax M Plan（API Key）；火山方舟 Agent Plan、阿里云百炼 Token Plan（本机官方 CLI，仅桌面）；LongCat（粘贴 Cookie，非官方接口）。Claude / Codex / Cursor / Copilot / GLM 等 provider 的实现文件仍在仓库中（未注册、不会出现在 UI 或刷新路径中），后续按需重新接入。
 
 ## 下载与发布
 
 - GitHub Releases：<https://github.com/flykhan/ai-quota-monitor/releases>
-- **v0.2.1** 产物：
+- **v0.2.1** 产物（文件名仍沿用上游 `tokenbar-` 前缀，应用本身已改名 QuotaLens）：
   - `tokenbar-v0.2.1-linux-x64.tar.gz`（解压后运行 `./token_bar`）
   - `tokenbar-v0.2.1-android-arm64-v8a.apk`（绝大多数现代手机）
   - `tokenbar-v0.2.1-android-armeabi-v7a.apk`（32 位老设备）
@@ -32,12 +32,13 @@
 - DeepSeek 没有官方 token 用量 API，本工具只显示官方余额；DeepSeek 平台 `userToken` 路径已移除。
 - Kimi 中国站与国际站 Key 不互通，添加账户时需选对区域。
 - MiniMax 的 M Plan 订阅 Key 与按量 API Key 不通用；按量余额需要 Admin Key（本工具不展示）。
-- 火山 / 阿里两家是**本机官方 CLI 适配器**：需要先安装 `arkcli` / `bl`，仅桌面端可用；Android 上不会显示这两家。
-- 阿里云的 `bl` 支持两种认证：填 **Access Key ID / Secret**（无人值守，推荐），或先用 `bl auth login --oauth` 登录控制台。AK/SK 通过 `BAILIAN_ACCESS_KEY_ID` / `BAILIAN_ACCESS_KEY_SECRET` 注入子进程，不落盘、不进日志。
+- 火山 / 阿里两家是**本机官方 CLI 适配器**：需要先安装 `arkcli` / `bl`，目前仅桌面端开放；Android 端已内置 proot + Alpine 运行环境（内测，见下），但这两家尚未在手机上开放添加账户。
+- 阿里云的 `bl` 支持两种认证：在账户里填 **Access Key ID / Secret**（无人值守，推荐），或先用 `bl auth login --oauth` 登录控制台。AK/SK 通过 `BAILIAN_ACCESS_KEY_ID` / `BAILIAN_ACCESS_KEY_SECRET` 注入子进程，不落盘、不进日志；也可以直接在「设置 → 环境变量」里配置。
 - LongCat 没有官方 API Key 余额接口，只能粘贴登录后的 Cookie（非官方接口，可能失效）；API Key 仅用于推理。
 
 ## 相对上游的改动
 
+- **品牌**：应用显示名改为 **QuotaLens（额度透镜）**，统一常量在 `lib/app_info.dart` 的 `kAppName`；新 logo 为暖橙色透镜 / 光圈，主题换成「暖橙 + 深墨」（accent、玻璃色板与图表调色板）。
 - **裁剪 provider**：`ProviderRegistry` 只注册上述 7 家；UI 服务列表、provider 图标与链接同步维护。
 - **新增 CLI 适配器**：`volc-ark-plan`（arkcli）与 `aliyun-token-plan`（bl）通过 `Process.run` 调用本机官方 CLI，解析 JSON；CLI 缺失/未登录时给出可操作提示。CLI 执行器用条件导入（`cli_executor_io.dart` / `cli_executor_stub.dart`），Web/Android 不会引用 `dart:io`。
 - **新增 LongCat Cookie 适配器**：手动粘贴 Cookie，不读浏览器；错误映射为「会话已失效」。
@@ -87,6 +88,15 @@ flutter build apk --debug
 - 当前包名仍是 `dev.tokenbar.app`，minSdk 24 / targetSdk 36；release 构建需配置 `android/key.properties` 或对应环境变量。
 - 桌面小组件使用原生 `TokenBarWidgetProvider`；通知在 Android 13+ 需要 `POST_NOTIFICATIONS` 运行时权限。
 
+### Android proot 环境（内测）
+
+Android 端内置 **proot + Alpine rootfs**，可以在手机上跑 `bl` / `arkcli` 等 CLI：
+
+- `proot` 与 `proot-loader` 以 `lib*.so` 形式随 APK 打包（SELinux 只允许 `nativeLibraryDir` 执行），Alpine rootfs 是 `assets/alpine-rootfs.tar.gz`，首次使用时解压到应用数据目录。
+- 首次运行会安装 Node/npm 与 `bailian-cli` / `@volcengine/ark-cli` / `mmx-cli`（幂等，标记文件 `.bootstrap-v1`），**约 2–5 分钟**，需要网络。
+- 「设置 → Linux 环境（Android）」可选择 apk 镜像源（默认中科大，另有清华 / 阿里 / 腾讯 / 官方），并提供「测试 Linux 环境」自检按钮。
+- 目前仍是内测：CLI 服务（火山 / 阿里）在手机上尚未开放添加账户，桌面端走的是本机 `ProcessCliExecutor`。
+
 ### Android 签名（release）
 
 - **keystore（构建）**：`~/.config/ai-quota-monitor/android-release.jks`
@@ -110,20 +120,33 @@ flutter build apk --debug
 - CLI 子进程会收到这些变量；错误信息里的变量值会自动替换成 `***`。
 - 适合给 `bl` / `arkcli` 等 CLI 注入 AK/SK，避免在 shell 里导出。
 
+## 界面预览
+
+以下截图来自 demo 模式（虚构数据），应用名为 **QuotaLens**，主题是新的「暖橙 + 深墨」配色。
+
+![QuotaLens 仪表盘（浅色）](docs/screenshots/windows-dashboard.png)
+![QuotaLens 仪表盘（深色）](docs/screenshots/windows-dashboard-dark.png)
+![QuotaLens 设置（浅色）](docs/screenshots/windows-settings.png)
+![QuotaLens 设置（深色）](docs/screenshots/windows-settings-dark.png)
+![QuotaLens 托盘面板](docs/screenshots/windows-tray-panel.png)
+![QuotaLens 托盘面板（深色）](docs/screenshots/windows-tray-panel-dark.png)
+![QuotaLens Android 仪表盘](docs/screenshots/android-dashboard.png)
+![QuotaLens Android 设置](docs/screenshots/android-settings.png)
+
 ## 安全与隐私
 
 - API Key / Cookie 只通过 `flutter_secure_storage` 存取（Android Keystore / Linux libsecret）；`AccountConfig.toJson()` 不包含密钥；同步 server 只收快照，不收凭证。
 - 不读取浏览器 Cookie（LongCat 需要用户**手动粘贴** Cookie）、不读取本机 CLI 登录、不刷新第三方 token；余额查询只向厂商官方主机发起请求（`api.deepseek.com`、`api.moonshot.cn` / `api.moonshot.ai`、`openrouter.ai`、`api.minimax.cn` / `api.minimax.io`、`longcat.chat`），火山/阿里两家由本机官方 CLI（`arkcli` / `bl`）代查。
 - LongCat 是非官方控制台接口，会话会过期；`user-current` 响应含 token/phone，绝不写日志。
 - 可选自托管同步仍保留（仅快照）；可选的手动更新检查会访问 GitHub 上本仓库的 Releases；自动更新检查默认关闭。
-- 旧版 TokenBar 遗留的 Claude/Codex/Cursor 等账户不会触发任何本地凭据读取或非官方请求，可在账户页直接删除。
+- 旧版（上游 TokenBar 时期）遗留的 Claude/Codex/Cursor 等账户不会触发任何本地凭据读取或非官方请求，可在账户页直接删除。
 
 ## 已知限制 / 后续
 
 - 只覆盖 3 家官方余额接口；MiniMax M Plan / GLM Coding Plan 等套餐额度留待后续按官方文档接入。
-- 应用显示名和包名仍为 TokenBar / `dev.tokenbar.app`（更新检查已指向本 fork 仓库 `flykhan/ai-quota-monitor`）；正式品牌化发布前可再重命名。
-- 未在真实设备上验证 Linux 托盘/Flatpak、Android 小组件/Doze 行为；首次使用请先在目标机器上跑通。
-- 上游的 `.github/release` 工作流仍按原 TokenBar 名称/流水线编写；本仓库的 v0.1.0 发布由本地构建产物手动上传，后续可再改写 CI。
+- 应用显示名已改为 **QuotaLens**（`lib/app_info.dart` 的 `kAppName`），包名仍为 `dev.tokenbar.app`，更新检查指向本仓库 `flykhan/ai-quota-monitor`。
+- 未在真实设备上验证 Linux 托盘/Flatpak、Android 小组件/Doze 与 Android proot 环境；首次使用请先在目标机器上跑通。
+- 上游的 `.github/release` 工作流仍按原 TokenBar 名称/流水线编写，产物文件名沿用 `tokenbar-` 前缀；后续可再改写 CI。
 
 ## 上游与许可证
 
