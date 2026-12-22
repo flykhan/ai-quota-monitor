@@ -8,6 +8,7 @@ import 'package:tokenbar_core/tokenbar_core.dart';
 import '../demo/demo_data.dart';
 import '../l10n/app_locale.dart';
 import '../l10n/app_localizations.dart';
+import '../services/cli_executor.dart';
 import '../services/desktop.dart';
 import '../services/history_store.dart';
 import '../services/home_widget_bridge.dart';
@@ -106,9 +107,13 @@ class AppController extends ChangeNotifier {
   Future<List<String>> addDetectedAccounts() async {
     if (demo || !canUseLocalLogins) return const [];
     final added = <AccountConfig>[];
+    const cli = ProcessCliExecutor();
     for (final p in ProviderRegistry.instance.all) {
       final candidate = AccountConfig(id: _newId(p.id), providerId: p.id, label: p.displayName);
-      final source = await p.detectLocalSetup(candidate);
+      var source = await p.detectLocalSetup(candidate);
+      // CLI-backed providers (arkcli / bl) have no stored login of their own;
+      // detect them by whether the CLI is installed and usable.
+      if (source == null && await p.isCliAvailable(cli)) source = SourceType.localCli;
       if (source == null) continue;
       final exists = accounts.any((a) => a.providerId == p.id);
       if (!exists) added.add(candidate.copyWith(sourceType: source));
@@ -234,7 +239,11 @@ class AppController extends ChangeNotifier {
   }
 
   Future<List<UsageSnapshot>> _fetchLocal() async {
-    final ctx = FetchContext(client: await createProviderClient(), userAgent: 'TokenBar/0.1');
+    final ctx = FetchContext(
+      client: await createProviderClient(),
+      cli: const ProcessCliExecutor(),
+      userAgent: 'TokenBar/0.1',
+    );
     final origin = settings.deviceName.isEmpty ? null : settings.deviceName;
     final futures = accounts.where((a) => a.enabled).map((a) async {
       final provider = _providerLookup(a.providerId);
@@ -391,6 +400,7 @@ class AppController extends ChangeNotifier {
   ) async {
     final ctx = FetchContext(
       client: await createProviderClient(),
+      cli: const ProcessCliExecutor(),
       userAgent: 'TokenBar/0.1',
       clock: _clock,
     );

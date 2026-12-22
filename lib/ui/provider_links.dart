@@ -33,9 +33,13 @@ Uri? providerOfficialUrl(UsageSnapshot snapshot, {AccountConfig? account}) {
 // Keep the browser URLs independent of the provider's API host and credentials.
 // This official-API-first fork only exposes these three providers.
 const _providerUrls = {
+  'aliyun-token-plan': 'https://bailian.console.aliyun.com/',
   'deepseek': 'https://platform.deepseek.com/usage',
+  'longcat': 'https://longcat.chat/platform/usage',
+  'minimax-plan': 'https://platform.minimax.cn/console/usage',
   'moonshot': 'https://platform.kimi.com/console/account',
   'openrouter': 'https://openrouter.ai/activity',
+  'volc-ark-plan': 'https://console.volcengine.com/',
 };
 
 const _regionalUrls = {

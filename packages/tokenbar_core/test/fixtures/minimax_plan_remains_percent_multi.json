@@ -1,0 +1,35 @@
+{
+  "model_remains": [
+    {
+      "model_name": "general",
+      "start_time": 1797939833640,
+      "end_time": 1797957833640,
+      "remains_time": 17999994,
+      "current_interval_used_percent": "8%",
+      "current_interval_total_percent": "100%",
+      "current_interval_status": 1,
+      "weekly_start_time": 1797489514521,
+      "weekly_end_time": 1798094314521,
+      "weekly_remains_time": 154480875,
+      "current_weekly_used_percent": "19%",
+      "current_weekly_total_percent": "100%",
+      "current_weekly_status": 1
+    },
+    {
+      "model_name": "video",
+      "start_time": 1797939833640,
+      "end_time": 1797957833640,
+      "remains_time": 17999994,
+      "current_interval_used_percent": "0%",
+      "current_interval_total_percent": "100%",
+      "current_interval_status": 3,
+      "weekly_start_time": 1797489514521,
+      "weekly_end_time": 1798094314521,
+      "weekly_remains_time": 154480875,
+      "current_weekly_used_percent": "0%",
+      "current_weekly_total_percent": "100%",
+      "current_weekly_status": 3
+    }
+  ],
+  "base_resp": { "status_code": 0, "status_msg": "success" }
+}

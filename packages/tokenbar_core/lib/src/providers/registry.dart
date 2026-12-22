@@ -1,6 +1,10 @@
 import 'api/deepseek_provider.dart';
+import 'api/minimax_plan_provider.dart';
+import 'api/longcat_provider.dart';
 import 'api/moonshot_provider.dart';
 import 'api/quota_api_providers.dart';
+import 'cli/aliyun_token_plan_provider.dart';
+import 'cli/volc_ark_plan_provider.dart';
 import 'provider.dart';
 
 class ProviderRegistry {
@@ -12,6 +16,10 @@ class ProviderRegistry {
     DeepSeekProvider(),
     MoonshotProvider(),
     OpenRouterProvider(),
+    MiniMaxPlanProvider(),
+    VolcArkPlanProvider(),
+    AliyunTokenPlanProvider(),
+    LongCatProvider(),
   ]);
 
   final List<UsageProvider> all;

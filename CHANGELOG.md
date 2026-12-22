@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.2.0 (2026-12-22)
+
+新增 4 家套餐/余额 provider，覆盖 dsh-tui 已配置的四个渠道。
+
+### Added
+- **MiniMax M Plan**（`minimax-plan`）：官方 `GET /backend/account/token_plan/remains_percent`，解析 5 小时 / 周额度、百分比字符串、`status=3` 隐藏、`used/total` 归一化；旧端点仅在网络/5xx 时降级。
+- **火山方舟 Agent Plan**（`volc-ark-plan`）：通过本机官方 `arkcli usage plan --format json` 读取 5 小时 / 周 / 月额度；支持个人版 / 团队版 / 共享池，CLI 缺失或未登录时给出可操作提示；仅桌面端。
+- **阿里云百炼 Token Plan**（`aliyun-token-plan`）：通过本机官方 `bl usage token-plan --output json` 读取个人版 5 小时 / 7 天 / 月额度；同时检查退出码与 JSON `error`；仅桌面端。
+- **LongCat**（`longcat`）：粘贴 `longcat.chat` Cookie，读取资源包 / 加油包额度；会话失效映射为明确错误；非官方接口。
+- 新增 `CliExecutor` 抽象与 `ProcessCliExecutor`（条件导入，Web/Android 不引用 `dart:io`）；`FetchContext.cli` 与 `UsageProvider.isCliAvailable()`。
+- 新增 4 个 provider 图标（`aliyun-token-plan`、`longcat`、`minimax-plan`；火山用首字母回退）。
+
+### Changed
+- Provider 注册表扩展到 7 家；`addDetectedAccounts` 会检测本机 `arkcli` / `bl` 并自动添加 CLI 账户。
+- 更新 README、图标说明与测试。
+
+### Known limitations
+- 火山 / 阿里两家仅 Linux 桌面可用（依赖本机 CLI 登录）；Android 不显示。
+- LongCat 为非官方 Cookie 接口，会话会过期，需要重新粘贴。
+- MiniMax 按量余额需要 Admin Key，本版本不展示。
+
 ## v0.1.0 (2026-12-22)
 
 首个公开版本：基于 [TokenBar](https://github.com/lwh0630/TokenBar) `ac17a9c` 的官方 API 优先最小 fork。

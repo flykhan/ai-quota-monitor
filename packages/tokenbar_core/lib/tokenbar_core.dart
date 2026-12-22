@@ -44,6 +44,7 @@ export 'src/providers/cursor/cursor_usage_events.dart'
         reconcileCursorEventPages,
         summarizeCursorModelUsage;
 export 'src/providers/cursor/cursor_usage_parser.dart';
+export 'src/providers/cli.dart';
 export 'src/providers/common.dart' show isPrivateHost, gatewayBaseUrl, moneyText;
 export 'src/providers/fields.dart';
 export 'src/providers/http_support.dart';

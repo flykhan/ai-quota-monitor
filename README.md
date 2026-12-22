@@ -1,8 +1,8 @@
 # AI Quota Monitor（TokenBar 官方 API 优先 fork）
 
-一个面向 **Linux 桌面 + Android** 的 AI 余额查看工具：只通过厂商**官方公开 API** 查询账户余额，凭证只保存在本机系统安全存储中。本项目基于 [TokenBar](https://github.com/lwh0630/TokenBar)（MIT）裁剪改造。
+一个面向 **Linux 桌面 + Android** 的 AI 余额 / 套餐用量查看工具：优先使用厂商**官方公开 API**，凭证只保存在本机系统安全存储中。本项目基于 [TokenBar](https://github.com/lwh0630/TokenBar)（MIT）裁剪改造。
 
-> 当前为最小可用 fork：只暴露以下 3 家官方接口；Claude / Codex / Cursor / Copilot / GLM / MiniMax 等 provider 的实现文件仍在仓库中（未注册、不会出现在 UI 或刷新路径中），后续按需重新接入。
+> 支持 7 家：DeepSeek、Kimi/Moonshot、OpenRouter、MiniMax M Plan（API Key）；火山方舟 Agent Plan、阿里云百炼 Token Plan（本机官方 CLI，仅桌面）；LongCat（粘贴 Cookie，非官方接口）。Claude / Codex / Cursor / Copilot / GLM 等 provider 的实现文件仍在仓库中（未注册、不会出现在 UI 或刷新路径中），后续按需重新接入。
 
 ## 下载与发布
 
@@ -18,19 +18,28 @@
 
 ## 已支持服务
 
-| 服务 | 查询内容 | 凭证 | 官方接口 |
-| --- | --- | --- | --- |
-| **DeepSeek** | 账户余额（多币种；总额 / 充值 / 赠送） | API Key | `GET https://api.deepseek.com/user/balance` |
-| **Kimi / Moonshot 开放平台** | 可用余额 / 现金余额 / 代金券余额（中国站 / 国际站） | API Key | `GET https://api.moonshot.cn/v1/users/me/balance` / `https://api.moonshot.ai/v1/users/me/balance` |
-| **OpenRouter** | Credits 余额（需 Management Key）+ 当前 Key 限额/用量 | Management Key / API Key | `GET https://openrouter.ai/api/v1/credits`、`GET https://openrouter.ai/api/v1/key` |
+| 服务 | 查询内容 | 凭证 | 数据来源 | 平台 |
+| --- | --- | --- | --- | --- |
+| **DeepSeek** | 账户余额（多币种；总额 / 充值 / 赠送） | API Key | `GET https://api.deepseek.com/user/balance` | Linux + Android |
+| **Kimi / Moonshot 开放平台** | 可用余额 / 现金余额 / 代金券余额（中国站 / 国际站） | API Key | `GET https://api.moonshot.cn/v1/users/me/balance` / `https://api.moonshot.ai/v1/users/me/balance` | Linux + Android |
+| **OpenRouter** | Credits 余额（需 Management Key）+ 当前 Key 限额/用量 | Management Key / API Key | `GET https://openrouter.ai/api/v1/credits`、`GET https://openrouter.ai/api/v1/key` | Linux + Android |
+| **MiniMax M Plan** | 5 小时 / 周额度（百分比 + 重置时间） | M Plan 订阅 Key | `GET https://api.minimax.cn/backend/account/token_plan/remains_percent` | Linux + Android |
+| **火山方舟 Agent Plan** | 5 小时 / 周 / 月额度（个人版 / 团队版 / 共享池） | 本机 `arkcli` 登录态 | `arkcli usage plan --format json` | 仅 Linux 桌面 |
+| **阿里云百炼 Token Plan** | 5 小时 / 7 天 / 月额度（个人版） | 本机 `bl` 控制台登录态 | `bl usage token-plan --output json` | 仅 Linux 桌面 |
+| **LongCat** | 资源包 / 加油包 token 额度 | 粘贴 `longcat.chat` Cookie | 控制台接口（非官方） | Linux + Android |
 
 - OpenRouter 普通推理 Key 只能拿到 **Key 级限额/用量**，不是账户 Credits 余额；账户余额需要 Management Key 或管理员创建的个人 Key。
 - DeepSeek 没有官方 token 用量 API，本工具只显示官方余额；DeepSeek 平台 `userToken` 路径已移除。
 - Kimi 中国站与国际站 Key 不互通，添加账户时需选对区域。
+- MiniMax 的 M Plan 订阅 Key 与按量 API Key 不通用；按量余额需要 Admin Key（本工具不展示）。
+- 火山 / 阿里两家是**本机官方 CLI 适配器**：需要先安装并登录 `arkcli` / `bl`，仅桌面端可用；Android 上不会显示这两家。
+- LongCat 没有官方 API Key 余额接口，只能粘贴登录后的 Cookie（非官方接口，可能失效）；API Key 仅用于推理。
 
 ## 相对上游的改动
 
-- **裁剪 provider**：`ProviderRegistry` 只注册 DeepSeek、Moonshot/Kimi、OpenRouter；UI 服务列表、演示数据、provider 图标同步裁剪。
+- **裁剪 provider**：`ProviderRegistry` 只注册上述 7 家；UI 服务列表、provider 图标与链接同步维护。
+- **新增 CLI 适配器**：`volc-ark-plan`（arkcli）与 `aliyun-token-plan`（bl）通过 `Process.run` 调用本机官方 CLI，解析 JSON；CLI 缺失/未登录时给出可操作提示。CLI 执行器用条件导入（`cli_executor_io.dart` / `cli_executor_stub.dart`），Web/Android 不会引用 `dart:io`。
+- **新增 LongCat Cookie 适配器**：手动粘贴 Cookie，不读浏览器；错误映射为「会话已失效」。
 - **安全加固**：
   - 移除安全存储失败时的明文 `fallback.<key>` 写入；密钥只进系统密钥库（Linux libsecret / Android Keystore）。安全存储不可用时密钥**仅本次会话保存在内存**，重启后需重新输入。
   - 应用不再读取浏览器 Cookie、不执行 CLI 回退、不刷新 Claude OAuth token；设置页移除了数据源开关并将默认值改为关闭。

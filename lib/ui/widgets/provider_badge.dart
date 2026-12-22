@@ -8,7 +8,14 @@ import 'package:tokenbar_core/tokenbar_core.dart';
 /// Kept as a static set instead of probing the asset bundle at runtime so the
 /// first frame already shows the right widget. `test/provider_icons_test.dart`
 /// checks this set against the files on disk and against the registry.
-const Set<String> providerIconIds = {'deepseek', 'moonshot', 'openrouter'};
+const Set<String> providerIconIds = {
+  'aliyun-token-plan',
+  'deepseek',
+  'longcat',
+  'minimax-plan',
+  'moonshot',
+  'openrouter',
+};
 
 /// Logos that keep their original brand colours (drawn on a white tile).
 /// Every other logo in [providerIconIds] is a single-colour silhouette and is
@@ -16,7 +23,7 @@ const Set<String> providerIconIds = {'deepseek', 'moonshot', 'openrouter'};
 const Set<String> providerColoredIconIds = {};
 
 /// Registered providers that deliberately keep the initial-letter badge.
-const Set<String> providerIconFallbackIds = {};
+const Set<String> providerIconFallbackIds = {'volc-ark-plan'};
 
 /// App-icon style badge: rounded square. Shows the provider logo when one is
 /// bundled, otherwise a brand-colour gradient tile with the initial letter.

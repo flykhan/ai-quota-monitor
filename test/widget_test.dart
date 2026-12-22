@@ -240,7 +240,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('editor only offers the three official-API providers', (tester) async {
+  testWidgets('editor only offers the supported providers', (tester) async {
     await openEditor(tester);
     await tester.tap(find.byKey(const ValueKey('provider-picker')));
     await tester.pumpAndSettle();
@@ -250,7 +250,14 @@ void main() {
     expect(find.text('Cursor'), findsNothing);
     expect(find.text('Codex'), findsNothing);
     expect(find.text('Claude'), findsNothing);
-    expect(availableProviders.map((p) => p.id).toSet(), {'deepseek', 'moonshot', 'openrouter'});
+    // On the default (Android) test platform CLI-backed providers are hidden.
+    expect(availableProviders.map((p) => p.id).toSet(), {
+      'deepseek',
+      'moonshot',
+      'openrouter',
+      'minimax-plan',
+      'longcat',
+    });
 
     await tester.tap(find.widgetWithText(ListTile, 'DeepSeek'));
     await tester.pumpAndSettle();

@@ -6,6 +6,7 @@ import '../models/model_usage.dart';
 import '../models/rate_window.dart';
 import '../models/usage_snapshot.dart';
 import '../platform/browser_cookies.dart' show BrowserCookieEnvironment;
+import 'cli.dart';
 import 'fields.dart';
 
 /// Shared dependencies for a fetch.
@@ -16,12 +17,17 @@ class FetchContext {
     this.allowClaudeTokenRefresh = false,
     this.allowCliFallback = false,
     this.browserCookies,
+    this.cli,
     this.userAgent = 'TokenBar',
   }) : client = client ?? http.Client(),
        clock = clock ?? DateTime.now;
 
   final http.Client client;
   final DateTime Function() clock;
+
+  /// Runs local CLI tools (`arkcli`, `bl`, ...). Null on platforms without a
+  /// process runner (web / tests that do not need it).
+  final CliExecutor? cli;
 
   /// Opt-in: refresh an expired Claude token and write it back to the
   /// Claude Code credentials file (rotates the refresh token).
@@ -78,6 +84,10 @@ abstract class UsageProvider {
   /// Whether a usable local login exists for [account] (used to auto-add
   /// providers on first launch). Must not modify any credentials.
   Future<bool> hasLocalLogin(AccountConfig account) async => false;
+
+  /// Whether the provider's local CLI is installed and usable on this machine.
+  /// Used to auto-add CLI-backed providers on first launch.
+  Future<bool> isCliAvailable(CliExecutor cli) async => false;
 
   /// True when every required manual field can come from environment
   /// variables on this machine.

@@ -48,13 +48,17 @@ Future<(UsageSnapshot, List<http.Request>)> _run(
 Credits _credit(UsageSnapshot s, String id) => s.credits.firstWhere((c) => c.id == id);
 
 void main() {
-  test('registry exposes only the three official-API providers', () {
+  test('registry exposes only the supported providers', () {
     expect(ProviderRegistry.instance.all.map((p) => p.id).toSet(), {
       'deepseek',
       'moonshot',
       'openrouter',
+      'minimax-plan',
+      'volc-ark-plan',
+      'aliyun-token-plan',
+      'longcat',
     });
-    for (final removed in ['claude', 'codex', 'cursor', 'zai', 'minimax', 'gemini', 'copilot']) {
+    for (final removed in ['claude', 'codex', 'cursor', 'zai', 'gemini', 'copilot']) {
       expect(ProviderRegistry.instance.byId(removed), isNull, reason: removed);
     }
   });

@@ -11,14 +11,22 @@ void main() {
     expect(s.autoCheckUpdates, isFalse);
   });
 
-  test('only the three official-API providers are exposed', () {
+  test('only the supported providers are exposed', () {
     expect(ProviderRegistry.instance.all.map((p) => p.id).toSet(), {
       'deepseek',
       'moonshot',
       'openrouter',
+      'minimax-plan',
+      'volc-ark-plan',
+      'aliyun-token-plan',
+      'longcat',
     });
     for (final p in ProviderRegistry.instance.all) {
-      expect(p.supportedSources, [SourceType.apiKey], reason: p.id);
+      expect(
+        p.supportedSources.every((s) => s == SourceType.apiKey || s == SourceType.localCli),
+        isTrue,
+        reason: p.id,
+      );
     }
   });
 

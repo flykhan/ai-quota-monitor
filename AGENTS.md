@@ -13,7 +13,9 @@ Users add a service in the client (local login / API key / cookie) and the clien
 
 This repository is a fork of TokenBar with an official-API-first scope:
 
-- `ProviderRegistry` exposes only **DeepSeek**, **Moonshot/Kimi** and **OpenRouter** (all `SourceType.apiKey`, official public endpoints). Do not register Claude/Codex/Cursor/Copilot/GLM/MiniMax or other non-official/local-login providers without explicit approval.
+- `ProviderRegistry` exposes only the supported set: **DeepSeek**, **Moonshot/Kimi**, **OpenRouter**, **MiniMax M Plan** (`SourceType.apiKey`, official public endpoints), **Volcengine Ark Plan** and **Alibaba Bailian Token Plan** (`SourceType.localCli`, official CLIs `arkcli` / `bl`, desktop only), and **LongCat** (`SourceType.apiKey` with a pasted Cookie, non-official console endpoint). Do not register Claude/Codex/Cursor/Copilot/GLM or other non-official/local-login providers without explicit approval.
+- CLI-backed providers go through `CliExecutor` (`FetchContext.cli`) and `ProcessCliExecutor` (`lib/services/cli_executor_io.dart`, conditional import with `cli_executor_stub.dart`). Never import `dart:io` directly in `packages/tokenbar_core` or in app code that must build for web.
+- `LongCat` is the only provider that accepts a pasted Cookie; it must never be sent to the sync server, and `user-current` responses contain token/phone (never log them).
 - The app does not read browser cookies, does not pass CLI fallback or Claude token refresh to `FetchContext`, and does not show data-source switches. `AppSettings` keeps those fields for compatibility with old settings files, but their defaults are `false`.
 - DeepSeek uses only `GET https://api.deepseek.com/user/balance`; the platform `userToken` path was removed.
 - `linux/CMakeLists.txt` adds `-Wno-deprecated-declarations` so `tray_manager 0.5.0` builds on newer clang/libayatana; keep it unless the plugin is upgraded.
