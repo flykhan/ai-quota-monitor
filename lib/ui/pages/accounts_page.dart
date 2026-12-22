@@ -238,7 +238,7 @@ Future<void> showAccountEditor(BuildContext context, {AccountConfig? existing}) 
 }
 
 List<SourceType> _sourcesOf(UsageProvider p) =>
-    p.supportedSources.where((s) => s != SourceType.localCli || canUseLocalLogins).toList();
+    p.supportedSources.where((s) => s != SourceType.localCli || canRunCliProviders).toList();
 
 /// Providers that can be added on this device.
 List<UsageProvider> get availableProviders =>
@@ -569,6 +569,13 @@ class _ProviderPicker extends StatefulWidget {
 
 class _ProviderPickerState extends State<_ProviderPicker> {
   String _query = '';
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -596,20 +603,25 @@ class _ProviderPickerState extends State<_ProviderPicker> {
             ),
             const SizedBox(height: 8),
             Expanded(
-              child: ListView.builder(
-                itemCount: items.length,
-                itemBuilder: (context, i) {
-                  final p = items[i];
-                  return ListTile(
-                    dense: true,
-                    leading: ProviderBadge(providerId: p.id, size: 26),
-                    title: Text(p.displayName),
-                    subtitle: Text(
-                      _sourcesOf(p).map((s) => sourceTypeLabel(l, p.id, s)).join(' / '),
-                    ),
-                    onTap: () => Navigator.pop(context, p),
-                  );
-                },
+              child: Scrollbar(
+                controller: _scroll,
+                thumbVisibility: true,
+                child: ListView.builder(
+                  controller: _scroll,
+                  itemCount: items.length,
+                  itemBuilder: (context, i) {
+                    final p = items[i];
+                    return ListTile(
+                      dense: true,
+                      leading: ProviderBadge(providerId: p.id, size: 26),
+                      title: Text(p.displayName),
+                      subtitle: Text(
+                        _sourcesOf(p).map((s) => sourceTypeLabel(l, p.id, s)).join(' / '),
+                      ),
+                      onTap: () => Navigator.pop(context, p),
+                    );
+                  },
+                ),
               ),
             ),
           ],

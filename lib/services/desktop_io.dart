@@ -204,7 +204,7 @@ class DesktopIntegration with TrayListener, WindowListener {
       size: _mainSize,
       minimumSize: _mainMinSize,
       center: true,
-      title: 'TokenBar',
+      title: kAppName,
       titleBarStyle: TitleBarStyle.hidden,
       windowButtonVisibility: Platform.isMacOS,
       // macOS: no Dock icon (accessory activation policy), applied before the
@@ -226,7 +226,7 @@ class DesktopIntegration with TrayListener, WindowListener {
       // first snapshot adds "49%" it grows past the screen edge and is dropped
       // entirely (issue #12). So reserve the final width from the start.
       if (Platform.isMacOS) await trayManager.setTitle(_macNoDataTitle);
-      await trayManager.setToolTip('TokenBar');
+      await trayManager.setToolTip(kAppName);
       await _setMenu(l10n, const []);
       _trayReady = true;
     } catch (e) {
@@ -294,7 +294,7 @@ class DesktopIntegration with TrayListener, WindowListener {
       lines.add('$name: ${parts.join(' · ')}');
     }
     // Windows caps tooltips at 128 chars.
-    var tooltip = ['TokenBar', ...lines].join('\n');
+    var tooltip = [kAppName, ...lines].join('\n');
     if (Platform.isWindows && tooltip.length > 127) tooltip = '${tooltip.substring(0, 126)}…';
     await trayManager.setToolTip(tooltip);
     if (Platform.isMacOS) {

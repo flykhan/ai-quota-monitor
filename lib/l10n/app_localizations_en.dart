@@ -25,7 +25,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get refreshNow => 'Refresh now';
 
   @override
-  String get openTokenBar => 'Open TokenBar';
+  String get openTokenBar => 'Open QuotaLens';
 
   @override
   String get quit => 'Quit';
@@ -343,14 +343,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quotaLoading => 'Loading quotas…';
 
   @override
-  String get noAccountsYetPanel => 'No accounts yet\nOpen TokenBar to add a service';
+  String get noAccountsYetPanel => 'No accounts yet\nOpen QuotaLens to add a service';
 
   @override
   String get noQuotaDataYet => 'No quota data yet';
 
   @override
   String get webEmptyMessage =>
-      'No device has pushed data yet.\nOn your computer, turn on “Push this device” in TokenBar, or run tokenbar collect.';
+      'No pushed data yet.\nTurn on \"Push this device\" in QuotaLens on your computer, or run tokenbar collect.';
 
   @override
   String get desktopEmptyMessage =>
@@ -463,7 +463,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncOptionalHint =>
-      'Works without a server. You only need a self-hosted TokenBar server to see desktop quotas on a phone or in a browser.';
+      'The server is optional. You only need your own QuotaLens server to view this computer\'s quotas on a phone or in a browser.';
 
   @override
   String get syncDescLocal =>
@@ -530,11 +530,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'For services that sign in through a web page (Xiaomi MiMo, Cursor cookie accounts, Gemini), read the session cookies of your browser (Firefox, Chrome, Edge, Brave, ...). Read-only, only for that service, nothing is stored. Each account can switch to pasted cookies instead';
 
   @override
-  String get allowClaudeRefresh => 'Allow TokenBar to refresh Claude tokens';
+  String get allowClaudeRefresh => 'Let QuotaLens refresh the Claude token';
 
   @override
   String get allowClaudeRefreshHint =>
-      'When a token expires, TokenBar refreshes it and writes it back to ~/.claude/.credentials.json. Refreshing rotates the refresh token, so you may need to sign in again if Claude Code is running. Off by default.';
+      'When the token expires, QuotaLens refreshes it and writes it back to ~/.claude/.credentials.json. Refreshing rotates the refresh token; Claude Code may need to sign in again. Off by default.';
 
   @override
   String get sectionDesktop => 'Desktop';
@@ -651,7 +651,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateFailedPermission =>
-      'Allow TokenBar to install apps in the system settings, then come back and try again.';
+      'Allow QuotaLens to install apps in system settings, then come back and retry.';
 
   @override
   String get updateFailedLaunch =>
@@ -1209,6 +1209,130 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get webdavActionFailed => 'Action failed';
+
+  @override
+  String get backupTitle => 'Backup & restore';
+
+  @override
+  String get backupSubtitle => 'Encrypted local and WebDAV backups';
+
+  @override
+  String get backupRoot => 'Backups';
+
+  @override
+  String backupLocalGroup(int count) {
+    return 'Local backups ($count)';
+  }
+
+  @override
+  String backupWebdavGroup(int count) {
+    return 'WebDAV backups ($count)';
+  }
+
+  @override
+  String get backupNewLocal => 'New local backup';
+
+  @override
+  String get backupImportFile => 'Import from file';
+
+  @override
+  String get backupRefresh => 'Refresh';
+
+  @override
+  String get backupLoading => 'Reading backups…';
+
+  @override
+  String get backupEmptyLocal =>
+      'No local backups yet. Use “New local backup” above to create the first one.';
+
+  @override
+  String get backupEmptyWebdav => 'No backup files on the WebDAV server yet.';
+
+  @override
+  String get backupActions => 'More actions';
+
+  @override
+  String get backupRestore => 'Restore';
+
+  @override
+  String get backupExportFile => 'Export to file';
+
+  @override
+  String get backupDownloadLocal => 'Download to device';
+
+  @override
+  String get backupDelete => 'Delete';
+
+  @override
+  String get backupDeleteTitle => 'Delete backup';
+
+  @override
+  String backupDeleteBody(String name) {
+    return 'Delete “$name”? This cannot be undone.';
+  }
+
+  @override
+  String backupDeleted(String name) {
+    return 'Deleted $name';
+  }
+
+  @override
+  String backupSaved(String name) {
+    return 'Backup saved: $name';
+  }
+
+  @override
+  String backupImportDone(String name) {
+    return 'Backup imported: $name';
+  }
+
+  @override
+  String get backupRestoreConfirmTitle => 'Restore backup';
+
+  @override
+  String get backupRestoreConfirmBody =>
+      'Restoring replaces the current accounts and settings with the ones in the backup and cannot be undone. Continue?';
+
+  @override
+  String get backupExporting => 'Exporting…';
+
+  @override
+  String get backupExportTitle => 'Export backup';
+
+  @override
+  String get backupImportFailed => 'Could not read the selected file';
+
+  @override
+  String backupExportDone(String path) {
+    return 'Exported to $path';
+  }
+
+  @override
+  String backupExportFallback(String path) {
+    return 'This platform cannot pick a save location; the backup is at: $path';
+  }
+
+  @override
+  String backupExportSavedLocal(String name) {
+    return 'Saved to local backups: $name';
+  }
+
+  @override
+  String get backupDownloading => 'Downloading…';
+
+  @override
+  String backupDownloaded(String name) {
+    return 'Downloaded to local backups: $name';
+  }
+
+  @override
+  String get backupUnsupported => 'Local backups are not supported on this platform';
+
+  @override
+  String get backupFileNameInvalid => 'Invalid backup file name';
+
+  @override
+  String get backupActionFailed => 'Action failed, please try again';
 
   @override
   String get linuxEnvTerminalWelcome =>

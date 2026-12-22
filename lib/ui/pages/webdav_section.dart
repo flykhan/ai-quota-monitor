@@ -66,9 +66,19 @@ class _WebDavSectionState extends State<WebDavSection> {
     if (uri == null || !uri.hasScheme) return null;
     // Basic auth must never travel in clear text. Allow plain HTTP only for
     // loopback / emulator hosts used during development.
-    final local = uri.host == 'localhost' || uri.host == '127.0.0.1' || uri.host == '10.0.2.2';
-    if (uri.scheme != 'https' && !(uri.scheme == 'http' && local)) return null;
+    if (uri.scheme != 'https' && !(uri.scheme == 'http' && _isLocalOrPrivate(uri.host))) return null;
     return uri;
+  }
+
+  /// Loopback, emulator and RFC1918 hosts may use plain HTTP (home LAN).
+  static bool _isLocalOrPrivate(String host) {
+    if (host == 'localhost' || host == '127.0.0.1' || host == '10.0.2.2') return true;
+    final parts = host.split('.');
+    if (parts.length != 4) return false;
+    final a = int.tryParse(parts[0]);
+    final b = int.tryParse(parts[1]);
+    if (a == null || b == null) return false;
+    return a == 10 || (a == 192 && b == 168) || (a == 172 && b >= 16 && b <= 31);
   }
 
   String _errorText(Object error, AppLocalizations l) {

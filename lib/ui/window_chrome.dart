@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../app/design/glass.dart';
 import '../app/design/tokens.dart';
 import '../services/desktop.dart';
+import '../app_info.dart';
 
 /// Height of the unified title bar.
 const double kTitleBarHeight = 40;
@@ -74,7 +75,7 @@ class _TitleBar extends StatelessWidget {
                     ),
                     const SizedBox(width: Sp.x2),
                     Text(
-                      'TokenBar',
+                      kAppName,
                       style: theme.textTheme.labelLarge?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                         fontWeight: FontWeight.w600,

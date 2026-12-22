@@ -10,6 +10,7 @@ import '../../state/app_controller.dart';
 import '../../state/settings.dart';
 import '../../state/update_controller.dart';
 import '../update_dialog.dart';
+import 'backup_page.dart';
 import 'proot_terminal_page.dart';
 import 'webdav_section.dart';
 import '../widgets/background_picker.dart';
@@ -158,6 +159,20 @@ class SettingsPage extends StatelessWidget {
                       ),
                     ]),
                   const _EnvSection(),
+                  Padding(
+                    padding: EdgeInsets.only(bottom: Sp.x4),
+                    child: GlassCard(
+                      child: ListTile(
+                        leading: const Icon(Icons.backup_outlined),
+                        title: Text(l.backupTitle),
+                        subtitle: Text(l.backupSubtitle),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () =>
+                            Navigator.of(context)
+                                .push(MaterialPageRoute<void>(builder: (_) => const BackupPage())),
+                      ),
+                    ),
+                  ),
                   const WebDavSection(),
                   const _LinuxEnvSection(),
                   const _AboutSection(),
@@ -429,9 +444,14 @@ class _LinuxEnvSectionState extends State<_LinuxEnvSection> {
                   compact: true,
                   icon: Icons.terminal,
                   label: l.linuxEnvTerminal,
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(builder: (_) => const ProotTerminalPage()),
-                  ),
+                  onPressed: () {
+                    final mirror = c.settings.alpineMirror;
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => ProotTerminalPage(mirror: mirror),
+                      ),
+                    );
+                  },
                 ),
               ],
             ),

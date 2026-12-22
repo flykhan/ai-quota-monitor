@@ -17,6 +17,79 @@ const Map<String, String> kAlpineMirrors = {
 
 const String kDefaultAlpineMirror = 'https://mirrors.ustc.edu.cn/alpine';
 
+/// The guest `PATH`. The host one (Android's `/system/bin`) must never leak
+/// into the rootfs, otherwise the guest finds Android's toybox binaries.
+const String _guestPath = '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin';
+
+/// Everything needed to spawn an interactive proot session in a pty.
+///
+/// Deliberately free of file-system access: [buildProotShellRuntime] assembles
+/// it from paths, so the terminal page and its tests can assert the exact argv
+/// and environment without extracting the rootfs.
+class ProotRuntime {
+  const ProotRuntime({
+    required this.executable,
+    required this.arguments,
+    required this.environment,
+  });
+
+  /// The bundled `proot` binary (`libproot.so` in `nativeLibraryDir`).
+  final String executable;
+
+  /// Full argv for [executable]: proot flags, binds, work dir, guest command.
+  final List<String> arguments;
+
+  /// Environment of the proot process (which the guest inherits).
+  final Map<String, String> environment;
+}
+
+/// Builds the argv / environment of a proot session.
+///
+/// [shell] is the guest command: `['/bin/sh', '-l']` for the login shell the
+/// terminal page runs, or `['/bin/sh', '-c', command]` for one-shot commands.
+ProotRuntime buildProotShellRuntime({
+  required String nativeLibDir,
+  required String rootfs,
+  required String home,
+  required String tmp,
+  required String lib,
+  List<String> shell = const ['/bin/sh', '-l'],
+}) {
+  return ProotRuntime(
+    executable: '$nativeLibDir/libproot.so',
+    arguments: [
+      '-0',
+      '-L',
+      '--kill-on-exit',
+      '-r',
+      rootfs,
+      '-b',
+      '$home:/root',
+      '-b',
+      '/proc',
+      '-b',
+      '/dev',
+      '-b',
+      '/sys',
+      '-w',
+      '/root',
+      ...shell,
+    ],
+    environment: {
+      'PROOT_TMP_DIR': tmp,
+      'PROOT_LOADER': '$nativeLibDir/libproot-loader.so',
+      'LD_LIBRARY_PATH': lib,
+      'PATH': _guestPath,
+      // The host HOME (usually `/` on Android) would otherwise escape the
+      // rootfs; inside the guest the bound home is /root.
+      'HOME': '/root',
+      'TMPDIR': '/tmp',
+      'TERM': 'xterm-256color',
+      'LANG': 'en_US.UTF-8',
+    },
+  );
+}
+
 /// Runs CLI tools inside an Alpine rootfs through proot.
 ///
 /// `proot` and `proot-loader` are bundled as `lib*.so` in `jniLibs` and land in
@@ -30,8 +103,6 @@ class ProotCliExecutor implements CliExecutor {
 
   static const _channel = MethodChannel('app.quotalens/proot');
   static const _assetParts = ['alpine-rootfs.tar.gz.part1', 'alpine-rootfs.tar.gz.part2'];
-
-  static const _guestPath = '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin';
 
   /// Shared across every executor instance (createCliExecutor() returns a new
   /// one per call), so concurrent first fetches do not race on the same files.
@@ -131,13 +202,29 @@ class ProotCliExecutor implements CliExecutor {
     }
 
     return _ProotEnv(
-      proot: '$nativeLibDir/libproot.so',
-      loader: '$nativeLibDir/libproot-loader.so',
       nativeLibDir: nativeLibDir,
       rootfs: rootfs.path,
       home: home.path,
       tmp: tmp.path,
       lib: libDir.path,
+    );
+  }
+
+  /// Resolves the proot environment (extracting the rootfs on first use) and
+  /// returns everything needed to spawn an interactive login shell in a pty.
+  ///
+  /// This is what the terminal page uses; one-shot commands keep going through
+  /// [run] / [runShell]. Unlike those it does *not* run [bootstrap]: the
+  /// terminal must be usable immediately, and `apk add` is the user's job.
+  Future<ProotRuntime> runtime({List<String> shell = const ['/bin/sh', '-l']}) async {
+    final env = await _ensure();
+    return buildProotShellRuntime(
+      nativeLibDir: env.nativeLibDir,
+      rootfs: env.rootfs,
+      home: env.home,
+      tmp: env.tmp,
+      lib: env.lib,
+      shell: shell,
     );
   }
 
@@ -189,37 +276,18 @@ npm i -g bailian-cli@2.25.0 @volcengine/ark-cli@1.0.101 mmx-cli@1.0.31
     Map<String, String>? extraEnv,
   }) async {
     try {
+      final runtime = buildProotShellRuntime(
+        nativeLibDir: env.nativeLibDir,
+        rootfs: env.rootfs,
+        home: env.home,
+        tmp: env.tmp,
+        lib: env.lib,
+        shell: const ['/bin/sh'],
+      );
       final result = await Process.run(
-        env.proot,
-        [
-          '-0',
-          '-L',
-          '--kill-on-exit',
-          '-r',
-          env.rootfs,
-          '-b',
-          '${env.home}:/root',
-          '-b',
-          '/proc',
-          '-b',
-          '/dev',
-          '-b',
-          '/sys',
-          '-w',
-          '/root',
-          '/bin/sh',
-          '-c',
-          command,
-        ],
-        environment: {
-          'PROOT_TMP_DIR': env.tmp,
-          'PROOT_LOADER': env.loader,
-          'LD_LIBRARY_PATH': env.lib,
-          // The host PATH (Android's /system/bin) must not leak into the guest.
-          'PATH': _guestPath,
-          'TMPDIR': '/tmp',
-          ...?extraEnv,
-        },
+        runtime.executable,
+        [...runtime.arguments, '-c', command],
+        environment: {...runtime.environment, ...?extraEnv},
       ).timeout(timeout);
       return CliResult(
         exitCode: result.exitCode,
@@ -324,8 +392,6 @@ npm i -g bailian-cli@2.25.0 @volcengine/ark-cli@1.0.101 mmx-cli@1.0.31
 
 class _ProotEnv {
   const _ProotEnv({
-    required this.proot,
-    required this.loader,
     required this.nativeLibDir,
     required this.rootfs,
     required this.home,
@@ -333,8 +399,6 @@ class _ProotEnv {
     required this.lib,
   });
 
-  final String proot;
-  final String loader;
   final String nativeLibDir;
   final String rootfs;
   final String home;

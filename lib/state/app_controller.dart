@@ -92,6 +92,12 @@ class AppController extends ChangeNotifier {
     settings = await persistence.loadSettings();
     accounts = await persistence.loadAccounts();
     envVars = await persistence.loadEnvVars();
+    if (kTestWebdavPass.isNotEmpty && settings.webdavUrl.isNotEmpty) {
+      final stored = await persistence.loadWebdavPassword();
+      if (stored == null || stored.isEmpty) {
+        await persistence.saveWebdavPassword(kTestWebdavPass);
+      }
+    }
     final localIds = accounts.map((a) => a.id).toSet();
     for (final s in persistence.loadCachedSnapshots()) {
       _snapshots[s.accountId] = s;

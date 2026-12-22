@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import '../l10n/app_localizations.dart';
+import '../app_info.dart';
 
 /// Thin wrapper over flutter_local_notifications; no-op where unsupported.
 class Notifier {
@@ -26,7 +27,7 @@ class Notifier {
               macOS: _darwin,
               linux: LinuxInitializationSettings(defaultActionName: l10n.openTokenBar),
               windows: WindowsInitializationSettings(
-                appName: 'TokenBar',
+                appName: kAppName,
                 appUserModelId: 'TokenBar.TokenBar.App',
                 guid: '6f1d6a2e-4d0b-4bb5-9a86-5b9b8a7f2c10',
               ),

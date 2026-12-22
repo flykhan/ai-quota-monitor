@@ -171,7 +171,9 @@ void main() {
     await tester.pump();
 
     expect(tester.takeException(), isNull);
-    expect(find.text('Open TokenBar'), findsOneWidget);
+    // The app name is a constant (kAppName), so read the label instead of
+    // hard-coding it.
+    expect(find.text(lookupAppLocalizations(const Locale('en')).openTokenBar), findsOneWidget);
     expect(find.text('Quit'), findsOneWidget);
     // The footer is pinned to the bottom edge of the panel.
     expect(tester.getBottomLeft(find.text('Quit')).dy, lessThanOrEqualTo(height));

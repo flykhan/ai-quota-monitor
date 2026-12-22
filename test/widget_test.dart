@@ -250,15 +250,17 @@ void main() {
     expect(find.text('Cursor'), findsNothing);
     expect(find.text('Codex'), findsNothing);
     expect(find.text('Claude'), findsNothing);
-    // On the default (Android) test platform CLI-backed providers are hidden.
+    // Android runs CLI providers through proot, so both CLI providers show up.
     expect(availableProviders.map((p) => p.id).toSet(), {
       'deepseek',
       'moonshot',
       'openrouter',
       'minimax-plan',
       'longcat',
-      // aliyun-token-plan now also offers the apiKey source (AK/SK).
+      // aliyun-token-plan also offers the apiKey source (AK/SK).
       'aliyun-token-plan',
+      // volc-ark-plan is localCli but Android runs arkcli inside proot.
+      'volc-ark-plan',
     });
 
     await tester.tap(find.widgetWithText(ListTile, 'DeepSeek'));

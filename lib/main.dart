@@ -22,6 +22,7 @@ import 'state/settings.dart';
 import 'state/update_controller.dart';
 import 'ui/tray_panel.dart';
 import 'ui/window_chrome.dart';
+import 'app_info.dart';
 
 Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -118,7 +119,7 @@ class _TokenBarAppState extends State<TokenBarApp> with WidgetsBindingObserver {
     final themeMode = context.select<AppController, ThemeMode>((c) => c.settings.themeMode);
     final desktop = context.read<AppController>().desktop;
     return MaterialApp(
-      title: 'TokenBar',
+      title: kAppName,
       debugShowCheckedModeBanner: false,
       scrollBehavior: const GlassScrollBehavior(),
       theme: AppTheme.light(),

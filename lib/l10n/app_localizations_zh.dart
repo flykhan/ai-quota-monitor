@@ -25,7 +25,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get refreshNow => '立即刷新';
 
   @override
-  String get openTokenBar => '打开 TokenBar';
+  String get openTokenBar => '打开 QuotaLens';
 
   @override
   String get quit => '退出';
@@ -325,13 +325,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get quotaLoading => '正在读取额度…';
 
   @override
-  String get noAccountsYetPanel => '还没有账户\n打开 TokenBar 添加服务';
+  String get noAccountsYetPanel => '还没有账户\n打开 QuotaLens 添加服务';
 
   @override
   String get noQuotaDataYet => '还没有额度数据';
 
   @override
-  String get webEmptyMessage => '还没有设备推送数据。\n在电脑上的 TokenBar 开启“推送本机数据”，或运行 tokenbar collect。';
+  String get webEmptyMessage => '还没有设备推送数据。\n在电脑上的 QuotaLens 开启“推送本机数据”，或运行 tokenbar collect。';
 
   @override
   String get desktopEmptyMessage => '添加 DeepSeek、Kimi 或 OpenRouter 账户。\n填写官方 API Key 后即可直接查询余额。';
@@ -440,7 +440,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get syncDisabled => '未启用';
 
   @override
-  String get syncOptionalHint => '不需要服务器也能使用。只有想在手机或网页上查看电脑上的额度时，才需要自建 TokenBar 服务器。';
+  String get syncOptionalHint => '不需要服务器也能使用。只有想在手机或网页上查看电脑上的额度时，才需要自建 QuotaLens 服务器。';
 
   @override
   String get syncDescLocal => '所有账户都由本机直接向官方查询，不需要服务器。';
@@ -503,11 +503,11 @@ class AppLocalizationsZh extends AppLocalizations {
       '对需要网页登录的服务（小米 MiMo、Cursor Cookie 账户、Gemini），自动读取浏览器（Firefox、Chrome、Edge、Brave 等）里的会话 Cookie。只读、只取该服务自己的 Cookie、不会保存；每个账户也可以改成手动粘贴';
 
   @override
-  String get allowClaudeRefresh => '允许 TokenBar 刷新 Claude 令牌';
+  String get allowClaudeRefresh => '允许 QuotaLens 刷新 Claude 令牌';
 
   @override
   String get allowClaudeRefreshHint =>
-      '令牌过期时由 TokenBar 刷新并写回 ~/.claude/.credentials.json。刷新会轮换 refresh token，若 Claude Code 正在运行可能需要重新登录。默认关闭。';
+      '令牌过期时由 QuotaLens 刷新并写回 ~/.claude/.credentials.json。刷新会轮换 refresh token，若 Claude Code 正在运行可能需要重新登录。默认关闭。';
 
   @override
   String get sectionDesktop => '桌面';
@@ -619,7 +619,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get updateFailedChecksum => '文件校验失败，已丢弃下载内容。请重试，或前往发布页手动下载。';
 
   @override
-  String get updateFailedPermission => '请在系统设置中允许 TokenBar 安装应用，然后回到这里重试。';
+  String get updateFailedPermission => '请在系统设置中允许 QuotaLens 安装应用，然后回到这里重试。';
 
   @override
   String get updateFailedLaunch => '无法启动安装程序，请前往发布页手动下载。';
@@ -1150,6 +1150,128 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get webdavActionFailed => '操作失败';
+
+  @override
+  String get backupTitle => '备份与恢复';
+
+  @override
+  String get backupSubtitle => '本地与 WebDAV 加密备份';
+
+  @override
+  String get backupRoot => '备份';
+
+  @override
+  String backupLocalGroup(int count) {
+    return '本地备份（$count）';
+  }
+
+  @override
+  String backupWebdavGroup(int count) {
+    return 'WebDAV 备份（$count）';
+  }
+
+  @override
+  String get backupNewLocal => '新建本地备份';
+
+  @override
+  String get backupImportFile => '从文件导入';
+
+  @override
+  String get backupRefresh => '刷新';
+
+  @override
+  String get backupLoading => '正在读取备份…';
+
+  @override
+  String get backupEmptyLocal => '还没有本地备份，点上面的「新建本地备份」创建第一个。';
+
+  @override
+  String get backupEmptyWebdav => 'WebDAV 上还没有备份文件。';
+
+  @override
+  String get backupActions => '更多操作';
+
+  @override
+  String get backupRestore => '恢复';
+
+  @override
+  String get backupExportFile => '导出到文件';
+
+  @override
+  String get backupDownloadLocal => '下载到本地';
+
+  @override
+  String get backupDelete => '删除';
+
+  @override
+  String get backupDeleteTitle => '删除备份';
+
+  @override
+  String backupDeleteBody(String name) {
+    return '确定要删除「$name」吗？此操作无法撤销。';
+  }
+
+  @override
+  String backupDeleted(String name) {
+    return '已删除 $name';
+  }
+
+  @override
+  String backupSaved(String name) {
+    return '备份已保存：$name';
+  }
+
+  @override
+  String backupImportDone(String name) {
+    return '已导入备份：$name';
+  }
+
+  @override
+  String get backupRestoreConfirmTitle => '恢复备份';
+
+  @override
+  String get backupRestoreConfirmBody => '恢复会用备份中的账户和设置覆盖当前内容，且无法撤销，确定继续吗？';
+
+  @override
+  String get backupExporting => '正在导出…';
+
+  @override
+  String get backupExportTitle => '导出备份';
+
+  @override
+  String get backupImportFailed => '无法读取所选文件';
+
+  @override
+  String backupExportDone(String path) {
+    return '已导出到 $path';
+  }
+
+  @override
+  String backupExportFallback(String path) {
+    return '当前平台无法选择保存位置，备份文件在：$path';
+  }
+
+  @override
+  String backupExportSavedLocal(String name) {
+    return '已保存到本地备份：$name';
+  }
+
+  @override
+  String get backupDownloading => '正在下载…';
+
+  @override
+  String backupDownloaded(String name) {
+    return '已下载到本地备份：$name';
+  }
+
+  @override
+  String get backupUnsupported => '当前平台不支持本地备份';
+
+  @override
+  String get backupFileNameInvalid => '备份文件名不合法';
+
+  @override
+  String get backupActionFailed => '操作失败，请稍后重试';
 
   @override
   String get linuxEnvTerminalWelcome => 'QuotaLens Linux（Alpine）— 输入命令，回车执行。';

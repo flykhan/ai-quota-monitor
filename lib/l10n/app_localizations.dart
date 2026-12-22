@@ -126,7 +126,7 @@ abstract class AppLocalizations {
   /// No description provided for @openTokenBar.
   ///
   /// In zh, this message translates to:
-  /// **'打开 TokenBar'**
+  /// **'打开 QuotaLens'**
   String get openTokenBar;
 
   /// No description provided for @quit.
@@ -618,7 +618,7 @@ abstract class AppLocalizations {
   /// No description provided for @noAccountsYetPanel.
   ///
   /// In zh, this message translates to:
-  /// **'还没有账户\n打开 TokenBar 添加服务'**
+  /// **'还没有账户\n打开 QuotaLens 添加服务'**
   String get noAccountsYetPanel;
 
   /// No description provided for @noQuotaDataYet.
@@ -630,7 +630,7 @@ abstract class AppLocalizations {
   /// No description provided for @webEmptyMessage.
   ///
   /// In zh, this message translates to:
-  /// **'还没有设备推送数据。\n在电脑上的 TokenBar 开启“推送本机数据”，或运行 tokenbar collect。'**
+  /// **'还没有设备推送数据。\n在电脑上的 QuotaLens 开启“推送本机数据”，或运行 tokenbar collect。'**
   String get webEmptyMessage;
 
   /// No description provided for @desktopEmptyMessage.
@@ -840,7 +840,7 @@ abstract class AppLocalizations {
   /// No description provided for @syncOptionalHint.
   ///
   /// In zh, this message translates to:
-  /// **'不需要服务器也能使用。只有想在手机或网页上查看电脑上的额度时，才需要自建 TokenBar 服务器。'**
+  /// **'不需要服务器也能使用。只有想在手机或网页上查看电脑上的额度时，才需要自建 QuotaLens 服务器。'**
   String get syncOptionalHint;
 
   /// No description provided for @syncDescLocal.
@@ -960,13 +960,13 @@ abstract class AppLocalizations {
   /// No description provided for @allowClaudeRefresh.
   ///
   /// In zh, this message translates to:
-  /// **'允许 TokenBar 刷新 Claude 令牌'**
+  /// **'允许 QuotaLens 刷新 Claude 令牌'**
   String get allowClaudeRefresh;
 
   /// No description provided for @allowClaudeRefreshHint.
   ///
   /// In zh, this message translates to:
-  /// **'令牌过期时由 TokenBar 刷新并写回 ~/.claude/.credentials.json。刷新会轮换 refresh token，若 Claude Code 正在运行可能需要重新登录。默认关闭。'**
+  /// **'令牌过期时由 QuotaLens 刷新并写回 ~/.claude/.credentials.json。刷新会轮换 refresh token，若 Claude Code 正在运行可能需要重新登录。默认关闭。'**
   String get allowClaudeRefreshHint;
 
   /// No description provided for @sectionDesktop.
@@ -1176,7 +1176,7 @@ abstract class AppLocalizations {
   /// No description provided for @updateFailedPermission.
   ///
   /// In zh, this message translates to:
-  /// **'请在系统设置中允许 TokenBar 安装应用，然后回到这里重试。'**
+  /// **'请在系统设置中允许 QuotaLens 安装应用，然后回到这里重试。'**
   String get updateFailedPermission;
 
   /// No description provided for @updateFailedLaunch.
@@ -2144,6 +2144,210 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'操作失败'**
   String get webdavActionFailed;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'备份与恢复'**
+  String get backupTitle;
+
+  /// No description provided for @backupSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'本地与 WebDAV 加密备份'**
+  String get backupSubtitle;
+
+  /// No description provided for @backupRoot.
+  ///
+  /// In zh, this message translates to:
+  /// **'备份'**
+  String get backupRoot;
+
+  /// No description provided for @backupLocalGroup.
+  ///
+  /// In zh, this message translates to:
+  /// **'本地备份（{count}）'**
+  String backupLocalGroup(int count);
+
+  /// No description provided for @backupWebdavGroup.
+  ///
+  /// In zh, this message translates to:
+  /// **'WebDAV 备份（{count}）'**
+  String backupWebdavGroup(int count);
+
+  /// No description provided for @backupNewLocal.
+  ///
+  /// In zh, this message translates to:
+  /// **'新建本地备份'**
+  String get backupNewLocal;
+
+  /// No description provided for @backupImportFile.
+  ///
+  /// In zh, this message translates to:
+  /// **'从文件导入'**
+  String get backupImportFile;
+
+  /// No description provided for @backupRefresh.
+  ///
+  /// In zh, this message translates to:
+  /// **'刷新'**
+  String get backupRefresh;
+
+  /// No description provided for @backupLoading.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在读取备份…'**
+  String get backupLoading;
+
+  /// No description provided for @backupEmptyLocal.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有本地备份，点上面的「新建本地备份」创建第一个。'**
+  String get backupEmptyLocal;
+
+  /// No description provided for @backupEmptyWebdav.
+  ///
+  /// In zh, this message translates to:
+  /// **'WebDAV 上还没有备份文件。'**
+  String get backupEmptyWebdav;
+
+  /// No description provided for @backupActions.
+  ///
+  /// In zh, this message translates to:
+  /// **'更多操作'**
+  String get backupActions;
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In zh, this message translates to:
+  /// **'恢复'**
+  String get backupRestore;
+
+  /// No description provided for @backupExportFile.
+  ///
+  /// In zh, this message translates to:
+  /// **'导出到文件'**
+  String get backupExportFile;
+
+  /// No description provided for @backupDownloadLocal.
+  ///
+  /// In zh, this message translates to:
+  /// **'下载到本地'**
+  String get backupDownloadLocal;
+
+  /// No description provided for @backupDelete.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除'**
+  String get backupDelete;
+
+  /// No description provided for @backupDeleteTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除备份'**
+  String get backupDeleteTitle;
+
+  /// No description provided for @backupDeleteBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'确定要删除「{name}」吗？此操作无法撤销。'**
+  String backupDeleteBody(String name);
+
+  /// No description provided for @backupDeleted.
+  ///
+  /// In zh, this message translates to:
+  /// **'已删除 {name}'**
+  String backupDeleted(String name);
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'备份已保存：{name}'**
+  String backupSaved(String name);
+
+  /// No description provided for @backupImportDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'已导入备份：{name}'**
+  String backupImportDone(String name);
+
+  /// No description provided for @backupRestoreConfirmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'恢复备份'**
+  String get backupRestoreConfirmTitle;
+
+  /// No description provided for @backupRestoreConfirmBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'恢复会用备份中的账户和设置覆盖当前内容，且无法撤销，确定继续吗？'**
+  String get backupRestoreConfirmBody;
+
+  /// No description provided for @backupExporting.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在导出…'**
+  String get backupExporting;
+
+  /// No description provided for @backupExportTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'导出备份'**
+  String get backupExportTitle;
+
+  /// No description provided for @backupImportFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法读取所选文件'**
+  String get backupImportFailed;
+
+  /// No description provided for @backupExportDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'已导出到 {path}'**
+  String backupExportDone(String path);
+
+  /// No description provided for @backupExportFallback.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前平台无法选择保存位置，备份文件在：{path}'**
+  String backupExportFallback(String path);
+
+  /// No description provided for @backupExportSavedLocal.
+  ///
+  /// In zh, this message translates to:
+  /// **'已保存到本地备份：{name}'**
+  String backupExportSavedLocal(String name);
+
+  /// No description provided for @backupDownloading.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在下载…'**
+  String get backupDownloading;
+
+  /// No description provided for @backupDownloaded.
+  ///
+  /// In zh, this message translates to:
+  /// **'已下载到本地备份：{name}'**
+  String backupDownloaded(String name);
+
+  /// No description provided for @backupUnsupported.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前平台不支持本地备份'**
+  String get backupUnsupported;
+
+  /// No description provided for @backupFileNameInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'备份文件名不合法'**
+  String get backupFileNameInvalid;
+
+  /// No description provided for @backupActionFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'操作失败，请稍后重试'**
+  String get backupActionFailed;
 
   /// No description provided for @linuxEnvTerminalWelcome.
   ///

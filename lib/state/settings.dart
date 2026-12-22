@@ -41,6 +41,17 @@ bool get isDesktopPlatform =>
 /// Phones have dart:io but no desktop CLI / app logins to reuse.
 bool get canUseLocalLogins => localAccessSupported && isDesktopPlatform;
 
+/// Android runs the CLIs inside proot, so CLI providers are offered there too.
+bool get isAndroidPlatform =>
+    !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
+bool get canRunCliProviders => localAccessSupported && (isDesktopPlatform || isAndroidPlatform);
+
+/// Test-build defaults for the WebDAV backup target (empty in release builds).
+const String kTestWebdavUrl = String.fromEnvironment('QUOTALENS_WEBDAV_URL');
+const String kTestWebdavUser = String.fromEnvironment('QUOTALENS_WEBDAV_USER');
+const String kTestWebdavPass = String.fromEnvironment('QUOTALENS_WEBDAV_PASS');
+
 bool get isMobilePlatform =>
     !kIsWeb &&
     (defaultTargetPlatform == TargetPlatform.android ||
@@ -79,6 +90,10 @@ class AppSettings {
   factory AppSettings.defaults() => AppSettings(
     syncMode: kIsWeb ? SyncMode.server : SyncMode.local,
     serverUrl: kIsWeb ? Uri.base.origin : '',
+    // Test builds only: pass --dart-define=QUOTALENS_WEBDAV_URL/USER/PASS.
+    // Release builds leave these empty.
+    webdavUrl: kTestWebdavUrl,
+    webdavUsername: kTestWebdavUser,
   );
 
   final ThemeMode themeMode;

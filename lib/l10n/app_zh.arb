@@ -5,7 +5,7 @@
   "navSettings": "设置",
   "refresh": "刷新",
   "refreshNow": "立即刷新",
-  "openTokenBar": "打开 TokenBar",
+  "openTokenBar": "打开 QuotaLens",
   "quit": "退出",
   "cancel": "取消",
   "delete": "删除",
@@ -294,9 +294,9 @@
   "syncModeServerView": "查看服务器数据",
   "syncModePush": "推送本机数据",
   "quotaLoading": "正在读取额度…",
-  "noAccountsYetPanel": "还没有账户\n打开 TokenBar 添加服务",
+  "noAccountsYetPanel": "还没有账户\n打开 QuotaLens 添加服务",
   "noQuotaDataYet": "还没有额度数据",
-  "webEmptyMessage": "还没有设备推送数据。\n在电脑上的 TokenBar 开启“推送本机数据”，或运行 tokenbar collect。",
+  "webEmptyMessage": "还没有设备推送数据。\n在电脑上的 QuotaLens 开启“推送本机数据”，或运行 tokenbar collect。",
   "desktopEmptyMessage": "添加 DeepSeek、Kimi 或 OpenRouter 账户。\n填写官方 API Key 后即可直接查询余额。",
   "mobileEmptyMessage": "添加 DeepSeek、Kimi 或 OpenRouter 账户并填写 API Key，即可直接查询余额。",
   "serverSettings": "服务器设置",
@@ -345,7 +345,7 @@
     }
   },
   "syncDisabled": "未启用",
-  "syncOptionalHint": "不需要服务器也能使用。只有想在手机或网页上查看电脑上的额度时，才需要自建 TokenBar 服务器。",
+  "syncOptionalHint": "不需要服务器也能使用。只有想在手机或网页上查看电脑上的额度时，才需要自建 QuotaLens 服务器。",
   "syncDescLocal": "所有账户都由本机直接向官方查询，不需要服务器。",
   "syncDescServerWeb": "显示各设备推送到本服务器的额度数据。",
   "syncDescServerDesktop": "在本机账户之外，再显示其他设备推送到自建服务器的账户。",
@@ -372,8 +372,8 @@
   "allowCliFallbackHint": "OAuth 令牌过期时通过 `codex app-server` 读取额度（由 CLI 负责刷新登录）",
   "allowBrowserCookies": "自动读取浏览器登录状态",
   "allowBrowserCookiesHint": "对需要网页登录的服务（小米 MiMo、Cursor Cookie 账户、Gemini），自动读取浏览器（Firefox、Chrome、Edge、Brave 等）里的会话 Cookie。只读、只取该服务自己的 Cookie、不会保存；每个账户也可以改成手动粘贴",
-  "allowClaudeRefresh": "允许 TokenBar 刷新 Claude 令牌",
-  "allowClaudeRefreshHint": "令牌过期时由 TokenBar 刷新并写回 ~/.claude/.credentials.json。刷新会轮换 refresh token，若 Claude Code 正在运行可能需要重新登录。默认关闭。",
+  "allowClaudeRefresh": "允许 QuotaLens 刷新 Claude 令牌",
+  "allowClaudeRefreshHint": "令牌过期时由 QuotaLens 刷新并写回 ~/.claude/.credentials.json。刷新会轮换 refresh token，若 Claude Code 正在运行可能需要重新登录。默认关闭。",
   "sectionDesktop": "桌面",
   "launchAtStartup": "开机自动启动",
   "minimizeToTray": "关闭窗口时最小化到托盘",
@@ -429,7 +429,7 @@
   "updateInstalling": "正在启动安装…",
   "updateFailedNetwork": "下载失败，请检查网络后重试。",
   "updateFailedChecksum": "文件校验失败，已丢弃下载内容。请重试，或前往发布页手动下载。",
-  "updateFailedPermission": "请在系统设置中允许 TokenBar 安装应用，然后回到这里重试。",
+  "updateFailedPermission": "请在系统设置中允许 QuotaLens 安装应用，然后回到这里重试。",
   "updateFailedLaunch": "无法启动安装程序，请前往发布页手动下载。",
   "updateSavedTo": "已下载并通过校验：{path}\n请手动完成安装。",
   "@updateSavedTo": {
@@ -709,8 +709,21 @@
   "linuxEnvTestResult": "Linux 环境自检",
   "linuxEnvNoOutput": "（无输出）",
   "linuxEnvTerminalTitle": "Linux 终端",
-  "linuxEnvTerminalHint": "输入命令，回车执行",
+  "linuxEnvTerminalHint": "apk add <包名> 装软件，apk del <包名> 删软件；vi、top 等交互程序可直接运行",
   "linuxEnvTerminal": "进入 Linux 终端",
+  "linuxEnvTerminalClear": "清屏",
+  "linuxEnvTerminalStarting": "正在准备 proot 环境…",
+  "linuxEnvTerminalError": "终端启动失败",
+  "linuxEnvTerminalRetry": "重试",
+  "linuxEnvTerminalRestart": "重新启动",
+  "linuxEnvTerminalExited": "会话已结束（退出码 {code}）",
+  "@linuxEnvTerminalExited": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
   "linuxEnvCheckUpdates": "检查 CLI 更新",
   "linuxEnvUpgrade": "升级 CLI",
   "linuxEnvUpdating": "正在执行，请稍候…",
@@ -761,5 +774,109 @@
   },
   "restoreNothing": "没有可恢复的内容",
   "webdavActionFailed": "操作失败",
-  "linuxEnvTerminalWelcome": "QuotaLens Linux（Alpine）— 输入命令，回车执行。"
+  "backupTitle": "备份与恢复",
+  "backupSubtitle": "本地与 WebDAV 加密备份",
+  "backupRoot": "备份",
+  "backupLocalGroup": "本地备份（{count}）",
+  "@backupLocalGroup": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupWebdavGroup": "WebDAV 备份（{count}）",
+  "@backupWebdavGroup": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupNewLocal": "新建本地备份",
+  "backupImportFile": "从文件导入",
+  "backupRefresh": "刷新",
+  "backupLoading": "正在读取备份…",
+  "backupEmptyLocal": "还没有本地备份，点上面的「新建本地备份」创建第一个。",
+  "backupEmptyWebdav": "WebDAV 上还没有备份文件。",
+  "backupActions": "更多操作",
+  "backupRestore": "恢复",
+  "backupExportFile": "导出到文件",
+  "backupDownloadLocal": "下载到本地",
+  "backupDelete": "删除",
+  "backupDeleteTitle": "删除备份",
+  "backupDeleteBody": "确定要删除「{name}」吗？此操作无法撤销。",
+  "@backupDeleteBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backupDeleted": "已删除 {name}",
+  "@backupDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backupSaved": "备份已保存：{name}",
+  "@backupSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backupImportDone": "已导入备份：{name}",
+  "@backupImportDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backupRestoreConfirmTitle": "恢复备份",
+  "backupRestoreConfirmBody": "恢复会用备份中的账户和设置覆盖当前内容，且无法撤销，确定继续吗？",
+  "backupExporting": "正在导出…",
+  "backupExportTitle": "导出备份",
+  "backupImportFailed": "无法读取所选文件",
+  "backupExportDone": "已导出到 {path}",
+  "@backupExportDone": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "backupExportFallback": "当前平台无法选择保存位置，备份文件在：{path}",
+  "@backupExportFallback": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "backupExportSavedLocal": "已保存到本地备份：{name}",
+  "@backupExportSavedLocal": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backupDownloading": "正在下载…",
+  "backupDownloaded": "已下载到本地备份：{name}",
+  "@backupDownloaded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backupUnsupported": "当前平台不支持本地备份",
+  "backupFileNameInvalid": "备份文件名不合法",
+  "backupActionFailed": "操作失败，请稍后重试",
+  "linuxEnvTerminalWelcome": "QuotaLens Linux（Alpine）— 已连上 pty，apk / vi / top 都能用。"
 }

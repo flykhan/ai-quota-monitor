@@ -14,6 +14,7 @@ import '../state/app_controller.dart';
 import 'format.dart';
 import 'widgets/provider_badge.dart';
 import 'widgets/usage_bar.dart';
+import '../app_info.dart';
 
 /// The compact popover shown when the tray icon is clicked: every account at a
 /// glance, with the two tightest quota windows each, plus quick actions.
@@ -157,7 +158,7 @@ class _Header extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'TokenBar',
+                  kAppName,
                   style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
                 ),
                 if (c.lastRefresh != null)
