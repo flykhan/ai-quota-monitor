@@ -8,7 +8,7 @@
 PRODUCT_NAME = TokenBar
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = dev.tokenbar.app
+PRODUCT_BUNDLE_IDENTIFIER = app.quotalens.desktop
 
 // The copyright displayed in application information
 PRODUCT_COPYRIGHT = Copyright © 2026 TokenBar contributors. All rights reserved.

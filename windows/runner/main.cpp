@@ -10,7 +10,7 @@ namespace {
 // Named mutex that makes TokenBar a single-instance app. `Local\` scopes it to
 // the current login session, so different users on the same machine can each
 // run their own copy.
-constexpr wchar_t kSingleInstanceMutex[] = L"Local\\dev.tokenbar.app.SingleInstance";
+constexpr wchar_t kSingleInstanceMutex[] = L"Local\\app.quotalens.SingleInstance";
 
 // Must match kWindowClassName in win32_window.cpp and the message registered in
 // flutter_window.cpp.

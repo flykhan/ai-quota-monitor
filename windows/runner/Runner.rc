@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "TokenBar" "\0"
-            VALUE "FileDescription", "TokenBar" "\0"
+            VALUE "CompanyName", "QuotaLens" "\0"
+            VALUE "FileDescription", "QuotaLens" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "token_bar" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 TokenBar. All rights reserved." "\0"
-            VALUE "OriginalFilename", "token_bar.exe" "\0"
-            VALUE "ProductName", "TokenBar" "\0"
+            VALUE "InternalName", "quotalens" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 QuotaLens. All rights reserved." "\0"
+            VALUE "OriginalFilename", "quotalens.exe" "\0"
+            VALUE "ProductName", "QuotaLens" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

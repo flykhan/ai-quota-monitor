@@ -11,6 +11,7 @@ import '../../state/settings.dart';
 import '../../state/update_controller.dart';
 import '../update_dialog.dart';
 import 'proot_terminal_page.dart';
+import 'webdav_section.dart';
 import '../widgets/background_picker.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -157,6 +158,7 @@ class SettingsPage extends StatelessWidget {
                       ),
                     ]),
                   const _EnvSection(),
+                  const WebDavSection(),
                   const _LinuxEnvSection(),
                   const _AboutSection(),
                 ],
@@ -366,7 +368,6 @@ class _LinuxEnvSectionState extends State<_LinuxEnvSection> {
                   compact: true,
                   label: l.linuxEnvTest,
                   onPressed: () async {
-                    debugPrint('PROOT_TEST_TAP');
                     final messenger = ScaffoldMessenger.of(context);
                     messenger.showSnackBar(SnackBar(content: Text(l.linuxEnvTesting)));
                     String report;
@@ -375,7 +376,6 @@ class _LinuxEnvSectionState extends State<_LinuxEnvSection> {
                     } catch (e) {
                       report = '$e';
                     }
-                    debugPrint('PROOT_TEST_DONE: $report');
                     if (!context.mounted) return;
                     showDialog<void>(
                       context: context,

@@ -8,6 +8,7 @@ import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
+import java.io.FileOutputStream
 
 class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -16,10 +17,27 @@ class MainActivity : FlutterActivity() {
         // SELinux allows execute_no_trans). Dart needs the exact path.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "dev.tokenbar.app/proot")
             .setMethodCallHandler { call, result ->
-                if (call.method == "nativeLibraryDir") {
-                    result.success(applicationInfo.nativeLibraryDir)
-                } else {
-                    result.notImplemented()
+                when (call.method) {
+                    "nativeLibraryDir" -> result.success(applicationInfo.nativeLibraryDir)
+                    "extractAsset" -> {
+                        val name = call.argument<String>("name")
+                        val dest = call.argument<String>("dest")
+                        if (name == null || dest == null) {
+                            result.error("bad_args", "name and dest are required", null)
+                            return@setMethodCallHandler
+                        }
+                        try {
+                            val out = File(dest)
+                            out.parentFile?.mkdirs()
+                            assets.open(name).use { input ->
+                                FileOutputStream(out).use { output -> input.copyTo(output) }
+                            }
+                            result.success(out.absolutePath)
+                        } catch (e: Exception) {
+                            result.error("extract_failed", e.message, null)
+                        }
+                    }
+                    else -> result.notImplemented()
                 }
             }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "tokenbar/installer")

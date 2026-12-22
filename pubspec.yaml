@@ -28,6 +28,7 @@ dependencies:
   home_widget: ^0.10.0
   http: ^1.6.0
   crypto: ^3.0.7
+  pointycastle: ^3.9.1
   flutter_localizations:
     sdk: flutter
   screen_retriever: ^0.2.2
@@ -46,7 +47,5 @@ flutter:
   uses-material-design: true
   generate: true
   assets:
-    - assets/alpine-rootfs.tar.gz.part1
-    - assets/alpine-rootfs.tar.gz.part2
     - assets/icon/tokenbar.png
     - assets/provider_icons/

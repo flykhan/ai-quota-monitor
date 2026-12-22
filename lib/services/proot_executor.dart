@@ -29,14 +29,26 @@ class ProotCliExecutor implements CliExecutor {
   final String mirror;
 
   static const _channel = MethodChannel('dev.tokenbar.app/proot');
-  static const _assetParts = [
-    'assets/alpine-rootfs.tar.gz.part1',
-    'assets/alpine-rootfs.tar.gz.part2',
-  ];
+  static const _assetParts = ['alpine-rootfs.tar.gz.part1', 'alpine-rootfs.tar.gz.part2'];
 
   static const _guestPath = '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin';
 
-  Future<_ProotEnv> _ensure() async {
+  /// Shared across every executor instance (createCliExecutor() returns a new
+  /// one per call), so concurrent first fetches do not race on the same files.
+  static Future<_ProotEnv>? _inflight;
+
+  Future<_ProotEnv> _ensure() {
+    final existing = _inflight;
+    if (existing != null) return existing;
+    final future = _ensureImpl();
+    _inflight = future;
+    future.whenComplete(() {
+      if (identical(_inflight, future)) _inflight = null;
+    });
+    return future;
+  }
+
+  Future<_ProotEnv> _ensureImpl() async {
     final nativeLibDir = await _channel.invokeMethod<String>('nativeLibraryDir');
     if (nativeLibDir == null || nativeLibDir.isEmpty) {
       throw const CliUnavailable('无法获取 nativeLibraryDir（Android 专有）');
@@ -61,19 +73,31 @@ class ProotCliExecutor implements CliExecutor {
       await File('$nativeLibDir/libandroid-shmem.so').copy(shmem.path);
     }
 
-    if (!await File('${rootfs.path}/etc/alpine-release').exists()) {
+    // The bundled rootfs ships Node + the CLIs. `etc/alpine-release` exists in
+    // every Alpine rootfs (including the old 4 MB one), so it cannot tell us
+    // whether the *bundled* rootfs is extracted. Use a version marker plus a
+    // probe for the CLIs, and re-extract when either is missing.
+    final rootfsMarker = File('${base.path}/.rootfs-v2');
+    final hasBundledClis = await File('${rootfs.path}/usr/local/bin/bl').exists();
+    if (!await rootfsMarker.exists() || !hasBundledClis) {
       await rootfs.create(recursive: true);
       final archiveFile = File('${base.path}/rootfs.tar.gz');
       final sink = archiveFile.openWrite();
       try {
         for (final part in _assetParts) {
-          final data = await rootBundle.load(part);
-          sink.add(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes));
+          final extracted = await _channel.invokeMethod<String>('extractAsset', {
+            'name': part,
+            'dest': '${base.path}/$part',
+          });
+          if (extracted == null) throw const CliUnavailable('无法解出 rootfs 分片');
+          await for (final chunk in File(extracted).openRead()) {
+            sink.add(chunk);
+          }
+          await File(extracted).delete().catchError((_) => File(extracted));
         }
       } finally {
         await sink.close();
       }
-      final bytes = await archiveFile.readAsBytes();
       var extracted = false;
       try {
         final tar = await Process.run('/system/bin/tar', ['-xzf', archiveFile.path, '-C', rootfs.path]);
@@ -83,6 +107,8 @@ class ProotCliExecutor implements CliExecutor {
       }
       if (!extracted) {
         // Fallback: pure Dart extraction (slower, no mode preservation).
+        // Only read the 109 MB archive into memory on this rare path.
+        final bytes = await archiveFile.readAsBytes();
         final archive = TarDecoder().decodeBytes(GZipDecoder().decodeBytes(bytes));
         for (final f in archive.files) {
           final path = '${rootfs.path}/${f.name}';
@@ -101,6 +127,7 @@ class ProotCliExecutor implements CliExecutor {
         // ignore
       }
       await _writeRepositories(rootfs.path, mirror);
+      await rootfsMarker.writeAsString('v2');
     }
 
     return _ProotEnv(
@@ -137,17 +164,30 @@ class ProotCliExecutor implements CliExecutor {
       return;
     }
     final script = '''
-apk update >/dev/null 2>&1 || true
-apk add --no-cache nodejs npm >/dev/null 2>&1 || true
-npm config set registry https://registry.npmmirror.com >/dev/null 2>&1 || true
-npm config set allow-scripts true >/dev/null 2>&1 || true
-npm i -g bailian-cli@2.25.0 @volcengine/ark-cli@1.0.101 mmx-cli@1.0.31 >/dev/null 2>&1
-touch /root/.bootstrap-v1
+set -e
+apk update
+apk add --no-cache nodejs npm
+npm config set registry https://registry.npmmirror.com
+npm i -g bailian-cli@2.25.0 @volcengine/ark-cli@1.0.101 mmx-cli@1.0.31
 ''';
-    await _runProot(env, script, timeout: timeout);
+    final install = await _runProot(env, script, timeout: timeout);
+    // Only remember a *verified* install; a failed one must be retried.
+    if (install.exitCode != 0) return;
+    final verify = await _runProot(
+      env,
+      'command -v bl >/dev/null && command -v arkcli >/dev/null && command -v mmx >/dev/null',
+    );
+    if (verify.exitCode == 0) {
+      await marker.writeAsString('installed');
+    }
   }
 
-  Future<CliResult> _runProot(_ProotEnv env, String command, {Duration timeout = const Duration(seconds: 180)}) async {
+  Future<CliResult> _runProot(
+    _ProotEnv env,
+    String command, {
+    Duration timeout = const Duration(seconds: 180),
+    Map<String, String>? extraEnv,
+  }) async {
     try {
       final result = await Process.run(
         env.proot,
@@ -178,6 +218,7 @@ touch /root/.bootstrap-v1
           // The host PATH (Android's /system/bin) must not leak into the guest.
           'PATH': _guestPath,
           'TMPDIR': '/tmp',
+          ...?extraEnv,
         },
       ).timeout(timeout);
       return CliResult(
@@ -207,7 +248,7 @@ touch /root/.bootstrap-v1
         await bootstrap();
       }
       final command = [program, ...args].map(_quote).join(' ');
-      return await _runProot(env, command, timeout: timeout);
+      return await _runProot(env, command, timeout: timeout, extraEnv: environment);
     } on CliUnavailable catch (e) {
       return CliResult(exitCode: 127, stdout: '', stderr: e.message);
     }
@@ -219,7 +260,7 @@ touch /root/.bootstrap-v1
     try {
       final env = await _ensure();
       await bootstrap();
-      return await _runProot(env, command, timeout: timeout);
+      return await _runProot(env, command, timeout: timeout, extraEnv: environment);
     } on CliUnavailable catch (e) {
       return CliResult(exitCode: 127, stdout: '', stderr: e.message);
     }

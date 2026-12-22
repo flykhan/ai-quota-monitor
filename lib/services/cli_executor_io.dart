@@ -45,8 +45,10 @@ class ProcessCliExecutor implements CliExecutor {
   }
 
   @override
-  Future<CliResult> runShell(String command, {Duration timeout = const Duration(seconds: 120)}) =>
-      run('sh', ['-c', command], timeout: timeout);
+  Future<CliResult> runShell(String command, {Duration timeout = const Duration(seconds: 120)}) async =>
+      // The desktop executor runs on the host, not inside proot: never expose
+      // it as a "Linux terminal" (that would execute arbitrary commands).
+      const CliResult(exitCode: 127, stdout: '', stderr: 'Linux 终端仅在 Android 的 proot 环境中可用');
 
   @override
   Future<String> checkUpdates() async => 'CLI updates are only available on Android (proot)';

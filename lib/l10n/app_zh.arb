@@ -714,5 +714,51 @@
   "linuxEnvCheckUpdates": "检查 CLI 更新",
   "linuxEnvUpgrade": "升级 CLI",
   "linuxEnvUpdating": "正在执行，请稍候…",
-  "linuxEnvUpdateResult": "CLI 更新"
+  "linuxEnvUpdateResult": "CLI 更新",
+  "sectionWebdav": "WebDAV 备份",
+  "webdavHint": "把账户和设置加密后备份到自己的 WebDAV（如坚果云、Nextcloud）。历史记录不会备份，备份口令不会被保存。",
+  "webdavUrl": "WebDAV 地址",
+  "webdavUrlHint": "例如 https://dav.jianguoyun.com/dav",
+  "webdavUsername": "用户名",
+  "webdavPassword": "WebDAV 口令",
+  "webdavPasswordHint": "只保存在系统安全存储中。",
+  "webdavSave": "保存配置",
+  "webdavSaved": "WebDAV 配置已保存",
+  "webdavUrlRequired": "请先填写并保存 WebDAV 地址",
+  "backupToWebdav": "备份到 WebDAV",
+  "backupPasswordTitle": "设置备份口令",
+  "restorePasswordTitle": "输入备份口令",
+  "backupPassword": "备份口令",
+  "confirmBackupPassword": "再次输入口令",
+  "backupPasswordEmpty": "口令不能为空",
+  "passwordsDoNotMatch": "两次输入的口令不一致",
+  "confirm": "确定",
+  "backupUploading": "正在上传备份…",
+  "backupDone": "备份已完成",
+  "backupFailed": "备份失败",
+  "restoreFromWebdav": "从 WebDAV 恢复",
+  "restoreLoading": "正在读取备份列表…",
+  "restorePickFile": "选择备份文件",
+  "restoreNoFiles": "没有找到备份文件",
+  "restoreDownloading": "正在恢复…",
+  "restoreReportTitle": "恢复结果",
+  "restoreReportRestored": "已恢复 {count} 个账户",
+  "@restoreReportRestored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreReportSettings": "设置已恢复",
+  "restoreReportSkipped": "已跳过：{item}",
+  "@restoreReportSkipped": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreNothing": "没有可恢复的内容",
+  "webdavActionFailed": "操作失败"
 }
