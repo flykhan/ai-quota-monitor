@@ -1029,4 +1029,128 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get linuxEnvNoOutput => '（无输出）';
+
+  @override
+  String get linuxEnvTerminalTitle => 'Linux 终端';
+
+  @override
+  String get linuxEnvTerminalHint => '输入命令，回车执行';
+
+  @override
+  String get linuxEnvTerminal => '进入 Linux 终端';
+
+  @override
+  String get linuxEnvCheckUpdates => '检查 CLI 更新';
+
+  @override
+  String get linuxEnvUpgrade => '升级 CLI';
+
+  @override
+  String get linuxEnvUpdating => '正在执行，请稍候…';
+
+  @override
+  String get linuxEnvUpdateResult => 'CLI 更新';
+
+  @override
+  String get sectionWebdav => 'WebDAV 备份';
+
+  @override
+  String get webdavHint => '把账户和设置加密后备份到自己的 WebDAV（如坚果云、Nextcloud）。历史记录不会备份，备份口令不会被保存。';
+
+  @override
+  String get webdavUrl => 'WebDAV 地址';
+
+  @override
+  String get webdavUrlHint => '例如 https://dav.jianguoyun.com/dav';
+
+  @override
+  String get webdavUsername => '用户名';
+
+  @override
+  String get webdavPassword => 'WebDAV 口令';
+
+  @override
+  String get webdavPasswordHint => '只保存在系统安全存储中。';
+
+  @override
+  String get webdavSave => '保存配置';
+
+  @override
+  String get webdavSaved => 'WebDAV 配置已保存';
+
+  @override
+  String get webdavUrlRequired => '请先填写并保存 WebDAV 地址';
+
+  @override
+  String get backupToWebdav => '备份到 WebDAV';
+
+  @override
+  String get backupPasswordTitle => '设置备份口令';
+
+  @override
+  String get restorePasswordTitle => '输入备份口令';
+
+  @override
+  String get backupPassword => '备份口令';
+
+  @override
+  String get confirmBackupPassword => '再次输入口令';
+
+  @override
+  String get backupPasswordEmpty => '口令不能为空';
+
+  @override
+  String get passwordsDoNotMatch => '两次输入的口令不一致';
+
+  @override
+  String get confirm => '确定';
+
+  @override
+  String get backupUploading => '正在上传备份…';
+
+  @override
+  String get backupDone => '备份已完成';
+
+  @override
+  String get backupFailed => '备份失败';
+
+  @override
+  String get restoreFromWebdav => '从 WebDAV 恢复';
+
+  @override
+  String get restoreLoading => '正在读取备份列表…';
+
+  @override
+  String get restorePickFile => '选择备份文件';
+
+  @override
+  String get restoreNoFiles => '没有找到备份文件';
+
+  @override
+  String get restoreDownloading => '正在恢复…';
+
+  @override
+  String get restoreReportTitle => '恢复结果';
+
+  @override
+  String restoreReportRestored(int count) {
+    return '已恢复 $count 个账户';
+  }
+
+  @override
+  String get restoreReportSettings => '设置已恢复';
+
+  @override
+  String restoreReportSkipped(String item) {
+    return '已跳过：$item';
+  }
+
+  @override
+  String get restoreNothing => '没有可恢复的内容';
+
+  @override
+  String get webdavActionFailed => '操作失败';
+
+  @override
+  String get linuxEnvTerminalWelcome => 'QuotaLens Linux（Alpine）— 输入命令，回车执行。';
 }

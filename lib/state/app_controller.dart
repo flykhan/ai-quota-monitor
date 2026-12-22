@@ -511,6 +511,30 @@ class AppController extends ChangeNotifier {
     unawaited(refresh(queueIfBusy: true));
   }
 
+  /// Saves the WebDAV backup configuration. The URL and user name go into
+  /// [AppSettings]; the password only into the system secure store, and a null
+  /// or empty password removes it. The backup password itself is never stored.
+  Future<void> saveWebdavConfig({String? url, String? username, String? password}) async {
+    if (url != null || username != null) {
+      settings = settings.copyWith(
+        webdavUrl: url?.trim() ?? settings.webdavUrl,
+        webdavUsername: username?.trim() ?? settings.webdavUsername,
+      );
+      await persistence.saveSettings(settings);
+    }
+    if (password != null) await persistence.saveWebdavPassword(password);
+    notifyListeners();
+  }
+
+  /// Replaces the whole account list (used by the WebDAV restore). Secrets are
+  /// written to the secure store by [Persistence.saveAccounts]; the caller
+  /// decides whether to refresh.
+  Future<void> replaceAccounts(List<AccountConfig> next) async {
+    accounts = [...next];
+    await persistence.saveAccounts(accounts);
+    notifyListeners();
+  }
+
   Future<void> updateSettings(AppSettings next) async {
     final prev = settings;
     settings = next;

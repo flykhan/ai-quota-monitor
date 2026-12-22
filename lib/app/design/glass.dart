@@ -586,7 +586,7 @@ class GlassButton extends StatelessWidget {
       builder: (context, hovered, pressed, focused) {
         final primary = kind == GlassButtonKind.primary;
         final ghost = kind == GlassButtonKind.ghost;
-        final fg = primary ? Colors.white : theme.colorScheme.onSurface;
+        final fg = primary ? theme.colorScheme.onPrimary : theme.colorScheme.onSurface;
         final height = compact ? 30.0 : 38.0;
         final radius = height / 2.4;
         BoxDecoration decoration;

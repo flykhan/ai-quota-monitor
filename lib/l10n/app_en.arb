@@ -355,5 +355,6 @@
   "restoreReportSettings": "Settings restored",
   "restoreReportSkipped": "Skipped: {item}",
   "restoreNothing": "Nothing to restore",
-  "webdavActionFailed": "Action failed"
+  "webdavActionFailed": "Action failed",
+  "linuxEnvTerminalWelcome": "QuotaLens Linux (Alpine) — type a command and press Enter."
 }

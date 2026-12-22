@@ -107,7 +107,7 @@ class GlassColors extends ThemeExtension<GlassColors> {
     edgeDark: Color(0x142A1F16),
     hairline: Color(0x142A1F16),
     shadow: Color(0x1F4A3423),
-    accentEnd: Color(0xFFFF6B35),
+    accentEnd: Color(0xFFD9480F),
   );
 
   static const dark = GlassColors(

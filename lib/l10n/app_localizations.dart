@@ -1910,6 +1910,246 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'（无输出）'**
   String get linuxEnvNoOutput;
+
+  /// No description provided for @linuxEnvTerminalTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'Linux 终端'**
+  String get linuxEnvTerminalTitle;
+
+  /// No description provided for @linuxEnvTerminalHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'输入命令，回车执行'**
+  String get linuxEnvTerminalHint;
+
+  /// No description provided for @linuxEnvTerminal.
+  ///
+  /// In zh, this message translates to:
+  /// **'进入 Linux 终端'**
+  String get linuxEnvTerminal;
+
+  /// No description provided for @linuxEnvCheckUpdates.
+  ///
+  /// In zh, this message translates to:
+  /// **'检查 CLI 更新'**
+  String get linuxEnvCheckUpdates;
+
+  /// No description provided for @linuxEnvUpgrade.
+  ///
+  /// In zh, this message translates to:
+  /// **'升级 CLI'**
+  String get linuxEnvUpgrade;
+
+  /// No description provided for @linuxEnvUpdating.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在执行，请稍候…'**
+  String get linuxEnvUpdating;
+
+  /// No description provided for @linuxEnvUpdateResult.
+  ///
+  /// In zh, this message translates to:
+  /// **'CLI 更新'**
+  String get linuxEnvUpdateResult;
+
+  /// No description provided for @sectionWebdav.
+  ///
+  /// In zh, this message translates to:
+  /// **'WebDAV 备份'**
+  String get sectionWebdav;
+
+  /// No description provided for @webdavHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'把账户和设置加密后备份到自己的 WebDAV（如坚果云、Nextcloud）。历史记录不会备份，备份口令不会被保存。'**
+  String get webdavHint;
+
+  /// No description provided for @webdavUrl.
+  ///
+  /// In zh, this message translates to:
+  /// **'WebDAV 地址'**
+  String get webdavUrl;
+
+  /// No description provided for @webdavUrlHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'例如 https://dav.jianguoyun.com/dav'**
+  String get webdavUrlHint;
+
+  /// No description provided for @webdavUsername.
+  ///
+  /// In zh, this message translates to:
+  /// **'用户名'**
+  String get webdavUsername;
+
+  /// No description provided for @webdavPassword.
+  ///
+  /// In zh, this message translates to:
+  /// **'WebDAV 口令'**
+  String get webdavPassword;
+
+  /// No description provided for @webdavPasswordHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'只保存在系统安全存储中。'**
+  String get webdavPasswordHint;
+
+  /// No description provided for @webdavSave.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存配置'**
+  String get webdavSave;
+
+  /// No description provided for @webdavSaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'WebDAV 配置已保存'**
+  String get webdavSaved;
+
+  /// No description provided for @webdavUrlRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请先填写并保存 WebDAV 地址'**
+  String get webdavUrlRequired;
+
+  /// No description provided for @backupToWebdav.
+  ///
+  /// In zh, this message translates to:
+  /// **'备份到 WebDAV'**
+  String get backupToWebdav;
+
+  /// No description provided for @backupPasswordTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'设置备份口令'**
+  String get backupPasswordTitle;
+
+  /// No description provided for @restorePasswordTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'输入备份口令'**
+  String get restorePasswordTitle;
+
+  /// No description provided for @backupPassword.
+  ///
+  /// In zh, this message translates to:
+  /// **'备份口令'**
+  String get backupPassword;
+
+  /// No description provided for @confirmBackupPassword.
+  ///
+  /// In zh, this message translates to:
+  /// **'再次输入口令'**
+  String get confirmBackupPassword;
+
+  /// No description provided for @backupPasswordEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'口令不能为空'**
+  String get backupPasswordEmpty;
+
+  /// No description provided for @passwordsDoNotMatch.
+  ///
+  /// In zh, this message translates to:
+  /// **'两次输入的口令不一致'**
+  String get passwordsDoNotMatch;
+
+  /// No description provided for @confirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'确定'**
+  String get confirm;
+
+  /// No description provided for @backupUploading.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在上传备份…'**
+  String get backupUploading;
+
+  /// No description provided for @backupDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'备份已完成'**
+  String get backupDone;
+
+  /// No description provided for @backupFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'备份失败'**
+  String get backupFailed;
+
+  /// No description provided for @restoreFromWebdav.
+  ///
+  /// In zh, this message translates to:
+  /// **'从 WebDAV 恢复'**
+  String get restoreFromWebdav;
+
+  /// No description provided for @restoreLoading.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在读取备份列表…'**
+  String get restoreLoading;
+
+  /// No description provided for @restorePickFile.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择备份文件'**
+  String get restorePickFile;
+
+  /// No description provided for @restoreNoFiles.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有找到备份文件'**
+  String get restoreNoFiles;
+
+  /// No description provided for @restoreDownloading.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在恢复…'**
+  String get restoreDownloading;
+
+  /// No description provided for @restoreReportTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'恢复结果'**
+  String get restoreReportTitle;
+
+  /// No description provided for @restoreReportRestored.
+  ///
+  /// In zh, this message translates to:
+  /// **'已恢复 {count} 个账户'**
+  String restoreReportRestored(int count);
+
+  /// No description provided for @restoreReportSettings.
+  ///
+  /// In zh, this message translates to:
+  /// **'设置已恢复'**
+  String get restoreReportSettings;
+
+  /// No description provided for @restoreReportSkipped.
+  ///
+  /// In zh, this message translates to:
+  /// **'已跳过：{item}'**
+  String restoreReportSkipped(String item);
+
+  /// No description provided for @restoreNothing.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有可恢复的内容'**
+  String get restoreNothing;
+
+  /// No description provided for @webdavActionFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'操作失败'**
+  String get webdavActionFailed;
+
+  /// No description provided for @linuxEnvTerminalWelcome.
+  ///
+  /// In zh, this message translates to:
+  /// **'QuotaLens Linux（Alpine）— 输入命令，回车执行。'**
+  String get linuxEnvTerminalWelcome;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

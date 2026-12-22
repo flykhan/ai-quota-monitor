@@ -5,6 +5,8 @@ import 'dart:io';
 import 'dart:ui' show Offset, Rect, Size;
 
 import 'package:flutter/foundation.dart';
+
+import '../app_info.dart';
 import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter/widgets.dart' show AppLifecycleState, PaintingBinding, WidgetsBinding;
 import 'package:launch_at_startup/launch_at_startup.dart';
@@ -234,9 +236,9 @@ class DesktopIntegration with TrayListener, WindowListener {
 
     try {
       launchAtStartup.setup(
-        appName: 'TokenBar',
+        appName: kAppName,
         appPath: Platform.resolvedExecutable,
-        packageName: 'dev.tokenbar.app',
+        packageName: 'app.quotalens.android',
       );
     } catch (e) {
       debugPrint('launch at startup unavailable: $e');

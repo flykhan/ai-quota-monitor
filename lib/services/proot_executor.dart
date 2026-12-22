@@ -28,7 +28,7 @@ class ProotCliExecutor implements CliExecutor {
 
   final String mirror;
 
-  static const _channel = MethodChannel('dev.tokenbar.app/proot');
+  static const _channel = MethodChannel('app.quotalens/proot');
   static const _assetParts = ['alpine-rootfs.tar.gz.part1', 'alpine-rootfs.tar.gz.part2'];
 
   static const _guestPath = '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin';
@@ -260,7 +260,7 @@ npm i -g bailian-cli@2.25.0 @volcengine/ark-cli@1.0.101 mmx-cli@1.0.31
     try {
       final env = await _ensure();
       await bootstrap();
-      return await _runProot(env, command, timeout: timeout, extraEnv: environment);
+      return await _runProot(env, command, timeout: timeout);
     } on CliUnavailable catch (e) {
       return CliResult(exitCode: 127, stdout: '', stderr: e.message);
     }

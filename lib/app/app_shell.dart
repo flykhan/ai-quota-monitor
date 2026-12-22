@@ -8,6 +8,7 @@ import '../ui/pages/accounts_page.dart';
 import '../ui/pages/dashboard_page.dart';
 import '../ui/pages/settings_page.dart';
 import '../ui/update_dialog.dart';
+import '../app_info.dart';
 import 'design/glass.dart';
 import 'design/tokens.dart';
 
@@ -214,7 +215,7 @@ class _Sidebar extends StatelessWidget {
                       ),
                       const SizedBox(width: Sp.x2 + 2),
                       Text(
-                        'TokenBar',
+                        kAppName,
                         style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
                       ),
                     ],

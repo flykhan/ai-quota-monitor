@@ -323,14 +323,14 @@ class _LinuxEnvSectionState extends State<_LinuxEnvSection> {
       report = '$e';
     }
     if (!context.mounted) return;
-    showDialog<void>(
+    showGlassDialog<void>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => GlassDialog(
         title: Text(title),
         content: SingleChildScrollView(
           child: Text(report.isEmpty ? l.linuxEnvNoOutput : report),
         ),
-        actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(l.save))],
+        actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(l.confirm))],
       ),
     );
   }
@@ -377,14 +377,14 @@ class _LinuxEnvSectionState extends State<_LinuxEnvSection> {
                       report = '$e';
                     }
                     if (!context.mounted) return;
-                    showDialog<void>(
+                    showGlassDialog<void>(
                       context: context,
-                      builder: (context) => AlertDialog(
+                      builder: (context) => GlassDialog(
                         title: Text(l.linuxEnvTestResult),
                         content: SingleChildScrollView(
                           child: Text(report.isEmpty ? l.linuxEnvNoOutput : report),
                         ),
-                        actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(l.save))],
+                        actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(l.confirm))],
                       ),
                     );
                   },

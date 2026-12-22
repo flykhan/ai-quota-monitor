@@ -760,5 +760,6 @@
     }
   },
   "restoreNothing": "没有可恢复的内容",
-  "webdavActionFailed": "操作失败"
+  "webdavActionFailed": "操作失败",
+  "linuxEnvTerminalWelcome": "QuotaLens Linux（Alpine）— 输入命令，回车执行。"
 }

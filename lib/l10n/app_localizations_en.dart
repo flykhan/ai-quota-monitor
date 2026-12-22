@@ -1080,4 +1080,137 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get linuxEnvNoOutput => '(no output)';
+
+  @override
+  String get linuxEnvTerminalTitle => 'Linux terminal';
+
+  @override
+  String get linuxEnvTerminalHint => 'Type a command and press Enter';
+
+  @override
+  String get linuxEnvTerminal => 'Open Linux terminal';
+
+  @override
+  String get linuxEnvCheckUpdates => 'Check CLI updates';
+
+  @override
+  String get linuxEnvUpgrade => 'Upgrade CLIs';
+
+  @override
+  String get linuxEnvUpdating => 'Working, please wait…';
+
+  @override
+  String get linuxEnvUpdateResult => 'CLI updates';
+
+  @override
+  String get sectionWebdav => 'WebDAV backup';
+
+  @override
+  String get webdavHint =>
+      'Encrypt your accounts and settings into a backup on your own WebDAV (Jianguoyun, Nextcloud, …). History is not backed up and the backup password is never stored.';
+
+  @override
+  String get webdavUrl => 'WebDAV URL';
+
+  @override
+  String get webdavUrlHint => 'e.g. https://dav.jianguoyun.com/dav';
+
+  @override
+  String get webdavUsername => 'User name';
+
+  @override
+  String get webdavPassword => 'WebDAV password';
+
+  @override
+  String get webdavPasswordHint => 'Kept in the system secure store only.';
+
+  @override
+  String get webdavSave => 'Save configuration';
+
+  @override
+  String get webdavSaved => 'WebDAV configuration saved';
+
+  @override
+  String get webdavUrlRequired => 'Enter and save a WebDAV URL first';
+
+  @override
+  String get backupToWebdav => 'Back up to WebDAV';
+
+  @override
+  String get backupPasswordTitle => 'Choose a backup password';
+
+  @override
+  String get restorePasswordTitle => 'Enter the backup password';
+
+  @override
+  String get backupPassword => 'Backup password';
+
+  @override
+  String get confirmBackupPassword => 'Repeat the password';
+
+  @override
+  String get backupPasswordEmpty => 'The password must not be empty';
+
+  @override
+  String get passwordsDoNotMatch => 'The two passwords do not match';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get backupUploading => 'Uploading the backup…';
+
+  @override
+  String get backupDone => 'Backup completed';
+
+  @override
+  String get backupFailed => 'Backup failed';
+
+  @override
+  String get restoreFromWebdav => 'Restore from WebDAV';
+
+  @override
+  String get restoreLoading => 'Reading the backup list…';
+
+  @override
+  String get restorePickFile => 'Choose a backup file';
+
+  @override
+  String get restoreNoFiles => 'No backup files found';
+
+  @override
+  String get restoreDownloading => 'Restoring…';
+
+  @override
+  String get restoreReportTitle => 'Restore result';
+
+  @override
+  String restoreReportRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Restored $count accounts',
+      one: 'Restored 1 account',
+      zero: 'Restored 0 accounts',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restoreReportSettings => 'Settings restored';
+
+  @override
+  String restoreReportSkipped(String item) {
+    return 'Skipped: $item';
+  }
+
+  @override
+  String get restoreNothing => 'Nothing to restore';
+
+  @override
+  String get webdavActionFailed => 'Action failed';
+
+  @override
+  String get linuxEnvTerminalWelcome =>
+      'QuotaLens Linux (Alpine) — type a command and press Enter.';
 }

@@ -1,4 +1,4 @@
-package dev.tokenbar.app
+package app.quotalens.android
 
 import android.content.Intent
 import android.net.Uri
@@ -15,7 +15,7 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         // proot / loader live in nativeLibraryDir (the only app directory where
         // SELinux allows execute_no_trans). Dart needs the exact path.
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "dev.tokenbar.app/proot")
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app.quotalens/proot")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "nativeLibraryDir" -> result.success(applicationInfo.nativeLibraryDir)

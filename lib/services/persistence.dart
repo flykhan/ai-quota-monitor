@@ -78,6 +78,7 @@ class Persistence {
   static const _notifyStateKey = 'tokenbar.notifyState';
   static const _trayAccountOrderKey = 'tokenbar.trayAccountOrder';
   static const _serverTokenKey = 'tokenbar.serverToken';
+  static const _webdavPasswordKey = 'tokenbar.webdavPassword';
   static const _envKey = 'tokenbar.env';
   static String _secretKey(String accountId) => 'tokenbar.secret.$accountId';
 
@@ -140,6 +141,14 @@ class Persistence {
     await _prefs.setString(_settingsKey, jsonEncode(s.toJson()));
     await _writeSecret(_serverTokenKey, s.serverToken);
   }
+
+  /// WebDAV password from the system secure store (never in shared_preferences
+  /// and never inside a backup file).
+  Future<String?> loadWebdavPassword() => _readSecret(_webdavPasswordKey);
+
+  /// Stores the WebDAV password; an empty or null value removes it.
+  Future<void> saveWebdavPassword(String? password) =>
+      _writeSecret(_webdavPasswordKey, (password == null || password.isEmpty) ? null : password);
 
   Future<List<AccountConfig>> loadAccounts() async {
     final raw = _prefs.getString(_accountsKey);

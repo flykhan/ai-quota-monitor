@@ -22,7 +22,7 @@ class _ProotTerminalPageState extends State<ProotTerminalPage> {
   final _scroll = ScrollController();
   final _input = TextEditingController();
   final _focus = FocusNode();
-  final _lines = <String>['QuotaLens Linux (Alpine) — type a command and press Enter.'];
+  final _lines = <String>[];
   bool _busy = false;
 
   @override
@@ -72,6 +72,7 @@ class _ProotTerminalPageState extends State<ProotTerminalPage> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    if (_lines.isEmpty) _lines.add(l.linuxEnvTerminalWelcome);
     final theme = Theme.of(context);
     final g = context.glass;
     return Scaffold(

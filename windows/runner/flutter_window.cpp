@@ -86,7 +86,7 @@ bool FlutterWindow::OnCreate() {
       });
   proxy_channel_ =
       std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
-          flutter_controller_->engine()->messenger(), "dev.tokenbar.app/system_proxy",
+          flutter_controller_->engine()->messenger(), "app.quotalens/system_proxy",
           &flutter::StandardMethodCodec::GetInstance());
   proxy_channel_->SetMethodCallHandler(
       [](const flutter::MethodCall<flutter::EncodableValue>& call,

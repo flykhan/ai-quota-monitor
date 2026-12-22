@@ -9,7 +9,7 @@ import 'package:http/io_client.dart';
 // dart:io reads environment proxies. Windows and macOS runners expose the current
 // user's manual system proxy through this channel for apps launched from the GUI;
 // Linux reads the GNOME settings (`gsettings`), which most desktops share.
-const _channel = MethodChannel('dev.tokenbar.app/system_proxy');
+const _channel = MethodChannel('app.quotalens/system_proxy');
 const _ttl = Duration(minutes: 10);
 const _proxyEnvironmentKeys = {'http_proxy', 'https_proxy', 'all_proxy'};
 

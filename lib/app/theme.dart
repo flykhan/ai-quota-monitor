@@ -13,7 +13,7 @@ import 'design/tokens.dart';
 /// the [GlassColors] theme extension (see `design/tokens.dart`); the widgets
 /// that need real blur are in `design/glass.dart`.
 class AppTheme {
-  static const _accentLight = Color(0xFFE8620D);
+  static const _accentLight = Color(0xFFC2410C);
   static const _accentDark = Color(0xFFFF9A4D);
 
   static const radius = 14.0;
@@ -64,7 +64,6 @@ class AppTheme {
 
     final scheme = ColorScheme.fromSeed(seedColor: accent, brightness: brightness).copyWith(
       primary: accent,
-      onPrimary: Colors.white,
       surface: g.panel,
       onSurface: onSurface,
       onSurfaceVariant: muted,
@@ -77,7 +76,12 @@ class AppTheme {
       onSecondaryContainer: accent,
       outline: muted,
       outlineVariant: g.hairline,
-      error: isDark ? const Color(0xFFFF6B61) : const Color(0xFFE5392E),
+      error: isDark ? const Color(0xFFFF6B61) : const Color(0xFFD92D20),
+      onPrimary: isDark ? const Color(0xFF241206) : Colors.white,
+      primaryContainer: accent.withValues(alpha: isDark ? 0.24 : 0.14),
+      onPrimaryContainer: isDark ? const Color(0xFFFFD8B8) : const Color(0xFF7C2D12),
+      tertiary: isDark ? const Color(0xFFFFB020) : const Color(0xFFB45309),
+      onTertiary: isDark ? const Color(0xFF241206) : Colors.white,
     );
 
     final f = fonts;
@@ -125,7 +129,7 @@ class AppTheme {
         .apply(bodyColor: onSurface, displayColor: onSurface);
 
     final r12 = RoundedRectangleBorder(borderRadius: BorderRadius.circular(Rd.md));
-    final tooltipFill = isDark ? const Color(0xE62A2F40) : const Color(0xE61B1F2C);
+    final tooltipFill = isDark ? const Color(0xE6241C16) : const Color(0xE6FFFBF6);
 
     return base.copyWith(
       extensions: [g],
@@ -194,7 +198,7 @@ class AppTheme {
         contentPadding: const EdgeInsets.symmetric(horizontal: Sp.x4),
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: isDark ? const Color(0xF21A1D27) : const Color(0xF2FFFFFF),
+        backgroundColor: isDark ? const Color(0xF2221B16) : const Color(0xF2FFFBF6),
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         shape: RoundedRectangleBorder(
@@ -203,14 +207,14 @@ class AppTheme {
         ),
       ),
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: isDark ? const Color(0xF21A1D27) : const Color(0xF2FFFFFF),
+        backgroundColor: isDark ? const Color(0xF2221B16) : const Color(0xF2FFFBF6),
         surfaceTintColor: Colors.transparent,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(Rd.xl)),
         ),
       ),
       popupMenuTheme: PopupMenuThemeData(
-        color: isDark ? const Color(0xF21F2230) : const Color(0xF5FFFFFF),
+        color: isDark ? const Color(0xF21C1712) : const Color(0xF5FFFBF6),
         surfaceTintColor: Colors.transparent,
         elevation: 12,
         shadowColor: g.shadow,
@@ -415,9 +419,9 @@ class _GlassPageTransitions extends PageTransitionsBuilder {
 /// Uses the Apple system palette.
 Color quotaColor(double remaining, Brightness brightness) {
   final dark = brightness == Brightness.dark;
-  if (remaining > 50) return dark ? const Color(0xFF30D158) : const Color(0xFF34C759);
-  if (remaining > 20) return dark ? const Color(0xFFFFD60A) : const Color(0xFFFF9500);
-  return dark ? const Color(0xFFFF453A) : const Color(0xFFFF3B30);
+  if (remaining > 50) return dark ? const Color(0xFF30D158) : const Color(0xFF12873F);
+  if (remaining > 20) return dark ? const Color(0xFFFFD60A) : const Color(0xFFA34E00);
+  return dark ? const Color(0xFFFF453A) : const Color(0xFFD92D20);
 }
 
 /// Colors for stacked series (models / windows), in a fixed order. Ten

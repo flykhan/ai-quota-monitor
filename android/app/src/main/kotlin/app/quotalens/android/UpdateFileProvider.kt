@@ -1,4 +1,4 @@
-package dev.tokenbar.app
+package app.quotalens.android
 
 import android.content.Context
 import android.net.Uri

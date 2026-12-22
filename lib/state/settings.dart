@@ -58,6 +58,8 @@ class AppSettings {
     required this.syncMode,
     this.serverUrl = '',
     this.serverToken = '',
+    this.webdavUrl = '',
+    this.webdavUsername = '',
     this.deviceName = '',
     this.allowCliFallback = false,
     this.allowBrowserCookies = false,
@@ -90,6 +92,12 @@ class AppSettings {
   final SyncMode syncMode;
   final String serverUrl;
   final String serverToken;
+
+  /// WebDAV endpoint used by the encrypted backup (URL + user name only; the
+  /// WebDAV password lives in the system secure store).
+  final String webdavUrl;
+  final String webdavUsername;
+
   final String deviceName;
   final bool allowCliFallback;
 
@@ -133,6 +141,8 @@ class AppSettings {
     SyncMode? syncMode,
     String? serverUrl,
     String? serverToken,
+    String? webdavUrl,
+    String? webdavUsername,
     String? deviceName,
     bool? allowCliFallback,
     bool? allowBrowserCookies,
@@ -157,6 +167,8 @@ class AppSettings {
     syncMode: syncMode ?? this.syncMode,
     serverUrl: serverUrl ?? this.serverUrl,
     serverToken: serverToken ?? this.serverToken,
+    webdavUrl: webdavUrl ?? this.webdavUrl,
+    webdavUsername: webdavUsername ?? this.webdavUsername,
     deviceName: deviceName ?? this.deviceName,
     allowCliFallback: allowCliFallback ?? this.allowCliFallback,
     allowBrowserCookies: allowBrowserCookies ?? this.allowBrowserCookies,
@@ -182,6 +194,8 @@ class AppSettings {
     'notifyOnReset': notifyOnReset,
     'syncMode': syncMode.name,
     'serverUrl': serverUrl,
+    'webdavUrl': webdavUrl,
+    'webdavUsername': webdavUsername,
     'deviceName': deviceName,
     'allowCliFallback': allowCliFallback,
     'allowBrowserCookies': allowBrowserCookies,
@@ -221,6 +235,8 @@ class AppSettings {
       ),
       serverUrl: pick<String>('serverUrl', d.serverUrl),
       serverToken: token,
+      webdavUrl: pick<String>('webdavUrl', d.webdavUrl),
+      webdavUsername: pick<String>('webdavUsername', d.webdavUsername),
       deviceName: pick<String>('deviceName', d.deviceName),
       allowCliFallback: pick<bool>('allowCliFallback', d.allowCliFallback),
       allowBrowserCookies: pick<bool>('allowBrowserCookies', d.allowBrowserCookies),
